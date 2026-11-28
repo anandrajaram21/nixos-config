@@ -1,4 +1,6 @@
 # Scope: Host entry point (nix-darwin) | Host: mercury
+{ config, ... }:
+
 {
   imports = [
     ../../modules/system/shared.nix
@@ -39,7 +41,7 @@
   # Install release; never change.
   system.stateVersion = 7;
 
-  home-manager.users.altf4 = {
+  home-manager.users.${config.owner.username} = {
     imports = [
       ../../modules/home/shell.nix
       ../../modules/home/git.nix

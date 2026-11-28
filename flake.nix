@@ -1,6 +1,6 @@
 # Scope: Flake entry point | Wires hosts: mercury (nix-darwin), saturn (NixOS)
 {
-  description = "altf4's NixOS + Home Manager configuration";
+  description = "Modular multi-host Nix config with flakes and Home Manager";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -38,6 +38,10 @@
         home-manager.useUserPackages = true;
         home-manager.backupFileExtension = "hm-backup";
       };
+      common = [
+        ./owner.nix
+        homeManager
+      ];
       mkNixos =
         name:
         nixpkgs.lib.nixosSystem {
@@ -45,9 +49,9 @@
             disko.nixosModules.disko
             sops-nix.nixosModules.sops
             home-manager.nixosModules.home-manager
-            homeManager
             ./hosts/${name}
-          ];
+          ]
+          ++ common;
         };
       mkDarwin =
         name:
@@ -55,9 +59,9 @@
           modules = [
             sops-nix.darwinModules.sops
             home-manager.darwinModules.home-manager
-            homeManager
             ./hosts/${name}
-          ];
+          ]
+          ++ common;
         };
       forAllSystems = nixpkgs.lib.genAttrs [
         "x86_64-linux"

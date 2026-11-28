@@ -13,6 +13,30 @@
       default = [ ];
     };
 
+    owner = {
+      username = lib.mkOption {
+        type = lib.types.str;
+        description = "Login name of the primary user on every host.";
+      };
+      fullName = lib.mkOption {
+        type = lib.types.str;
+        description = "Name used for git commits.";
+      };
+      email = lib.mkOption {
+        type = lib.types.str;
+        description = "Email used for git commits.";
+      };
+      sshSigningKey = lib.mkOption {
+        type = lib.types.str;
+        example = "ssh-ed25519 AAAA...";
+        description = "Public half of the GitHub SSH key in secrets/common.yaml, used to verify signed commits.";
+      };
+      timeZone = lib.mkOption {
+        type = lib.types.str;
+        example = "Europe/London";
+      };
+    };
+
     cliproxy.url = lib.mkOption {
       type = lib.types.nullOr lib.types.str;
       default = null;
@@ -32,12 +56,12 @@
     allowedUnfreePackages = [ "claude-code" ];
 
     sops.defaultSopsFile = ../../secrets/common.yaml;
-    sops.secrets.github_ssh_key.owner = "altf4";
-    sops.secrets.cliproxyapi_api_key.owner = "altf4";
+    sops.secrets.github_ssh_key.owner = config.owner.username;
+    sops.secrets.cliproxyapi_api_key.owner = config.owner.username;
 
-    time.timeZone = "Asia/Calcutta";
+    time.timeZone = lib.mkDefault config.owner.timeZone;
 
     programs.fish.enable = true;
-    users.users.altf4.shell = pkgs.fish;
+    users.users.${config.owner.username}.shell = pkgs.fish;
   };
 }

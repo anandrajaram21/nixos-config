@@ -9,8 +9,8 @@ in
   programs.git = {
     enable = true;
     settings.user = {
-      name = "Anand Rajaram";
-      email = "anandrajaram21@gmail.com";
+      name = osConfig.owner.fullName;
+      email = osConfig.owner.email;
     };
     signing = {
       format = "ssh";
@@ -23,7 +23,7 @@ in
   programs.gh.enable = true;
 
   home.file.${allowedSigners}.text = ''
-    ${config.programs.git.settings.user.email} ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF3HRYS2z4P96ld0XV+yUXIW9qXVbj1BU5zNKAvZz8Iw
+    ${config.programs.git.settings.user.email} ${osConfig.owner.sshSigningKey}
   '';
 
   programs.ssh = {

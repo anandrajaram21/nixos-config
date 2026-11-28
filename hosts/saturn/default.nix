@@ -66,7 +66,7 @@
     options = [
       "rw"
       "nofail"
-      "uid=${toString config.users.users.altf4.uid}"
+      "uid=${toString config.users.users.${config.owner.username}.uid}"
       "gid=${toString config.users.groups.media.gid}"
       "dmask=002"
       "fmask=113"
@@ -112,14 +112,14 @@
   # Jellyfin on the LAN too, for the TV (plain HTTP).
   networking.firewall.interfaces.enp7s0f1.allowedTCPPorts = [ 8096 ];
 
-  users.users.altf4.openssh.authorizedKeys.keys = [
+  users.users.${config.owner.username}.openssh.authorizedKeys.keys = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINrmz9lXsHdKIIsF7C8pPhASp26icrNWPudfVBOk2GTC saturn"
   ];
 
   # Install release; never change.
   system.stateVersion = "26.05";
 
-  home-manager.users.altf4 = {
+  home-manager.users.${config.owner.username} = {
     imports = [
       ../../modules/home/shell.nix
       ../../modules/home/git.nix

@@ -1,5 +1,10 @@
 # Scope: NixOS system (T3 Code server `t3`, official prebuilt nightly release with T3 Connect, as a boot service) | Used by: saturn
-{ pkgs, lib, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 
 let
   version = "0.1.14-nightly.20261128.5372";
@@ -20,6 +25,8 @@ let
     meta.platforms = [ "x86_64-linux" ];
   };
   cloudflared = "${pkgs.cloudflared}/bin/cloudflared";
+  user = config.owner.username;
+  home = config.users.users.${user}.home;
 in
 {
   programs.nix-ld.enable = true;
@@ -32,13 +39,13 @@ in
     wants = [ "network-online.target" ];
     after = [ "network-online.target" ];
     environment = {
-      HOME = "/home/altf4";
+      HOME = home;
       T3CODE_CLOUDFLARED_PATH = cloudflared;
-      PATH = lib.mkForce "/run/wrappers/bin:/home/altf4/.local/bin:/etc/profiles/per-user/altf4/bin:/run/current-system/sw/bin";
+      PATH = lib.mkForce "/run/wrappers/bin:${home}/.local/bin:/etc/profiles/per-user/${user}/bin:/run/current-system/sw/bin";
     };
     serviceConfig = {
-      User = "altf4";
-      WorkingDirectory = "/home/altf4";
+      User = user;
+      WorkingDirectory = home;
       ExecStart = "${t3}/bin/t3 serve";
       Restart = "always";
       RestartSec = 5;

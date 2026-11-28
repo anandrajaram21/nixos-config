@@ -1,5 +1,5 @@
 # Scope: NixOS system (any NixOS host, server or desktop) | Used by: saturn
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   nix.settings.trusted-users = [ "@wheel" ];
@@ -22,7 +22,7 @@
 
   i18n.defaultLocale = "en_US.UTF-8";
 
-  users.users.altf4 = {
+  users.users.${config.owner.username} = {
     isNormalUser = true;
     uid = 1000;
     extraGroups = [
