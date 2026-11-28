@@ -68,6 +68,7 @@
   fileSystems."/srv/scoobydoo/disk" = {
     device = "/dev/disk/by-uuid/6CA2C4DCA2C4AC40";
     fsType = "ntfs-3g";
+    noCheck = true;
     options = [
       "rw"
       "nofail"
