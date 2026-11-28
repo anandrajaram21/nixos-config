@@ -22,7 +22,10 @@ in
       "${state}:/data"
       "${data}/slskd/downloads:/downloads"
     ];
-    extraOptions = [ "--network=host" ];
+    extraOptions = [
+      "--network=host"
+      "--umask=0002"
+    ];
   };
 
   systemd.tmpfiles.rules = [

@@ -1,5 +1,5 @@
 # Scope: Sonarr at sonarr.<domain>: TV, imported into the media tree (NixOS) | Used by: saturn
-{ config, ... }:
+{ config, lib, ... }:
 
 {
   services.sonarr = {
@@ -7,7 +7,10 @@
     group = "media";
   };
 
-  systemd.services.sonarr.unitConfig.RequiresMountsFor = [ config.media.dataDir ];
+  systemd.services.sonarr = {
+    unitConfig.RequiresMountsFor = [ config.media.dataDir ];
+    serviceConfig.UMask = lib.mkForce "0002";
+  };
 
   homeProxy.routes.sonarr = 8989;
 }

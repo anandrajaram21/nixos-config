@@ -9,7 +9,10 @@
     torrentingPort = 6881;
   };
 
-  systemd.services.qbittorrent.unitConfig.RequiresMountsFor = [ config.media.dataDir ];
+  systemd.services.qbittorrent = {
+    unitConfig.RequiresMountsFor = [ config.media.dataDir ];
+    serviceConfig.UMask = "0002";
+  };
 
   networking.firewall = {
     allowedTCPPorts = [ 6881 ];

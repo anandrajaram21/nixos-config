@@ -7,7 +7,10 @@
     group = "media";
   };
 
-  systemd.services.bazarr.unitConfig.RequiresMountsFor = [ config.media.dataDir ];
+  systemd.services.bazarr = {
+    unitConfig.RequiresMountsFor = [ config.media.dataDir ];
+    serviceConfig.UMask = "0002";
+  };
 
   homeProxy.routes.bazarr = config.services.bazarr.settings.general.port;
 }

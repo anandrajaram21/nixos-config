@@ -23,7 +23,10 @@ in
       "${state}:/app"
       "${data}:${data}"
     ];
-    extraOptions = [ "--network=host" ];
+    extraOptions = [
+      "--network=host"
+      "--umask=0002"
+    ];
   };
 
   systemd.tmpfiles.rules = [
