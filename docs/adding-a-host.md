@@ -2,7 +2,7 @@
 
 # Adding a host
 
-[AGENTS.md](../AGENTS.md) has the full checklist. In short:
+[AGENTS.md](../AGENTS.md#adding-a-host) has the full checklist. In short:
 
 1. Create `hosts/<name>/default.nix`:
    - In `imports`, list `../../modules/system/shared.nix`, the platform base

@@ -150,7 +150,7 @@ over Tailscale.
 │   ├── mac-setup.sh                   bootstraps a new Mac
 │   └── sync-settings.py               `just sync`: copies app settings back into the repo
 ├── assets/                            icon, wallpapers
-└── AGENTS.md                          rules and module list for AI coding agents
+└── AGENTS.md                          rules for AI coding agents
 ```
 
 </details>

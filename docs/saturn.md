@@ -4,7 +4,7 @@
 
 Headless home server: NixOS on an old gaming laptop, managed over SSH.
 
-**Contents:** [Hardware](#hardware) · [Everyday use](#everyday-use) · [Services](#services) · [Storage](#storage) · [Installing](#installing) · [NVIDIA driver](#nvidia-driver) · [Known issues](#known-issues)
+**Contents:** [Hardware](#hardware) · [Access](#access) · [Everyday use](#everyday-use) · [Services](#services) · [Storage](#storage) · [Installing](#installing) · [NVIDIA driver](#nvidia-driver) · [Known issues](#known-issues)
 
 See also [Media setup](saturn-media-setup.md), [Monitoring](saturn-monitoring.md)
 and [Secrets](secrets.md).
@@ -20,7 +20,14 @@ and [Secrets](secrets.md).
 | Boot | UEFI, systemd-boot |
 
 The laptop's screen has been removed, and the BIOS and boot menu don't show
-over HDMI. The Linux console shows up once the kernel has loaded.
+over HDMI. The Linux console shows up once the kernel has loaded, so nothing
+that needs input at boot (BIOS settings, picking a boot entry) is possible.
+
+## Access
+
+- SSH: `ssh altf4@192.168.0.69`, keys only; root login is disabled.
+- `sudo` asks for altf4's password.
+- The login shell is fish.
 
 ## Everyday use
 
@@ -111,8 +118,11 @@ valid certificate. Certificate errors show up in `journalctl -u caddy`.
 ## Storage
 
 > [!CAUTION]
-> The `ScoobyDoo` disk holds data that can't be replaced. Don't format,
-> partition or force-mount it, and don't add it to `disko.nix`.
+> The `ScoobyDoo` disk (NTFS, UUID `6CA2C4DCA2C4AC40`, currently `sda2`) holds
+> data that can't be replaced. Never format, partition, `wipefs` or
+> `fsck -y` it, never add it to `disko.nix`, and never force-mount it. Don't
+> make more of it writable, or mount other folders on it read-write, without
+> the owner's approval.
 
 The disk is mounted once, read-write with ntfs-3g, at `/srv/scoobydoo/disk`
 inside a directory only root can open. It's then made available in two
