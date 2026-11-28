@@ -1,4 +1,4 @@
-# Scope: NixOS system (T3 Code server `t3`, official prebuilt nightly release with T3 Connect, as a boot service) | Used by: saturn
+# Scope: T3 Code server `t3` (official prebuilt nightly with T3 Connect) as a boot service, and its settings (NixOS) | Used by: saturn
 {
   config,
   pkgs,
@@ -52,4 +52,6 @@ in
       TimeoutStopSec = 90;
     };
   };
+
+  home-manager.sharedModules = [ ./t3code-settings.nix ];
 }

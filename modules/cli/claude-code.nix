@@ -1,37 +1,45 @@
-# Scope: Home Manager (Claude Code CLI and its settings; routes through cliproxy when cliproxy.url is set) | Used by: mercury, saturn
+# Scope: Claude Code CLI and its settings; routes through cliproxy when cliproxy.url is set | Used by: mercury, saturn
 {
-  lib,
-  osConfig,
-  pkgs,
-  ...
-}:
+  allowedUnfreePackages = [ "claude-code" ];
 
-let
-  cliproxyUrl = osConfig.cliproxy.url;
-  keyFile = osConfig.sops.secrets.cliproxyapi_api_key.path;
+  home-manager.sharedModules = [
+    (
+      {
+        lib,
+        osConfig,
+        pkgs,
+        ...
+      }:
 
-  authHelper = pkgs.writeShellScript "claude-cliproxy-auth" ''
-    exec ${lib.getExe' pkgs.coreutils "tr"} -d '\r\n' < ${lib.escapeShellArg keyFile}
-  '';
-in
-{
-  programs.claude-code = {
-    enable = true;
-    mutableSettings = true;
-    settings = {
-      model = "claude-opus-5-5";
-      effortLevel = "medium";
-      permissions.defaultMode = "bypassPermissions";
-      skipDangerousModePermissionPrompt = true;
-      autoMemoryEnabled = false;
-      attribution = {
-        commit = "";
-        pr = "";
-      };
-    }
-    // lib.optionalAttrs (cliproxyUrl != null) {
-      apiKeyHelper = toString authHelper;
-      env.ANTHROPIC_BASE_URL = cliproxyUrl;
-    };
-  };
+      let
+        cliproxyUrl = osConfig.cliproxy.url;
+        keyFile = osConfig.sops.secrets.cliproxyapi_api_key.path;
+
+        authHelper = pkgs.writeShellScript "claude-cliproxy-auth" ''
+          exec ${lib.getExe' pkgs.coreutils "tr"} -d '\r\n' < ${lib.escapeShellArg keyFile}
+        '';
+      in
+      {
+        programs.claude-code = {
+          enable = true;
+          mutableSettings = true;
+          settings = {
+            model = "claude-opus-5-5";
+            effortLevel = "medium";
+            permissions.defaultMode = "bypassPermissions";
+            skipDangerousModePermissionPrompt = true;
+            autoMemoryEnabled = false;
+            attribution = {
+              commit = "";
+              pr = "";
+            };
+          }
+          // lib.optionalAttrs (cliproxyUrl != null) {
+            apiKeyHelper = toString authHelper;
+            env.ANTHROPIC_BASE_URL = cliproxyUrl;
+          };
+        };
+      }
+    )
+  ];
 }

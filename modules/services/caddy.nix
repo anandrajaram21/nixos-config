@@ -25,7 +25,7 @@ in
     routes = lib.mkOption {
       type = lib.types.attrsOf lib.types.port;
       default = { };
-      description = "Service name to local port. Service bricks add their own.";
+      description = "Service name to local port. Service modules add their own.";
     };
   };
 

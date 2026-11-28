@@ -53,8 +53,6 @@
       "flakes"
     ];
 
-    allowedUnfreePackages = [ "claude-code" ];
-
     sops.defaultSopsFile = ../../secrets/common.yaml;
     sops.secrets.github_ssh_key.owner = config.owner.username;
     sops.secrets.cliproxyapi_api_key = lib.mkIf (config.cliproxy.url != null) {

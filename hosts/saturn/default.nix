@@ -14,8 +14,13 @@
     ../../modules/base/nixos.nix
     ../../modules/base/server.nix
     ../../modules/hardware/nvidia.nix
+    ../../modules/cli/shell.nix
+    ../../modules/cli/git.nix
+    ../../modules/cli/dev.nix
+    ../../modules/cli/claude-code.nix
+    ../../modules/cli/opencode.nix
+    ../../modules/cli/grok-build.nix
     ../../modules/cli/antigravity-cli.nix
-    ../../modules/system/apps/grok-build.nix
     ../../modules/apps/t3code-server.nix
     ../../modules/services/caddy.nix
     ../../modules/services/media.nix
@@ -121,19 +126,6 @@
   # Install release; never change.
   system.stateVersion = "26.05";
 
-  home-manager.users.${config.owner.username} = {
-    imports = [
-      ../../modules/cli/shell.nix
-      ../../modules/cli/git.nix
-      ../../modules/cli/dev.nix
-      ../../modules/cli/claude-code.nix
-      ../../modules/cli/opencode.nix
-      ../../modules/home/apps/ghostty.nix
-      ../../modules/home/apps/grok-build.nix
-      ../../modules/home/apps/t3code.nix
-    ];
-
-    # Install release; never change.
-    home.stateVersion = "26.05";
-  };
+  # Install release; never change.
+  home-manager.users.${config.owner.username}.home.stateVersion = "26.05";
 }

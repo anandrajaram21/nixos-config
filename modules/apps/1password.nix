@@ -1,4 +1,13 @@
-# Scope: nix-darwin system (1Password, Homebrew cask) | Used by: mercury
+# Scope: 1Password (Homebrew cask), and SSH through its agent; GitHub uses the sops key from git.nix | Used by: mercury
 {
   homebrew.casks = [ "1password" ];
+
+  home-manager.sharedModules = [
+    ({
+      programs.ssh.settings = {
+        "github.com".IdentityAgent = "none";
+        "*".IdentityAgent = ''"~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"'';
+      };
+    })
+  ];
 }

@@ -1,22 +1,28 @@
-# Scope: Home Manager (macOS desktop wallpaper) | Used by: mercury
+# Scope: macOS desktop wallpaper | Used by: mercury
 {
-  config,
-  pkgs,
-  lib,
-  ...
-}:
+  home-manager.sharedModules = [
+    (
+      {
+        config,
+        pkgs,
+        lib,
+        ...
+      }:
 
-let
-  wallpaper = "Pictures/Wallpapers/bar.png";
-  path = "${config.home.homeDirectory}/${wallpaper}";
-in
-{
-  home.file.${wallpaper}.source = ../../assets/wallpapers/bar.png;
+      let
+        wallpaper = "Pictures/Wallpapers/bar.png";
+        path = "${config.home.homeDirectory}/${wallpaper}";
+      in
+      {
+        home.file.${wallpaper}.source = ../../assets/wallpapers/bar.png;
 
-  home.activation.setWallpaper = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
-    if [ "$(${pkgs.desktoppr}/bin/desktoppr | sort -u)" != "${path}" ]; then
-      run ${pkgs.desktoppr}/bin/desktoppr "${path}" \
-        || warnEcho "desktoppr: couldn't set the wallpaper"
-    fi
-  '';
+        home.activation.setWallpaper = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+          if [ "$(${pkgs.desktoppr}/bin/desktoppr | sort -u)" != "${path}" ]; then
+            run ${pkgs.desktoppr}/bin/desktoppr "${path}" \
+              || warnEcho "desktoppr: couldn't set the wallpaper"
+          fi
+        '';
+      }
+    )
+  ];
 }

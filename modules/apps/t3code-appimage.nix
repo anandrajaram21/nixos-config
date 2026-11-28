@@ -1,4 +1,4 @@
-# Scope: NixOS system (T3 Code desktop app, official prebuilt AppImage with T3 Connect) | Used by: none yet (planned: venus)
+# Scope: T3 Code desktop app (official prebuilt AppImage with T3 Connect) and its settings (NixOS) | Used by: none yet
 { pkgs, ... }:
 
 let
@@ -22,4 +22,6 @@ let
 in
 {
   environment.systemPackages = [ t3code ];
+
+  home-manager.sharedModules = [ ./t3code-settings.nix ];
 }

@@ -1,4 +1,4 @@
-# Scope: Home Manager (T3 Code settings, merged into its files on every switch; app in system/apps/t3code-{cask,appimage,server}.nix) | Used by: mercury, saturn
+# Scope: T3 Code settings, merged into its files on every switch. A Home Manager module, not imported by hosts: t3code-cask, t3code-server and t3code-appimage add it | Used by: mercury, saturn
 { pkgs, lib, ... }:
 
 let

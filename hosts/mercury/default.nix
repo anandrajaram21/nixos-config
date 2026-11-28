@@ -6,14 +6,21 @@
     ../../modules/base/shared.nix
     ../../modules/base/fonts.nix
     ../../modules/base/darwin.nix
-    ../../modules/mac/defaults.nix
-    ../../modules/apps/1password.nix
+    ../../modules/cli/shell.nix
+    ../../modules/cli/git.nix
+    ../../modules/cli/dev.nix
+    ../../modules/cli/claude-code.nix
+    ../../modules/cli/opencode.nix
+    ../../modules/cli/grok-build.nix
     ../../modules/cli/antigravity-cli.nix
+    ../../modules/mac/defaults.nix
+    ../../modules/mac/user.nix
+    ../../modules/mac/wallpaper.nix
+    ../../modules/apps/1password.nix
     ../../modules/apps/betterdisplay.nix
     ../../modules/apps/cmux.nix
     ../../modules/apps/ghostty.nix
     ../../modules/apps/grok-bot.nix
-    ../../modules/system/apps/grok-build.nix
     ../../modules/apps/helium-browser.nix
     ../../modules/apps/hex.nix
     ../../modules/apps/local.nix
@@ -44,24 +51,6 @@
   home-manager.users.${config.owner.username} =
     { lib, ... }:
     {
-      imports = [
-        ../../modules/cli/shell.nix
-        ../../modules/cli/git.nix
-        ../../modules/cli/dev.nix
-        ../../modules/cli/claude-code.nix
-        ../../modules/cli/opencode.nix
-        ../../modules/mac/user.nix
-        ../../modules/mac/wallpaper.nix
-        ../../modules/home/apps/1password.nix
-        ../../modules/home/apps/cmux.nix
-        ../../modules/home/apps/ghostty.nix
-        ../../modules/home/apps/grok-build.nix
-        ../../modules/home/apps/hex.nix
-        ../../modules/home/apps/orbstack.nix
-        ../../modules/home/apps/t3code.nix
-        ../../modules/home/apps/vorssaint.nix
-      ];
-
       home.activation.lifeDirs = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         run mkdir -p "$HOME/Life/Work" "$HOME/Life/Personal"
       '';

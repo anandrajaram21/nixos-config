@@ -1,38 +1,44 @@
-# Scope: Home Manager (git, gh, SSH commit signing and GitHub SSH via the sops key) | Used by: mercury, saturn
-{ config, osConfig, ... }:
-
-let
-  githubKey = osConfig.sops.secrets.github_ssh_key.path;
-  allowedSigners = ".ssh/allowed_signers";
-in
+# Scope: git, gh, SSH commit signing and GitHub SSH via the sops key | Used by: mercury, saturn
 {
-  programs.git = {
-    enable = true;
-    settings.user = {
-      name = osConfig.owner.fullName;
-      email = osConfig.owner.email;
-    };
-    signing = {
-      format = "ssh";
-      key = githubKey;
-      signByDefault = true;
-    };
-    settings.gpg.ssh.allowedSignersFile = "${config.home.homeDirectory}/${allowedSigners}";
-  };
+  home-manager.sharedModules = [
+    (
+      { config, osConfig, ... }:
 
-  programs.gh.enable = true;
+      let
+        githubKey = osConfig.sops.secrets.github_ssh_key.path;
+        allowedSigners = ".ssh/allowed_signers";
+      in
+      {
+        programs.git = {
+          enable = true;
+          settings.user = {
+            name = osConfig.owner.fullName;
+            email = osConfig.owner.email;
+          };
+          signing = {
+            format = "ssh";
+            key = githubKey;
+            signByDefault = true;
+          };
+          settings.gpg.ssh.allowedSignersFile = "${config.home.homeDirectory}/${allowedSigners}";
+        };
 
-  home.file.${allowedSigners}.text = ''
-    ${config.programs.git.settings.user.email} ${osConfig.owner.sshSigningKey}
-  '';
+        programs.gh.enable = true;
 
-  programs.ssh = {
-    enable = true;
-    enableDefaultConfig = false;
-    settings."github.com" = {
-      User = "git";
-      IdentityFile = githubKey;
-      IdentitiesOnly = true;
-    };
-  };
+        home.file.${allowedSigners}.text = ''
+          ${config.programs.git.settings.user.email} ${osConfig.owner.sshSigningKey}
+        '';
+
+        programs.ssh = {
+          enable = true;
+          enableDefaultConfig = false;
+          settings."github.com" = {
+            User = "git";
+            IdentityFile = githubKey;
+            IdentitiesOnly = true;
+          };
+        };
+      }
+    )
+  ];
 }

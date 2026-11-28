@@ -44,11 +44,11 @@ boot name=host:
 gc:
     sudo nix-collect-garbage --delete-older-than 30d
 
-# Copy apps' UI settings into modules/home/apps (all apps, or some: just sync hex)
+# Copy apps' UI settings into modules/apps (all apps, or some: just sync hex)
 sync *apps:
     python3 -I scripts/sync-settings.py {{apps}}
     nix fmt
-    git diff --stat -- modules/home/apps
+    git diff --stat -- modules/apps
 
 # Format every .nix file with the flake's formatter (nixfmt-tree)
 fmt:

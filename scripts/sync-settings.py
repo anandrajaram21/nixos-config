@@ -3,7 +3,7 @@
 Usage: sync-settings.py [app ...]   (default: every app in APPS)
 
 Apps are skipped unless this machine's hosts/<hostname>/default.nix imports
-their modules/home/apps/<module> and the app is installed. For each app, reads its settings as the app saved them and rewrites the values
+one of their modules and the app is installed. For each app, reads its settings as the app saved them and rewrites the values
 of keys already pinned in the module's settings attrset. Keys are never added
 or removed; settings the app has that aren't pinned are only listed.
 """
@@ -38,13 +38,15 @@ def vorssaint_export():
             return plistlib.load(f)["settings"]
 
 
-# module: file under modules/home/apps; installed: path that exists only when
+# module: file under modules/apps that holds the settings; imported_by: modules
+# a host imports to get them; installed: path that exists only when
 # the app is installed; quit: (process pattern, bundle id) to quit
 # first so the app has flushed its settings; sources: (attrset name, reader);
 # ignore: dotted keys that are app state, not preferences.
 APPS = {
     "t3code": {
-        "module": "t3code.nix",
+        "module": "t3code-settings.nix",
+        "imported_by": ["t3code-cask.nix", "t3code-server.nix", "t3code-appimage.nix"],
         "installed": "~/.t3/userdata",
         "sources": [
             ("serverSettings", read_json(".t3/userdata/settings.json")),
@@ -195,15 +197,16 @@ def main():
     host, imports = host_imports()
     for n in names:
         app = APPS[n]
-        if f"modules/home/apps/{app['module']}" not in imports:
-            print(f"{n}: skipped, {host} doesn't import modules/home/apps/{app['module']}")
+        wanted = app.get("imported_by", [app["module"]])
+        if not any(f"modules/apps/{m}" in imports for m in wanted):
+            print(f"{n}: skipped, {host} doesn't import modules/apps/{' or '.join(wanted)}")
             continue
         if not os.path.exists(os.path.expanduser(app["installed"])):
             print(f"{n}: skipped, not installed ({app['installed']} not found)")
             continue
         if "quit" in app:
             quit_app(*app["quit"])
-        module = os.path.join(REPO, "modules", "home", "apps", app["module"])
+        module = os.path.join(REPO, "modules", "apps", app["module"])
         with open(module) as f:
             lines = f.read().split("\n")
         changed, unmanaged, missing = [], [], None
