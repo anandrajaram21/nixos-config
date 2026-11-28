@@ -1,15 +1,15 @@
 <div align="center">
 
-<img src="assets/icon.svg" width="112" height="112" alt="Nix snowflake">
+<img src="assets/icon.svg" width="120" alt="NixOS logomark">
 
 # nixos-config
 
-**One flake for every machine I own: a Mac, a home server, and soon a gaming laptop.**
+**One flake for every machine I own: a MacBook and a home server.**
 
-[![NixOS unstable](https://img.shields.io/badge/NixOS-unstable-5277C3?style=flat-square&logo=nixos&logoColor=white)](https://nixos.org)
-[![nix-darwin](https://img.shields.io/badge/nix--darwin-macOS-7EBAE4?style=flat-square&logo=apple&logoColor=white)](https://github.com/nix-darwin/nix-darwin)
-[![Home Manager](https://img.shields.io/badge/Home_Manager-embedded-415E9A?style=flat-square&logo=nixos&logoColor=white)](https://github.com/nix-community/home-manager)
-[![sops-nix](https://img.shields.io/badge/secrets-sops--nix-699AD7?style=flat-square&logo=gnuprivacyguard&logoColor=white)](https://github.com/Mic92/sops-nix)
+[![NixOS unstable](https://img.shields.io/badge/NixOS-unstable-4D6FB7?style=flat-square&logo=nixos&logoColor=white)](https://nixos.org)
+[![nix-darwin](https://img.shields.io/badge/nix--darwin-macOS-6D9BBC?style=flat-square&logo=apple&logoColor=white)](https://github.com/nix-darwin/nix-darwin)
+[![Home Manager](https://img.shields.io/badge/Home_Manager-embedded-3E5993?style=flat-square&logo=nixos&logoColor=white)](https://github.com/nix-community/home-manager)
+[![sops-nix](https://img.shields.io/badge/secrets-sops--nix-4D6FB7?style=flat-square&logo=gnuprivacyguard&logoColor=white)](https://github.com/Mic92/sops-nix)
 
 [Hosts](#hosts) · [What's in it](#whats-in-it) · [Principles](#principles) · [Layout](#layout) · [Docs](#docs)
 
@@ -23,7 +23,6 @@
 |:-:|---|---|---|---|
 | 💻 | **`mercury`** | Apple Silicon MacBook | nix-darwin · Homebrew · Home Manager (`aarch64-darwin`) | [mercury.md](docs/mercury.md) |
 | 🪐 | **`saturn`** | Headless home server, i7-8750H + GTX 1060 | NixOS · disko · Home Manager (`x86_64-linux`) | [saturn.md](docs/saturn.md) |
-| 🎮 | `venus` | Gaming laptop, RTX 4060 | NixOS desktop, *planned* | — |
 
 ## What's in it
 
@@ -134,7 +133,7 @@ modules/
 │   └── apps/                    one brick per app; installs it (nixpkgs, cask or App Store)
 │       ├── t3code-cask.nix      Mac: T3 Code Nightly (official cask, updates itself)
 │       ├── t3code-server.nix    headless NixOS: T3 Code server as a boot service
-│       ├── t3code-appimage.nix  NixOS desktop (venus): T3 Code AppImage
+│       ├── t3code-appimage.nix  NixOS desktops: T3 Code AppImage (not used yet)
 │       ├── grok-build.nix       every host: Grok Build CLI (`grok`)
 │       ├── antigravity-cli.nix  every host: Antigravity CLI (`agy`)
 │       ├── obsidian.nix, slack.nix, spotify.nix, zoom.nix
@@ -201,5 +200,5 @@ just check            # make sure every host still evaluates
 ```
 
 <div align="center">
-<sub>Snowflake logo by Tim Cuthbertson, from <a href="https://github.com/NixOS/nixos-artwork">NixOS/nixos-artwork</a> (CC BY 4.0).</sub>
+<sub>NixOS logomark by Tim Cuthbertson and the NixOS project, unmodified from the official <a href="https://github.com/NixOS/branding">NixOS/branding</a> media kit, licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</sub>
 </div>
