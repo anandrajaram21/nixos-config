@@ -10,7 +10,6 @@ in
   users.users.${user}.home = "/Users/${user}";
   environment.shells = [ pkgs.fish ];
 
-  nix.settings.trusted-users = [ "@admin" ];
   nix.gc = {
     automatic = true;
     interval = {

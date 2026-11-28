@@ -2,7 +2,6 @@
 { config, pkgs, ... }:
 
 {
-  nix.settings.trusted-users = [ "@wheel" ];
   nix.gc = {
     automatic = true;
     dates = "weekly";
