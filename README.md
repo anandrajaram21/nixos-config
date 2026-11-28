@@ -72,8 +72,8 @@ over Tailscale. `<domain>` is `homeDomain` in `owner.nix`.
   only used for Mac apps nixpkgs doesn't cover.
 - Secrets never go in Nix files; modules reference the decrypted files by
   path.
-- Everything about the owner (user name, git identity, time zone) is in
-  `owner.nix`, so modules don't name a specific person.
+- Everything about the owner (user name, git identity, time zone, home
+  domain) is in `owner.nix`, so modules don't name a specific person.
 
 ## Caveats
 
@@ -117,7 +117,7 @@ secrets, and copy `mercury` or `saturn` as a starting point for your machines.
 ```text
 .
 ├── flake.nix           inputs, hosts, checks, formatter
-├── owner.nix           your user name, git identity and time zone
+├── owner.nix           your user name, git identity, time zone and home domain
 ├── justfile            commands: switch, check, update, sync, ...
 ├── hosts/              one folder per machine: its module list and hardware
 ├── modules/
@@ -142,7 +142,7 @@ secrets, and copy `mercury` or `saturn` as a starting point for your machines.
 .
 ├── flake.nix                          inputs, mkNixos / mkDarwin, hosts, checks, formatter
 ├── flake.lock                         pinned input versions
-├── owner.nix                          user name, git name and email, signing key, time zone
+├── owner.nix                          user name, git name and email, signing key, time zone, home domain
 ├── justfile                           commands: switch, check, update, sync, ...
 ├── .sops.yaml                         which keys can decrypt secrets/
 ├── secrets/

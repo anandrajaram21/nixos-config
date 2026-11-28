@@ -21,7 +21,7 @@ organised, `docs/` holds the how-tos, and this file holds the rules.
 
 ```text
 flake.nix                      mkNixos / mkDarwin: input modules + embedded Home Manager + owner.nix + ./hosts/<name>
-owner.nix                      the owner's user name, git identity, signing key and time zone
+owner.nix                      the owner's user name, git identity, signing key, time zone and home domain
 hosts/<name>/default.nix       the modules this host uses, plus hardware and host-only settings
 modules/base/                  what every host of a kind needs: shared.nix (all), darwin.nix, nixos.nix, server.nix
 modules/hardware/              drivers (nvidia.nix)
@@ -80,12 +80,13 @@ Rules:
   exist on both NixOS and nix-darwin. sops-nix is wired per platform in
   `flake.nix`.
 - **Owner details come from `owner.nix`.** Modules read
-  `config.owner.username`, `.fullName`, `.email`, `.sshSigningKey` and
-  `.timeZone` (`osConfig.owner.*` in Home Manager). Never hardcode a user
-  name, home path or email in a module or host.
+  `config.owner.username`, `.fullName`, `.email`, `.sshSigningKey`,
+  `.timeZone` and `.homeDomain` (`osConfig.owner.*` in Home Manager). Never
+  hardcode a user name, home path, email or domain in a module or host.
 - **Host specifics stay in the host.** Bus IDs, driver versions, mounts,
-  hostnames, domains and state versions go in `hosts/<name>/default.nix`, and
-  so do the owner's personal preferences that a module shouldn't force on
+  hostnames and state versions go in `hosts/<name>/default.nix`, and so do
+  the settings that use the owner's domain (`homeProxy.domain`, `cliproxy.url`),
+  and the owner's personal preferences that a module shouldn't force on
   every host that imports it.
 - **Headers.** Every `.nix` file except `hardware-configuration.nix` starts
   with `# Scope: <what it does> (<platform>) | Used by: <hosts>` (or

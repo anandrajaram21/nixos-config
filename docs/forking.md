@@ -33,7 +33,7 @@ host reads it.
 | `fullName`, `email` | git's commit author |
 | `sshSigningKey` | The public half of your GitHub SSH key (step 3), so git can verify your signed commits |
 | `timeZone` | Every host's time zone, for example `Europe/London`. A host can set its own `time.timeZone` instead |
-| `homeDomain` | The domain saturn serves its services under (`https://<name>.<homeDomain>`), and that Macs reach CLIProxyAPI at. Leave it out if you don't run a server |
+| `homeDomain` | The domain saturn serves its services under (`https://<name>.<homeDomain>`), and that Macs reach CLIProxyAPI at. Leave it out if you don't run a server, and remove `cliproxy.url` from your Mac host |
 
 Set `username` to the account you log in with. On a Mac, nix-darwin manages
 an existing account and doesn't create it.
