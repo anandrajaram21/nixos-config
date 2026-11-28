@@ -1,144 +1,128 @@
 [← README](../README.md)
 
-# 💻 mercury
+# mercury
 
-The Apple Silicon MacBook: nix-darwin, Homebrew and Home Manager.
+Apple Silicon MacBook running nix-darwin, Homebrew and Home Manager.
 
-**Contents:** [Fresh setup](#fresh-setup) · [Everyday use](#everyday-use) ·
-[App settings](#app-settings) · [Installing apps](#installing-apps) ·
-[Permissions after updates](#app-permissions-after-updates)
+- [Setting up a new Mac](#setting-up-a-new-mac)
+- [Everyday use](#everyday-use)
+- [App settings](#app-settings)
+- [Installing apps](#installing-apps)
+- [App permissions after updates](#app-permissions-after-updates)
 
-## Fresh setup
+## Setting up a new Mac
 
-> [!IMPORTANT]
-> Sign in to the App Store first. `mas` can't sign in for you, so Velja won't
-> install otherwise.
+Sign in to the App Store first. `mas` can't sign in for you, and Velja won't
+install without it.
 
-Clone this repo over HTTPS, then run:
+Clone this repo over HTTPS and run:
 
 ```bash
 ./scripts/mac-setup.sh
 ```
 
-The script is safe to re-run; it skips anything already done. It:
+The script skips steps that are already done, so it's safe to run again. It:
 
-1. **Installs [Homebrew](https://brew.sh).** nix-darwin runs `brew bundle`
-   but doesn't install Homebrew itself.
-2. **Installs Nix** with the official installer, so nix-darwin can manage it.
-3. **Places the age key.** It waits for you to download `keys.txt` (the
-   personal age key) from 1Password into `~/Downloads`, then moves it to
-   `~/Library/Application Support/sops/age/keys.txt`. Without it the GitHub
-   key can't be decrypted, and git signing won't work.
-4. **Installs casks that need `sudo`** (Tailscale). Their `.pkg` installers
-   ask for a password, which `brew bundle` can't do mid-switch.
-5. **Runs the first switch:** `darwin-rebuild switch --flake .#mercury`. Pass
-   another host name as the first argument to use that instead.
-6. **Finishes up:** makes fish the login shell and points the repo's remote
-   at SSH.
+1. Installs [Homebrew](https://brew.sh). nix-darwin uses Homebrew but doesn't
+   install it.
+2. Installs Nix with the official installer.
+3. Waits for you to download `keys.txt` (the personal age key) from 1Password
+   into `~/Downloads`, then moves it to
+   `~/Library/Application Support/sops/age/keys.txt`. Without it, the GitHub
+   key can't be decrypted and git signing won't work.
+4. Installs casks whose installers need `sudo` (Tailscale), since
+   `brew bundle` can't ask for a password during the switch.
+5. Runs the first `darwin-rebuild switch --flake .#mercury`. Pass a different
+   host name as the first argument to build that host instead.
+6. Sets fish as the login shell and switches the repo's remote to SSH.
 
-### After the first switch
+After that, sign in to the apps:
 
-Apps, dotfiles and macOS preferences all come from this repo. What's left is
-signing in:
+1. 1Password: sign in, then turn on Settings → Developer → Use the SSH agent.
+   SSH to every host except GitHub goes through it
+   (`modules/home/apps/1password.nix`).
+2. Tailscale: open the app and log in.
+3. GitHub CLI: run `gh auth login`. Git already works over SSH with the sops
+   key, but `gh` needs its own token.
+4. Claude Code, OpenCode, Grok Build, Antigravity CLI (`agy`) and T3 Code:
+   sign in to each. In T3 Code, also sign in to T3 Connect.
+5. Other apps (Raycast, Hex, Slack, Spotify, Zoom, Obsidian, OrbStack, ...):
+   sign in or grant permissions when each one asks.
 
-- [ ] **1Password:** sign in, then turn on **Settings → Developer → Use the SSH
-      agent**. Every SSH host except GitHub authenticates through it
-      (`modules/home/apps/1password.nix`).
-- [ ] **Tailscale:** open the app and log in.
-- [ ] **GitHub CLI:** run `gh auth login`. Git already works over SSH with the
-      sops key, but `gh` needs its own token for the API.
-- [ ] **Coding agents:** sign in to Claude Code, OpenCode, Grok Build,
-      Antigravity CLI (`agy`) and T3 Code. In T3 Code, also sign in to T3
-      Connect.
-- [ ] **Everything else** (Raycast, Hex, Slack, Spotify, Zoom, Obsidian,
-      OrbStack, …): sign in or grant permissions as each app asks on first
-      launch.
-
-> [!NOTE]
-> For other devices to reach mercury's T3 Code server, set its server
-> exposure to network-accessible in the app. That setting lives in
-> `~/.t3/userdata/desktop-settings.json` (`serverExposureMode`), which this
-> repo doesn't manage.
+For other devices to reach T3 Code's server on mercury, set its server
+exposure to network-accessible in the app. That setting is stored in
+`~/.t3/userdata/desktop-settings.json` (`serverExposureMode`), which this repo
+doesn't manage.
 
 ## Everyday use
 
-Run `just` on its own to list every recipe.
+`just` lists every command.
 
-| Command | Does |
-|---|---|
-| `just switch-mercury` | Apply config changes |
-| `just update` | Update every flake input (then switch) |
-| `just rollback-mercury` | Go back to the previous generation |
-| `just gc` | Delete generations older than 30 days (also runs weekly) |
-| `just sync` | Copy settings changed in apps' UIs back into the repo |
+```bash
+just switch-mercury     # apply config changes
+just update             # update all inputs, then switch
+just rollback-mercury   # go back to the previous generation
+just gc                 # delete generations older than 30 days (also runs weekly)
+just sync               # copy app settings changed in their UIs back into the repo
+```
 
 ## App settings
 
-T3 Code, Hex and Vorssaint settings are pinned in `modules/home/apps/`. Every
-switch writes them over what's on disk, and Vorssaint also reapplies them each
-time it launches.
+T3 Code, Hex and Vorssaint settings are kept in `modules/home/apps/`. Each
+switch writes them over the settings on disk, and Vorssaint also reapplies
+them every time it starts.
 
-To keep a change you made in an app's settings window:
-
-1. Run `just sync`, or `just sync hex` for a single app. It quits Hex and
-   Vorssaint first so they save, rewrites only the values the repo already
-   pins, and lists settings the app has that the repo doesn't pin yet.
-2. Review the diff and commit it.
-
-To pin another app's settings, add it to `APPS` in
+To keep a change you made in one of these apps, run `just sync` (or
+`just sync hex` for one app), check the diff and commit it. The command quits
+Hex and Vorssaint first so they save their settings, updates only the values
+the repo already sets, and lists any settings the repo doesn't set yet. To
+manage another app's settings this way, add it to `APPS` in
 `scripts/sync-settings.py`.
 
-> [!WARNING]
-> Quit Hex before switching. Otherwise it may save its in-memory settings over
-> the freshly merged file.
+Quit Hex before switching, or it may overwrite the new settings with the ones
+it has in memory.
 
 ## Installing apps
 
-| What | Where |
-|---|---|
-| CLI tool, every host | `modules/home/dev.nix` |
-| CLI tool, Mac only | `modules/home/mac-user.nix` |
-| GUI app | its own brick in `modules/system/apps/`, imported from the host |
-| That app's config | a brick with the same name in `modules/home/apps/` |
+- CLI tools go in `modules/home/dev.nix` (every host) or
+  `modules/home/mac-user.nix` (Mac only).
+- Each GUI app gets its own module in `modules/system/apps/`, imported from
+  the host. If the app has config, that goes in a module with the same name
+  in `modules/home/apps/`.
+- Use nixpkgs where possible. Unfree apps also need to be added to
+  `allowedUnfreePackages` in their module.
+- Use a Homebrew cask for apps that aren't in nixpkgs or that must be in
+  `/Applications` (like 1Password), and `mas` for App Store apps.
 
-An app brick installs from nixpkgs where possible (adding unfree apps to
-`allowedUnfreePackages` in that brick). Homebrew casks cover apps missing from
-nixpkgs or that must live directly in `/Applications` (like 1Password), and
-`mas` covers App Store apps.
-
-Before moving a Mac package to nixpkgs, check that cache.nixos.org has it for
+Before moving a Mac app to nixpkgs, check that cache.nixos.org has it for
 `aarch64-darwin`, or that it's an unfree app nixpkgs only repackages (those
-aren't cached, but just download the vendor's build). For example, plain
+aren't cached, but they only download the vendor's build). For example,
 `ghostty` doesn't build on macOS, so the Mac uses `ghostty-bin`.
 
-Good to know:
-
-- GUI apps from nixpkgs update with `just update`, not their own updaters.
-- Removing a Homebrew package from the config doesn't uninstall it, because
-  `homebrew.onActivation.cleanup` is `"none"`. Set it to `"uninstall"` to
-  make the list authoritative.
+GUI apps from nixpkgs update with `just update`, not through their own
+updaters. Homebrew apps removed from the config stay installed, because
+`homebrew.onActivation.cleanup` is `"none"`. Set it to `"uninstall"` to remove
+them.
 
 ## App permissions after updates
 
-macOS remembers privacy permissions (Screen Recording, Accessibility, Camera,
-Microphone, …) by an app's code signature. Apps signed by their developer keep
-their permissions across updates, but some nixpkgs apps are only ad-hoc
-signed: currently **Obsidian, Spotify and Zoom**.
+macOS ties privacy permissions (Screen Recording, Accessibility, Camera,
+Microphone, ...) to an app's code signature. Apps signed by their developer
+keep their permissions when they update. Some nixpkgs apps are only ad-hoc
+signed: currently Obsidian, Spotify and Zoom. After an update, macOS treats
+them as a new app, and the permission stops working even though it still
+shows as on. Turning it off and on again doesn't fix it.
 
-After such an app updates, macOS treats it as a new app. The old permission
-silently stops working even though its switch still shows as on, and toggling
-it off and on doesn't help. Instead, either:
-
-- remove the app's entry with the **−** button in **System Settings → Privacy
-  & Security** and grant it again, or
-- reset it from a terminal, then relaunch the app:
+To fix it, remove the app with the − button in System Settings → Privacy &
+Security and grant the permission again, or reset it from a terminal and
+restart the app:
 
 ```bash
-# Find the app's bundle ID, then reset it (or one service, e.g. ScreenCapture)
+# Find the app's bundle ID, then reset it (or a single service, e.g. ScreenCapture)
 defaults read "/Applications/Nix Apps/zoom.us.app/Contents/Info.plist" CFBundleIdentifier
 tccutil reset All <bundle-id>
 ```
 
 To check whether an app is affected, run
-`codesign -dv "/Applications/Nix Apps/<App>.app"` and look for
-`Signature=adhoc`.
+`codesign -dv "/Applications/Nix Apps/<App>.app"`. `Signature=adhoc` means it
+is.

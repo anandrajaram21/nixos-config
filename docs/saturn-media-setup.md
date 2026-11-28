@@ -1,31 +1,31 @@
 [← saturn](saturn.md#services)
 
-# 🎬 Media stack setup
+# Media setup
 
-One-time setup for every media app on saturn, done in each app's web UI.
+One-time setup for the media apps on saturn, done in each app's web UI.
 
-Nix only installs and runs the services. Everything below is saved under
-`/var/lib/<app>` on saturn, so it survives rebuilds and only needs redoing
-after a reinstall.
+Nix only installs and runs the services. The settings below are saved in
+`/var/lib/<app>` on saturn, so they stay across rebuilds and only need doing
+again after a reinstall.
 
-> [!TIP]
-> Go in order: each step uses something from the ones before it. Open the
-> addresses from any tailnet device. The apps talk to each other at
-> `127.0.0.1`, since they all run on saturn.
+Do the steps in order; later steps use API keys and logins from earlier ones.
+Open the addresses from a device on the tailnet. The apps connect to each
+other at `127.0.0.1`, since they all run on saturn.
 
-| # | App | Address | Gives you |
-|:-:|---|---|---|
-| 1 | [Jellyfin](#1-jellyfin) | `jellyfin.home.anandrajaram.dev` | 🔑 Jellyfin key |
-| 2 | [qBittorrent](#2-qbittorrent) | `qbittorrent.home.anandrajaram.dev` | a login for the \*arr apps |
-| 3 | [Sonarr](#3-sonarr) | `sonarr.home.anandrajaram.dev` | 🔑 Sonarr key |
-| 4 | [Radarr](#4-radarr) | `radarr.home.anandrajaram.dev` | 🔑 Radarr key |
-| 5 | [Lidarr](#5-lidarr) | `lidarr.home.anandrajaram.dev` | 🔑 Lidarr key |
-| 6 | [Prowlarr](#6-prowlarr) | `prowlarr.home.anandrajaram.dev` | indexers in every \*arr app |
-| 7 | [Bazarr](#7-bazarr) | `bazarr.home.anandrajaram.dev` | subtitles |
-| 8 | [Seerr](#8-seerr) | `seerr.home.anandrajaram.dev` | a request page |
-| 9 | [slskd](#9-slskd) | `slskd.home.anandrajaram.dev` | 🔑 slskd key |
-| 10 | [Soularr](#10-soularr) | no UI | Soulseek downloads for Lidarr |
-| 11 | [Test the chain](#11-test-the-chain) | | |
+Keep these as you go: the Jellyfin, Sonarr, Radarr, Lidarr and slskd API keys,
+and the qBittorrent login.
+
+1. [Jellyfin](#1-jellyfin)
+2. [qBittorrent](#2-qbittorrent)
+3. [Sonarr](#3-sonarr)
+4. [Radarr](#4-radarr)
+5. [Lidarr](#5-lidarr)
+6. [Prowlarr](#6-prowlarr)
+7. [Bazarr](#7-bazarr)
+8. [Seerr](#8-seerr)
+9. [slskd](#9-slskd)
+10. [Soularr](#10-soularr)
+11. [Testing](#11-testing)
 
 ## 1. Jellyfin
 
@@ -58,8 +58,8 @@ Open `https://jellyfin.home.anandrajaram.dev`.
    - Known proxies: `127.0.0.1`
    - LAN networks: `192.168.0.0/24`
    - **Save**, then restart Jellyfin from **Dashboard → Restart**.
-4. **Dashboard → API Keys → +**: app name `arr`, **OK**. Copy the key. That's
-   the 🔑 **Jellyfin key**.
+4. **Dashboard → API Keys → +**: app name `arr`, **OK**. Copy the key (the
+   Jellyfin key).
 5. **Dashboard → Plugins → Catalog → LrcLib → Install**, then
    **Dashboard → Restart**.
 6. **Dashboard → Libraries → Music → ⋮ → Manage library:**
@@ -128,8 +128,7 @@ Open `https://sonarr.home.anandrajaram.dev`.
    - Notification triggers: tick **On Import**, **On Upgrade**, **On Rename**,
      **On Series Delete**, **On Episode File Delete**.
    - **Test**, then **Save**.
-5. **Settings → General → Security:** copy the **API Key**. That's the 🔑
-   **Sonarr key**.
+5. **Settings → General → Security:** copy the **API Key** (the Sonarr key).
 
 ## 4. Radarr
 
@@ -142,7 +141,7 @@ Same as Sonarr, with:
 - qBittorrent category `movies`.
 - Connect triggers: **On Import**, **On Upgrade**, **On Rename**, **On Movie
   Delete**, **On Movie File Delete**.
-- Copy the API key. That's the 🔑 **Radarr key**.
+- Copy the API key (the Radarr key).
 
 ## 5. Lidarr
 
@@ -175,7 +174,7 @@ Open `https://lidarr.home.anandrajaram.dev`.
    Lidarr only sends this for downloads it tracked. After a Manual Import,
    scan the Music library in Jellyfin by hand.
 
-5. **Settings → General:** copy the API key. That's the 🔑 **Lidarr key**.
+5. **Settings → General:** copy the API key (the Lidarr key).
 
 ## 6. Prowlarr
 
@@ -195,7 +194,7 @@ Open `https://prowlarr.home.anandrajaram.dev`.
    | Lidarr | `http://127.0.0.1:9696` | `http://127.0.0.1:8686` | Lidarr key | **Add and Remove Only** |
 
 5. **Indexers → Sync App Indexers.** The indexers appear in all three apps.
-6. **Music comes from Soulseek first.** In **Lidarr → Settings → Indexers**, open
+6. Music should come from Soulseek first. In **Lidarr → Settings → Indexers**, open
    each indexer Prowlarr added, untick **Enable RSS** and **Enable Automatic
    Search**, keep **Enable Interactive Search**, **Save**. (Add and Remove
    Only stops Prowlarr from switching these back on.)
@@ -239,8 +238,8 @@ Open `https://seerr.home.anandrajaram.dev`.
 
 Open `https://slskd.home.anandrajaram.dev`.
 
-1. Make an API key for Soularr, on any machine: `openssl rand -hex 24`.
-   That's the 🔑 **slskd key**.
+1. Make an API key for Soularr, on any machine: `openssl rand -hex 24`
+   (the slskd key).
 2. Sign in as `slskd` / `slskd`.
 3. **System → Options → Edit.** Add or replace these sections (YAML; keep the
    indentation):
@@ -273,18 +272,18 @@ Open `https://slskd.home.anandrajaram.dev`.
 
 ## 10. Soularr
 
-Soularr has no UI; it's configured with one file.
+Soularr has no web UI. It's set up with a config file.
 
 1. On saturn: `nano /var/lib/soularr/config.ini`, paste the template below,
-   and fill in `[Lidarr] api_key` (Lidarr key) and `[Slskd] api_key` (from
-   slskd step 1).
+   and fill in `[Lidarr] api_key` (the Lidarr key) and `[Slskd] api_key` (the
+   slskd key).
 2. `sudo systemctl restart podman-soularr`, then watch it with
    `journalctl -u podman-soularr -f`. It reports "No releases wanted" until
    Lidarr has monitored albums. It doesn't start at all until
    `config.ini` exists.
 
 <details>
-<summary><b>config.ini template</b></summary>
+<summary>config.ini template</summary>
 
 ```ini
 [Lidarr]
@@ -347,9 +346,7 @@ backup_count = 3
 
 </details>
 
-## 11. Test the chain
-
-If all four of these work, the stack is wired up.
+## 11. Testing
 
 1. Request a movie in Seerr: it shows in Radarr, downloads in qBittorrent,
    then appears in Jellyfin. Same for a show through Sonarr.
