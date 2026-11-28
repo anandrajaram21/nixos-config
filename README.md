@@ -60,6 +60,11 @@ over Tailscale.
   plus anything specific to that machine (hardware, mounts, bus IDs, the
   domain).
 - Every import is a plain path. There are no directory loaders.
+- A module's home settings (dotfiles, app config) apply only to the owner set
+  in `owner.nix`.
+- A module that only works on one platform, for an app that also runs on the
+  other, is named `<app>-mac.nix` or `<app>-linux.nix`. Each module's first
+  line names the platforms it works on.
 - Unfree packages are allowed by name, in the module that needs them.
 - Server modules only install, run and route a service. Its settings are made
   in its web UI and written down in `docs/`.

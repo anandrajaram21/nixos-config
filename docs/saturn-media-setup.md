@@ -153,7 +153,7 @@ Open `https://lidarr.<domain>`.
    Handling → Enable** ticked, **Save Changes**.
 4. **Settings → Connect → + → Webhook**, so Jellyfin rescans music after each
    import. (Lidarr's built-in Emby/Jellyfin connection calls API routes
-   Jellyfin no longer has.)
+   that Jellyfin doesn't provide.)
    - Get the Music library ID on saturn:
      `curl -s "http://127.0.0.1:8096/Library/VirtualFolders?ApiKey=<jellyfin-key>" | jq -r '.[] | "\(.Name)  \(.ItemId)"'`
    - Name `Jellyfin music rescan`.

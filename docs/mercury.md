@@ -75,8 +75,9 @@ To keep a change you made in one of these apps, run `just sync` (or
 `just sync hex` for one app), check the diff and commit it. The command quits
 Hex and Vorssaint first so they save their settings, updates only the values
 the repo already sets, and lists any settings the repo doesn't set yet. To
-manage another app's settings this way, add it to `APPS` in
-`scripts/sync-settings.py`.
+manage another app's settings this way, keep them in a
+`<app>Settings = { ... };` block in the `let` at the top of the app's module,
+and add the app to `APPS` in `scripts/sync-settings.py`.
 
 Quit Hex before switching, or it may overwrite the new settings with the ones
 it has in memory.

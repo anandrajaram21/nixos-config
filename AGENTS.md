@@ -58,8 +58,8 @@ Rules:
   `home-manager.users.${config.owner.username} = { lib, osConfig, ... }: { ... };`,
   so it applies only to the owner, never to other accounts. Write it as a
   function when it needs `lib.hm`; system options are read through
-  `osConfig`. Never use `home-manager.sharedModules`, which applies to every
-  user. Home Manager is
+  `osConfig`. Don't use `home-manager.sharedModules`: it applies to every
+  user on the machine. Home Manager is
   embedded (`useGlobalPkgs`, `useUserPackages`); there are no
   `homeConfigurations`. A host's own `home-manager.users.<user>` block only
   holds `home.stateVersion` and that host's personal settings.

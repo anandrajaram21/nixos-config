@@ -22,7 +22,9 @@ Secrets are split by which hosts need them:
 
 Common secrets are declared in `modules/base/shared.nix`. A secret only one
 host uses is declared in `hosts/<host>/default.nix` with
-`sopsFile = ../../secrets/<host>.yaml;`.
+`sopsFile = ../../secrets/<host>.yaml;`. A host only needs the secrets it
+declares: `github_ssh_key` on every host, `cliproxyapi_api_key` only on hosts
+that set `cliproxy.url` or run CLIProxyAPI.
 
 | Secret | File | Used for |
 |---|---|---|
