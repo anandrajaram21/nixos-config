@@ -46,7 +46,7 @@ gc:
 
 # Copy apps' UI settings into modules/apps (all apps, or some: just sync hex)
 sync *apps:
-    python3 -I scripts/sync-settings.py {{apps}}
+    python3 -IB scripts/sync-settings.py {{apps}}
     nix fmt
     git diff --stat -- modules/apps
 
