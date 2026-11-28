@@ -66,6 +66,6 @@ bump-t3:
     version=${tag#v}
     url="https://github.com/pingdotgg/t3code/releases/download/$tag/t3-$version-linux-x64.tar.gz"
     hash=$(nix store prefetch-file --json "$url" | jq -r .hash)
-    f=modules/system/apps/t3code-server.nix
+    f=modules/apps/t3code-server.nix
     perl -pi -e "s|^  version = \".*\";|  version = \"$version\";|; s|^      hash = \".*\";|      hash = \"$hash\";|" "$f"
     git diff --stat -- "$f"

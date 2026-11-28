@@ -9,32 +9,32 @@
   imports = [
     ./hardware-configuration.nix
     ./disko.nix
-    ../../modules/system/shared.nix
-    ../../modules/system/fonts.nix
-    ../../modules/system/nixos-base.nix
-    ../../modules/system/server.nix
-    ../../modules/system/nvidia.nix
-    ../../modules/system/apps/antigravity-cli.nix
+    ../../modules/base/shared.nix
+    ../../modules/base/fonts.nix
+    ../../modules/base/nixos.nix
+    ../../modules/base/server.nix
+    ../../modules/hardware/nvidia.nix
+    ../../modules/cli/antigravity-cli.nix
     ../../modules/system/apps/grok-build.nix
-    ../../modules/system/apps/t3code-server.nix
-    ../../modules/system/services/caddy.nix
-    ../../modules/system/services/media.nix
-    ../../modules/system/services/jellyfin.nix
-    ../../modules/system/services/qbittorrent.nix
-    ../../modules/system/services/prowlarr.nix
-    ../../modules/system/services/flaresolverr.nix
-    ../../modules/system/services/sonarr.nix
-    ../../modules/system/services/radarr.nix
-    ../../modules/system/services/lidarr.nix
-    ../../modules/system/services/bazarr.nix
-    ../../modules/system/services/seerr.nix
-    ../../modules/system/services/slskd.nix
-    ../../modules/system/services/soularr.nix
-    ../../modules/system/services/beszel.nix
-    ../../modules/system/services/beszel-agent.nix
-    ../../modules/system/services/scrutiny.nix
-    ../../modules/system/services/homepage.nix
-    ../../modules/system/services/cliproxyapi.nix
+    ../../modules/apps/t3code-server.nix
+    ../../modules/services/caddy.nix
+    ../../modules/services/media.nix
+    ../../modules/services/jellyfin.nix
+    ../../modules/services/qbittorrent.nix
+    ../../modules/services/prowlarr.nix
+    ../../modules/services/flaresolverr.nix
+    ../../modules/services/sonarr.nix
+    ../../modules/services/radarr.nix
+    ../../modules/services/lidarr.nix
+    ../../modules/services/bazarr.nix
+    ../../modules/services/seerr.nix
+    ../../modules/services/slskd.nix
+    ../../modules/services/soularr.nix
+    ../../modules/services/beszel.nix
+    ../../modules/services/beszel-agent.nix
+    ../../modules/services/scrutiny.nix
+    ../../modules/services/homepage.nix
+    ../../modules/services/cliproxyapi.nix
   ];
 
   # nouveau deadlocks when waking the GPU from runtime suspend.
@@ -123,11 +123,11 @@
 
   home-manager.users.${config.owner.username} = {
     imports = [
-      ../../modules/home/shell.nix
-      ../../modules/home/git.nix
-      ../../modules/home/dev.nix
-      ../../modules/home/claude-code.nix
-      ../../modules/home/opencode.nix
+      ../../modules/cli/shell.nix
+      ../../modules/cli/git.nix
+      ../../modules/cli/dev.nix
+      ../../modules/cli/claude-code.nix
+      ../../modules/cli/opencode.nix
       ../../modules/home/apps/ghostty.nix
       ../../modules/home/apps/grok-build.nix
       ../../modules/home/apps/t3code.nix

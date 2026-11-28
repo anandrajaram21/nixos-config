@@ -3,32 +3,32 @@
 
 {
   imports = [
-    ../../modules/system/shared.nix
-    ../../modules/system/fonts.nix
-    ../../modules/system/darwin-base.nix
-    ../../modules/system/mac-defaults.nix
-    ../../modules/system/apps/1password.nix
-    ../../modules/system/apps/antigravity-cli.nix
-    ../../modules/system/apps/betterdisplay.nix
-    ../../modules/system/apps/cmux.nix
-    ../../modules/system/apps/ghostty.nix
-    ../../modules/system/apps/grok-bot.nix
+    ../../modules/base/shared.nix
+    ../../modules/base/fonts.nix
+    ../../modules/base/darwin.nix
+    ../../modules/mac/defaults.nix
+    ../../modules/apps/1password.nix
+    ../../modules/cli/antigravity-cli.nix
+    ../../modules/apps/betterdisplay.nix
+    ../../modules/apps/cmux.nix
+    ../../modules/apps/ghostty.nix
+    ../../modules/apps/grok-bot.nix
     ../../modules/system/apps/grok-build.nix
-    ../../modules/system/apps/helium-browser.nix
-    ../../modules/system/apps/hex.nix
-    ../../modules/system/apps/local.nix
-    ../../modules/system/apps/obsidian.nix
-    ../../modules/system/apps/orbstack.nix
-    ../../modules/system/apps/raycast.nix
-    ../../modules/system/apps/slack.nix
-    ../../modules/system/apps/spotify.nix
-    ../../modules/system/apps/t3code-cask.nix
-    ../../modules/system/apps/tablepro.nix
-    ../../modules/system/apps/tailscale-app.nix
-    ../../modules/system/apps/velja.nix
-    ../../modules/system/apps/vorssaint.nix
-    ../../modules/system/apps/vscode.nix
-    ../../modules/system/apps/zoom.nix
+    ../../modules/apps/helium-browser.nix
+    ../../modules/apps/hex.nix
+    ../../modules/apps/local.nix
+    ../../modules/apps/obsidian.nix
+    ../../modules/apps/orbstack.nix
+    ../../modules/apps/raycast.nix
+    ../../modules/apps/slack.nix
+    ../../modules/apps/spotify.nix
+    ../../modules/apps/t3code-cask.nix
+    ../../modules/apps/tablepro.nix
+    ../../modules/apps/tailscale-app.nix
+    ../../modules/apps/velja.nix
+    ../../modules/apps/vorssaint.nix
+    ../../modules/apps/vscode.nix
+    ../../modules/apps/zoom.nix
   ];
 
   networking.hostName = "mercury";
@@ -45,13 +45,13 @@
     { lib, ... }:
     {
       imports = [
-        ../../modules/home/shell.nix
-        ../../modules/home/git.nix
-        ../../modules/home/dev.nix
-        ../../modules/home/claude-code.nix
-        ../../modules/home/opencode.nix
-        ../../modules/home/mac-user.nix
-        ../../modules/home/mac-wallpaper.nix
+        ../../modules/cli/shell.nix
+        ../../modules/cli/git.nix
+        ../../modules/cli/dev.nix
+        ../../modules/cli/claude-code.nix
+        ../../modules/cli/opencode.nix
+        ../../modules/mac/user.nix
+        ../../modules/mac/wallpaper.nix
         ../../modules/home/apps/1password.nix
         ../../modules/home/apps/cmux.nix
         ../../modules/home/apps/ghostty.nix
