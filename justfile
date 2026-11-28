@@ -6,42 +6,39 @@ default:
 check:
     nix flake check --no-build --all-systems
 
-# Print both hosts' system drvPaths; works from either OS
+# Print every host's system drvPath; works from either OS
 eval-all:
-    nix eval --raw .#darwinConfigurations.mercury.system.drvPath && echo
-    nix eval --raw .#nixosConfigurations.saturn.config.system.build.toplevel.drvPath && echo
+    #!/usr/bin/env bash
+    set -euo pipefail
+    for kind in darwinConfigurations nixosConfigurations; do
+      for h in $(nix eval --raw ".#$kind" --apply 'c: toString (builtins.attrNames c)'); do
+        echo "$h $(nix eval --raw ".#$kind.$h.config.system.build.toplevel.drvPath")"
+      done
+    done
 
-# Build mercury without activating (run on mercury)
-build-mercury:
-    darwin-rebuild build --flake .#mercury
+# The host to build: this machine's hostname, unless given (just switch saturn)
+host := `hostname -s`
+rebuild := if os() == "macos" { "darwin-rebuild" } else { "nixos-rebuild" }
 
-# Build and activate mercury (run on mercury)
-switch-mercury:
-    sudo darwin-rebuild switch --flake .#mercury
+# Build a host without activating it
+build name=host:
+    {{rebuild}} build --flake .#{{name}}
 
-# Roll mercury back to the previous generation (run on mercury)
-rollback-mercury:
-    sudo darwin-rebuild switch --rollback
+# Build and activate a host
+switch name=host:
+    sudo {{rebuild}} switch --flake .#{{name}}
 
-# Build saturn without activating (run on saturn)
-build-saturn:
-    nixos-rebuild build --flake .#saturn
+# Roll back to the previous generation
+rollback:
+    sudo {{rebuild}} switch --rollback
 
-# Show what building saturn would fetch or build, without building
-dry-build-saturn:
-    nixos-rebuild dry-build --flake .#saturn
+# Show what building a NixOS host would fetch or build, without building
+dry-build name=host:
+    nixos-rebuild dry-build --flake .#{{name}}
 
-# Build and activate saturn (run on saturn)
-switch-saturn:
-    sudo nixos-rebuild switch --flake .#saturn
-
-# Build saturn and make it the default on next boot, without activating now (run on saturn)
-boot-saturn:
-    sudo nixos-rebuild boot --flake .#saturn
-
-# Roll saturn back to the previous generation (run on saturn)
-rollback-saturn:
-    sudo nixos-rebuild switch --rollback
+# Build a NixOS host and use it from the next boot, without activating now
+boot name=host:
+    sudo nixos-rebuild boot --flake .#{{name}}
 
 # Delete generations and store paths older than 30 days (also runs weekly)
 gc:
@@ -61,7 +58,7 @@ fmt:
 update:
     nix flake update
 
-# Pin saturn's T3 Code server to the latest nightly release (then switch-saturn)
+# Pin the T3 Code server (t3code-server.nix) to the latest nightly release, then run just switch
 bump-t3:
     #!/usr/bin/env bash
     set -euo pipefail

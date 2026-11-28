@@ -1,9 +1,9 @@
 #!/bin/bash
-# Scope: fresh-Mac bootstrap (Homebrew, Nix, age key, first nix-darwin switch) | Host: mercury
-# Usage: ./scripts/mac-setup.sh [host]   (from a clone of this repo)
+# Scope: fresh-Mac bootstrap (Homebrew, Nix, age key, first nix-darwin switch) | Used by: every Mac
+# Usage: ./scripts/mac-setup.sh [host]   (from a clone of this repo; host can be left out if the flake has one Mac)
 set -euo pipefail
 
-HOST="${1:-mercury}"
+HOST="${1:-}"
 REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 KEY_SRC="$HOME/Downloads/keys.txt"
 KEY_DIR="$HOME/Library/Application Support/sops/age"
@@ -35,8 +35,8 @@ if [ -s "$KEY_DST" ]; then
   echo "Already at $KEY_DST."
 else
   until [ -s "$KEY_SRC" ]; do
-    echo "Download keys.txt from 1Password (e.g. my.1password.com in a browser)"
-    echo "and save it as $KEY_SRC."
+    echo "Copy your personal age key (keys.txt, see docs/secrets.md) from wherever"
+    echo "you keep it, such as a password manager, and save it as $KEY_SRC."
     read -r -p "Press Enter once it's there... " _
   done
   mkdir -p "$KEY_DIR"
@@ -47,10 +47,29 @@ else
 fi
 
 cd "$REPO_DIR"
+nixe() { nix --extra-experimental-features "nix-command flakes" "$@"; }
+
+step "Host"
+HOSTS="$(nixe eval --raw .#darwinConfigurations --apply 'c: toString (builtins.attrNames c)')"
+if [ -z "$HOST" ]; then
+  # shellcheck disable=SC2086
+  set -- $HOSTS
+  if [ "$#" -ne 1 ]; then
+    echo "Pass the host to set up as the first argument. Macs in this flake: $HOSTS" >&2
+    exit 1
+  fi
+  HOST="$1"
+fi
+case " $HOSTS " in
+  *" $HOST "*) echo "$HOST" ;;
+  *) echo "No Mac named $HOST in this flake. Macs: $HOSTS" >&2; exit 1 ;;
+esac
 
 step "Casks with .pkg installers"
 # Their installers need sudo, which brew bundle can't prompt for during the switch.
+CASKS="$(nixe eval --raw ".#darwinConfigurations.$HOST.config.homebrew.casks" --apply 'cs: toString (map (c: c.name) cs)')"
 for cask in tailscale-app; do
+  case " $CASKS " in *" $cask "*) ;; *) continue ;; esac
   if brew list --cask "$cask" >/dev/null 2>&1; then
     echo "$cask already installed."
   else
@@ -71,7 +90,15 @@ else
 fi
 
 step "Repo remote -> SSH"
-git remote set-url origin git@github.com:anandrajaram21/nixos-config.git
+ORIGIN="$(git remote get-url origin)"
+case "$ORIGIN" in
+  https://github.com/*)
+    SSH_URL="git@github.com:${ORIGIN#https://github.com/}"
+    git remote set-url origin "$SSH_URL"
+    echo "origin is now $SSH_URL."
+    ;;
+  *) echo "Left origin as $ORIGIN." ;;
+esac
 
 step "Done"
 echo "Open a new terminal."
