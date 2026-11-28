@@ -4,13 +4,7 @@
 
 Headless home server: NixOS on an old gaming laptop, managed over SSH.
 
-- [Hardware](#hardware)
-- [Everyday use](#everyday-use)
-- [Services](#services)
-- [Storage](#storage)
-- [Installing](#installing)
-- [NVIDIA driver](#nvidia-driver)
-- [Known issues](#known-issues)
+**Contents:** [Hardware](#hardware) · [Everyday use](#everyday-use) · [Services](#services) · [Storage](#storage) · [Installing](#installing) · [NVIDIA driver](#nvidia-driver) · [Known issues](#known-issues)
 
 See also [Media setup](saturn-media-setup.md), [Monitoring](saturn-monitoring.md)
 and [Secrets](secrets.md).

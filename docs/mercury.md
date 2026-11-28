@@ -4,11 +4,7 @@
 
 Apple Silicon MacBook running nix-darwin, Homebrew and Home Manager.
 
-- [Setting up a new Mac](#setting-up-a-new-mac)
-- [Everyday use](#everyday-use)
-- [App settings](#app-settings)
-- [Installing apps](#installing-apps)
-- [App permissions after updates](#app-permissions-after-updates)
+**Contents:** [Setting up a new Mac](#setting-up-a-new-mac) · [Everyday use](#everyday-use) · [App settings](#app-settings) · [Installing apps](#installing-apps) · [App permissions after updates](#app-permissions-after-updates)
 
 ## Setting up a new Mac
 

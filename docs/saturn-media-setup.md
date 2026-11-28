@@ -15,17 +15,7 @@ other at `127.0.0.1`, since they all run on saturn.
 Keep these as you go: the Jellyfin, Sonarr, Radarr, Lidarr and slskd API keys,
 and the qBittorrent login.
 
-1. [Jellyfin](#1-jellyfin)
-2. [qBittorrent](#2-qbittorrent)
-3. [Sonarr](#3-sonarr)
-4. [Radarr](#4-radarr)
-5. [Lidarr](#5-lidarr)
-6. [Prowlarr](#6-prowlarr)
-7. [Bazarr](#7-bazarr)
-8. [Seerr](#8-seerr)
-9. [slskd](#9-slskd)
-10. [Soularr](#10-soularr)
-11. [Testing](#11-testing)
+**Contents:** [Jellyfin](#1-jellyfin) · [qBittorrent](#2-qbittorrent) · [Sonarr](#3-sonarr) · [Radarr](#4-radarr) · [Lidarr](#5-lidarr) · [Prowlarr](#6-prowlarr) · [Bazarr](#7-bazarr) · [Seerr](#8-seerr) · [slskd](#9-slskd) · [Soularr](#10-soularr) · [Testing](#11-testing)
 
 ## 1. Jellyfin
 

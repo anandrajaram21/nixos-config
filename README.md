@@ -1,46 +1,54 @@
-<img src="assets/icon.svg" width="80" alt="NixOS logo">
+<div align="center">
 
-# nixos-config
+<img src="assets/icon.svg" width="96" alt="NixOS logo">
 
-Nix configuration for my machines, using flakes,
-[Home Manager](https://github.com/nix-community/home-manager),
-[nix-darwin](https://github.com/nix-darwin/nix-darwin),
-[disko](https://github.com/nix-community/disko) and
-[sops-nix](https://github.com/Mic92/sops-nix).
+<h1>nixos-config</h1>
 
-| Host | Machine | Platform | Guide |
+<p>Nix configuration for my MacBook and home server.</p>
+
+<p>
+<a href="docs/mercury.md">mercury</a> ·
+<a href="docs/saturn.md">saturn</a> ·
+<a href="docs/secrets.md">secrets</a> ·
+<a href="docs/adding-a-host.md">adding a host</a>
+</p>
+
+</div>
+
+<br>
+
+## Hosts
+
+| Host | Machine | System | Guide |
 |---|---|---|---|
-| `mercury` | Apple Silicon MacBook | macOS with nix-darwin, `aarch64-darwin` | [docs/mercury.md](docs/mercury.md) |
-| `saturn` | Headless home server (i7-8750H, GTX 1060) | NixOS, `x86_64-linux` | [docs/saturn.md](docs/saturn.md) |
+| **mercury** | Apple Silicon MacBook | macOS, nix-darwin, Homebrew | [docs/mercury.md](docs/mercury.md) |
+| **saturn** | Home server, i7-8750H and GTX 1060 | NixOS, disko, headless | [docs/saturn.md](docs/saturn.md) |
+
+Both hosts use Home Manager for user config and
+[sops-nix](https://github.com/Mic92/sops-nix) for secrets. Inputs track
+`nixos-unstable` and are pinned in `flake.lock`.
 
 ## What's in it
 
-**Every host**
+| Area | Includes | Hosts |
+|---|---|---|
+| **Shell** | fish, starship, zoxide, direnv, eza, neovim | all |
+| **Git** | git and gh, with SSH commit signing | all |
+| **Languages** | Node (fnm), Python (uv), Bun, pnpm, PHP | all |
+| **Coding agents** | Claude Code, OpenCode, Grok Build, Antigravity CLI, T3 Code | all |
+| **macOS** | Dock, trackpad, keyboard, menu bar and lock screen settings; wallpaper | mercury |
+| **Apps** | Ghostty, 1Password, Raycast, OrbStack, VS Code, Obsidian, Slack, Spotify, Zoom and others | mercury |
 
-- fish with starship, zoxide, direnv and eza; neovim
-- git and gh, with SSH commit signing
-- Node (fnm), Python (uv), Bun, pnpm, PHP
-- Claude Code, OpenCode, Grok Build, Antigravity CLI and T3 Code, with their
-  settings
+### saturn services
 
-**mercury**
+Each one is served at `https://<name>.home.anandrajaram.dev`, reachable only
+over Tailscale.
 
-- macOS settings: Dock, trackpad, keyboard, menu bar, lock screen, wallpaper
-- GUI apps (Ghostty, 1Password, Raycast, OrbStack, VS Code, Obsidian, Slack,
-  Spotify, Zoom and others) from nixpkgs, Homebrew casks or the App Store
-
-**saturn**
-
-- SSH, Tailscale and the NVIDIA driver
-- Media: Jellyfin, Seerr, Sonarr, Radarr, Lidarr, Prowlarr, Bazarr,
-  qBittorrent, slskd and Soularr
-- Monitoring: Homepage, Beszel and Scrutiny
-- CLIProxyAPI and a T3 Code server
-
-Each saturn service is served at `https://<name>.home.anandrajaram.dev`,
-reachable only over Tailscale.
-
-Secrets are encrypted with sops in `secrets/` and decrypted on each machine.
+| Group | Services |
+|---|---|
+| **Media** | Jellyfin, Seerr, Sonarr, Radarr, Lidarr, Prowlarr, Bazarr, qBittorrent, slskd, Soularr |
+| **Monitoring** | Homepage, Beszel, Scrutiny |
+| **Other** | CLIProxyAPI, T3 Code server |
 
 ## How it's organised
 
@@ -51,18 +59,37 @@ Secrets are encrypted with sops in `secrets/` and decrypted on each machine.
 - Every import is a plain path. There are no directory loaders.
 - An app has up to two modules: `modules/system/apps/<app>.nix` installs it,
   and `modules/home/apps/<app>.nix` holds its config, if it has any.
-- Unfree packages are allowed by name, in the module that needs them. There's
-  no global `allowUnfree`.
-- Server modules only install, run and route a service. The service's own
-  settings are made in its web UI and written down in `docs/`.
+- Unfree packages are allowed by name, in the module that needs them.
+- Server modules only install, run and route a service. Its settings are made
+  in its web UI and written down in `docs/`.
 - Packages come from nixpkgs where possible. Homebrew and the App Store are
   only used for Mac apps nixpkgs doesn't cover.
 - Secrets never go in Nix files; modules reference the decrypted files by
   path.
-- Inputs track `nixos-unstable` and are pinned in `flake.lock`. They're only
-  updated on purpose.
 
 ## Layout
+
+```text
+.
+├── flake.nix           inputs, hosts, checks, formatter
+├── justfile            commands: switch, check, update, sync, ...
+├── hosts/              one folder per machine: its module list and hardware
+├── modules/
+│   ├── system/         NixOS and nix-darwin modules
+│   │   ├── apps/       one module per app, installs it
+│   │   └── services/   one module per saturn service
+│   └── home/           Home Manager modules
+│       └── apps/       app config, paired by name with system/apps/
+├── secrets/            sops-encrypted secrets
+├── docs/               setup and maintenance guides
+├── scripts/            new-Mac setup, app settings sync
+└── assets/             icon, wallpapers
+```
+
+<details>
+<summary>Every file</summary>
+
+<br>
 
 ```text
 .
@@ -126,15 +153,7 @@ Secrets are encrypted with sops in `secrets/` and decrypted on each machine.
 └── AGENTS.md                          rules and module list for AI coding agents
 ```
 
-| Input | Tracks |
-|---|---|
-| `nixpkgs` | `nixos-unstable` |
-| `home-manager` | `master` |
-| `nix-darwin` | `master` |
-| `disko` | `master` |
-| `sops-nix` | `master` |
-
-All inputs use the same `nixpkgs`.
+</details>
 
 ## Docs
 
@@ -148,5 +167,8 @@ All inputs use the same `nixpkgs`.
 | [Adding a host](docs/adding-a-host.md) | Adding a new machine |
 | [AGENTS.md](AGENTS.md) | Rules for AI coding agents |
 
-The NixOS logo is from [NixOS/branding](https://github.com/NixOS/branding), by
-Tim Cuthbertson, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+<br>
+
+<div align="center">
+<sub>NixOS logo from <a href="https://github.com/NixOS/branding">NixOS/branding</a> by Tim Cuthbertson, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</sub>
+</div>
