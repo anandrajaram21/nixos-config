@@ -16,25 +16,25 @@
     ../../modules/mac/defaults.nix
     ../../modules/mac/user.nix
     ../../modules/mac/wallpaper.nix
-    ../../modules/apps/1password.nix
+    ../../modules/apps/1password-mac.nix
     ../../modules/apps/betterdisplay.nix
     ../../modules/apps/cmux.nix
-    ../../modules/apps/ghostty.nix
+    ../../modules/apps/ghostty-mac.nix
     ../../modules/apps/grok-bot.nix
-    ../../modules/apps/helium-browser.nix
+    ../../modules/apps/helium-browser-mac.nix
     ../../modules/apps/hex.nix
-    ../../modules/apps/local.nix
+    ../../modules/apps/local-mac.nix
     ../../modules/apps/obsidian.nix
     ../../modules/apps/orbstack.nix
     ../../modules/apps/raycast.nix
     ../../modules/apps/slack.nix
     ../../modules/apps/spotify.nix
-    ../../modules/apps/t3code-cask.nix
+    ../../modules/apps/t3code-mac.nix
     ../../modules/apps/tablepro.nix
     ../../modules/apps/tailscale-app.nix
     ../../modules/apps/velja.nix
     ../../modules/apps/vorssaint.nix
-    ../../modules/apps/vscode.nix
+    ../../modules/apps/vscode-mac.nix
     ../../modules/apps/zoom.nix
   ];
 

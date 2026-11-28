@@ -134,14 +134,14 @@ secrets, and copy `mercury` or `saturn` as a starting point for your machines.
 │   │   ├── user.nix                   PATH, sops and age
 │   │   └── wallpaper.nix              desktop wallpaper
 │   ├── apps/                          installs one app each (nixpkgs, cask or App Store), with its config
-│   │   ├── t3code-cask.nix            Mac: T3 Code Nightly (official cask)
+│   │   ├── t3code-mac.nix             Mac: T3 Code Nightly (official cask)
 │   │   ├── t3code-server.nix          headless NixOS: T3 Code server as a boot service
-│   │   ├── t3code-appimage.nix        NixOS desktop: T3 Code AppImage (not used yet)
+│   │   ├── t3code-linux.nix           NixOS desktop: T3 Code AppImage (not used yet)
 │   │   ├── t3code-settings.nix        T3 Code settings, added by each of the three above
 │   │   ├── obsidian.nix, slack.nix, spotify.nix, zoom.nix
-│   │   └── 1password.nix, betterdisplay.nix, cmux.nix, ghostty.nix, grok-bot.nix,
-│   │       helium-browser.nix, hex.nix, local.nix, orbstack.nix, raycast.nix,
-│   │       tablepro.nix, tailscale-app.nix, velja.nix, vorssaint.nix, vscode.nix (Mac only)
+│   │   └── 1password-mac.nix, betterdisplay.nix, cmux.nix, ghostty-mac.nix, grok-bot.nix,
+│   │       helium-browser-mac.nix, hex.nix, local-mac.nix, orbstack.nix, raycast.nix,
+│   │       tablepro.nix, tailscale-app.nix, velja.nix, vorssaint.nix, vscode-mac.nix (Mac only)
 │   └── services/                      NixOS services, each at https://<name>.<domain>
 │       ├── caddy.nix                  HTTPS reverse proxy on Tailscale; defines homeProxy.{domain,routes}
 │       ├── media.nix                  `media` group and media.dataDir (/data)

@@ -46,7 +46,7 @@ def vorssaint_export():
 APPS = {
     "t3code": {
         "module": "t3code-settings.nix",
-        "imported_by": ["t3code-cask.nix", "t3code-server.nix", "t3code-appimage.nix"],
+        "imported_by": ["t3code-mac.nix", "t3code-server.nix", "t3code-linux.nix"],
         "installed": "~/.t3/userdata",
         "sources": [
             ("serverSettings", read_json(".t3/userdata/settings.json")),

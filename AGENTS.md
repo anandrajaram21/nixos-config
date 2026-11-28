@@ -61,6 +61,10 @@ Rules:
   embedded (`useGlobalPkgs`, `useUserPackages`); there are no
   `homeConfigurations`. A host's own `home-manager.users.<user>` block only
   holds `home.stateVersion` and that host's personal settings.
+- **Platform suffixes.** If a module only works on one platform but the app
+  also runs on the other, name it `<app>-mac.nix` or `<app>-linux.nix`, so
+  the other platform's module can sit next to it (`t3code-mac.nix`,
+  `t3code-linux.nix`). Apps that only exist on one platform keep plain names.
 - **Settings that `just sync` edits** (`<app>Settings = { ... };`) stay in the
   module's top-level `let`, indented two spaces, where
   `scripts/sync-settings.py` looks for them.
