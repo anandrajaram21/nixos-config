@@ -61,7 +61,7 @@ or choose the entry for the next boot with
 
 ## Services
 
-Each service in `modules/system/services/` is served at
+Each service in `modules/services/` is served at
 `https://<name>.home.anandrajaram.dev`, and only reachable over Tailscale:
 
 ```text
@@ -98,7 +98,7 @@ How the addresses work:
   zone DNS" token for this zone only). Nothing needs to be reachable from the
   internet, and public certificate logs don't list the service names. Unknown
   names get no response, and ports 80 and 443 are only open on `tailscale0`.
-- To add a service, write a module in `modules/system/services/` that enables
+- To add a service, write a module in `modules/services/` that enables
   it and sets `homeProxy.routes.<name> = <port>;`, and import it from the
   host. The DNS record and certificate already cover the new name.
 
@@ -203,7 +203,7 @@ After the first boot, over SSH:
 
 ## NVIDIA driver
 
-`modules/system/nvidia.nix` replaces nouveau with the NVIDIA driver. After a
+`modules/hardware/nvidia.nix` replaces nouveau with the NVIDIA driver. After a
 rebuild (which builds the kernel module), reboot and check it with
 `nvidia-smi`.
 
@@ -232,7 +232,7 @@ systemd units, and Nix builds.
 
 - On the installed system, `boot.kernelParams = [ "nouveau.runpm=0" ]` keeps
   the GPU from powering down. It's only set when nouveau is in use, i.e. when
-  `modules/system/nvidia.nix` isn't imported.
+  `modules/hardware/nvidia.nix` isn't imported.
 - On the installer, while the console still works, run
   `echo on | sudo tee /sys/bus/pci/devices/0000:01:00.0/power/control` before
   switching the monitor's input or running anything that scans PCI devices

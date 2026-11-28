@@ -1,4 +1,4 @@
-# Scope: NixOS system (Soularr container: fills Lidarr's wanted albums from Soulseek through slskd; no web UI, config.ini written by hand) | Used by: saturn
+# Scope: Soularr container: fills Lidarr's wanted albums from Soulseek through slskd; no web UI, config.ini written by hand (NixOS) | Used by: saturn
 { config, ... }:
 
 let

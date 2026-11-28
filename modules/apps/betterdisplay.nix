@@ -1,4 +1,4 @@
-# Scope: nix-darwin system (BetterDisplay) | Used by: mercury
+# Scope: BetterDisplay (macOS) | Used by: mercury
 { pkgs, ... }:
 
 {

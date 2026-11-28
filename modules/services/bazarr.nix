@@ -1,4 +1,4 @@
-# Scope: NixOS system (Bazarr at bazarr.<domain>: subtitles for Sonarr and Radarr) | Used by: saturn
+# Scope: Bazarr at bazarr.<domain>: subtitles for Sonarr and Radarr (NixOS) | Used by: saturn
 { config, ... }:
 
 {

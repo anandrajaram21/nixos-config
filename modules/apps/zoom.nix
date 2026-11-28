@@ -1,4 +1,4 @@
-# Scope: Cross-OS system, NixOS + nix-darwin (Zoom) | Used by: mercury
+# Scope: Zoom (every platform) | Used by: mercury
 { pkgs, ... }:
 
 {

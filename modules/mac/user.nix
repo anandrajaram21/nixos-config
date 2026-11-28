@@ -1,4 +1,4 @@
-# Scope: macOS user setup: PATH, sops and age, login message | Used by: mercury
+# Scope: User setup: PATH, sops and age, login message (macOS) | Used by: mercury
 {
   home-manager.sharedModules = [
     (

@@ -1,4 +1,4 @@
-# Scope: Claude Code CLI and its settings; routes through cliproxy when cliproxy.url is set | Used by: mercury, saturn
+# Scope: Claude Code CLI and its settings; routes through cliproxy when cliproxy.url is set (every platform) | Used by: mercury, saturn
 {
   allowedUnfreePackages = [ "claude-code" ];
 

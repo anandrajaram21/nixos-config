@@ -1,4 +1,4 @@
-# Scope: nix-darwin system (TablePro, Homebrew cask) | Used by: mercury
+# Scope: TablePro, Homebrew cask (macOS) | Used by: mercury
 {
   homebrew.casks = [ "tablepro" ];
 }

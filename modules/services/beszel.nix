@@ -1,4 +1,4 @@
-# Scope: NixOS system (Beszel hub at beszel.<domain>: CPU, memory, disk, network, GPU and container history and alerts for every agent) | Used by: saturn
+# Scope: Beszel hub at beszel.<domain>: CPU, memory, disk, network, GPU and container history and alerts for every agent (NixOS) | Used by: saturn
 { config, ... }:
 
 {

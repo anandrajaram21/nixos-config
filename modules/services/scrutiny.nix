@@ -1,4 +1,4 @@
-# Scope: NixOS system (Scrutiny at scrutiny.<domain>: SMART disk health and failure warnings; reads SMART only) | Used by: saturn
+# Scope: Scrutiny at scrutiny.<domain>: SMART disk health and failure warnings; reads SMART only (NixOS) | Used by: saturn
 { config, ... }:
 
 {

@@ -53,13 +53,13 @@ over Tailscale.
 
 ## How it's organised
 
-- Each file in `modules/` sets up one thing: an app, a service, a driver or
-  the shell. Modules don't import each other.
-- Each host's `hosts/<name>/default.nix` lists the modules it uses, plus
-  anything specific to that machine (hardware, mounts, bus IDs, the domain).
+- Each file in `modules/` sets up one thing (an app, a CLI tool, a service, a
+  driver) completely: it installs it and writes its config. Modules don't
+  import each other.
+- Each host's `hosts/<name>/default.nix` is one list of the modules it uses,
+  plus anything specific to that machine (hardware, mounts, bus IDs, the
+  domain).
 - Every import is a plain path. There are no directory loaders.
-- An app has up to two modules: `modules/system/apps/<app>.nix` installs it,
-  and `modules/home/apps/<app>.nix` holds its config, if it has any.
 - Unfree packages are allowed by name, in the module that needs them.
 - Server modules only install, run and route a service. Its settings are made
   in its web UI and written down in `docs/`.
@@ -85,11 +85,12 @@ secrets, and copy `mercury` or `saturn` as a starting point for your machines.
 ├── justfile            commands: switch, check, update, sync, ...
 ├── hosts/              one folder per machine: its module list and hardware
 ├── modules/
-│   ├── system/         NixOS and nix-darwin modules
-│   │   ├── apps/       one module per app, installs it
-│   │   └── services/   one module per saturn service
-│   └── home/           Home Manager modules
-│       └── apps/       app config, paired by name with system/apps/
+│   ├── base/           what every Mac, NixOS machine or server needs
+│   ├── hardware/       drivers
+│   ├── cli/            terminal tools and their config
+│   ├── apps/           one module per app: installs and configures it
+│   ├── mac/            macOS settings
+│   └── services/       one module per saturn service
 ├── secrets/            sops-encrypted secrets
 ├── docs/               setup and maintenance guides
 ├── scripts/            new-Mac setup, app settings sync
@@ -112,44 +113,42 @@ secrets, and copy `mercury` or `saturn` as a starting point for your machines.
 │   ├── common.yaml                    secrets for every host
 │   └── saturn.yaml                    saturn only: Cloudflare token, CLIProxyAPI management key
 ├── modules/
-│   ├── system/
+│   ├── base/
 │   │   ├── shared.nix                 every host (required): owner and unfree options, sops, nix, fish
 │   │   ├── fonts.nix                  every host: GeistMono Nerd Font
-│   │   ├── nixos-base.nix             every NixOS host: boot, nix gc, user, Tailscale, base packages
-│   │   ├── server.nix                 headless servers: OpenSSH, keys only
-│   │   ├── nvidia.nix                 NVIDIA driver and PRIME offload
-│   │   ├── darwin-base.nix            every Mac: primary user, nix gc, sops key, Homebrew
-│   │   ├── mac-defaults.nix           every Mac: Dock, trackpad, keyboard, menu bar, lock
-│   │   ├── services/                  NixOS services, each at https://<name>.<domain>
-│   │   │   ├── caddy.nix              HTTPS reverse proxy on Tailscale; defines homeProxy.{domain,routes}
-│   │   │   ├── media.nix              `media` group and media.dataDir (/data)
-│   │   │   ├── jellyfin.nix, seerr.nix, sonarr.nix, radarr.nix, lidarr.nix, prowlarr.nix,
-│   │   │   │   flaresolverr.nix, bazarr.nix, qbittorrent.nix, slskd.nix, soularr.nix
-│   │   │   ├── homepage.nix, beszel.nix, beszel-agent.nix, scrutiny.nix
-│   │   │   └── cliproxyapi.nix        API proxy for OpenAI, Claude, Gemini, Codex and Grok subscriptions
-│   │   └── apps/                      installs one app each (nixpkgs, cask or App Store)
-│   │       ├── t3code-cask.nix        Mac: T3 Code Nightly (official cask)
-│   │       ├── t3code-server.nix      headless NixOS: T3 Code server as a boot service
-│   │       ├── t3code-appimage.nix    NixOS desktop: T3 Code AppImage (not used yet)
-│   │       ├── grok-build.nix         every host: Grok Build (`grok`)
-│   │       ├── antigravity-cli.nix    every host: Antigravity CLI (`agy`)
-│   │       ├── obsidian.nix, slack.nix, spotify.nix, zoom.nix
-│   │       └── 1password.nix, betterdisplay.nix, cmux.nix, ghostty.nix, grok-bot.nix,
-│   │           helium-browser.nix, hex.nix, local.nix, orbstack.nix, raycast.nix,
-│   │           tablepro.nix, tailscale-app.nix, velja.nix, vorssaint.nix, vscode.nix (Mac only)
-│   └── home/
-│       ├── shell.nix                  every host: fish, starship, zoxide, direnv, eza, neovim
-│       ├── git.nix                    every host: git, gh, SSH signing, GitHub SSH key
-│       ├── dev.nix                    every host: CLI tools, Node, Python, Bun, pnpm, PHP
-│       ├── claude-code.nix            every host: Claude Code and its settings
-│       ├── opencode.nix               every host: OpenCode and its settings
-│       ├── mac-user.nix               Mac: PATH, sops and age
-│       ├── mac-wallpaper.nix          Mac: desktop wallpaper
-│       └── apps/                      app config; the app comes from system/apps/<same name>
-│           ├── t3code.nix             every host
-│           ├── ghostty.nix            every host
-│           ├── grok-build.nix         every host
-│           └── 1password.nix, orbstack.nix, cmux.nix, hex.nix, vorssaint.nix (Mac only)
+│   │   ├── darwin.nix                 every Mac: primary user, nix gc, sops key, Homebrew
+│   │   ├── nixos.nix                  every NixOS host: boot, nix gc, user, Tailscale, base packages
+│   │   └── server.nix                 headless servers: OpenSSH, keys only
+│   ├── hardware/
+│   │   └── nvidia.nix                 NVIDIA driver and PRIME offload
+│   ├── cli/                           every host
+│   │   ├── shell.nix                  fish, starship, zoxide, direnv, eza, neovim
+│   │   ├── git.nix                    git, gh, SSH signing, GitHub SSH key
+│   │   ├── dev.nix                    CLI tools, Node, Python, Bun, pnpm, PHP
+│   │   ├── claude-code.nix            Claude Code and its settings
+│   │   ├── opencode.nix               OpenCode and its settings
+│   │   ├── grok-build.nix             Grok Build (`grok`) and its config
+│   │   └── antigravity-cli.nix        Antigravity CLI (`agy`)
+│   ├── mac/
+│   │   ├── defaults.nix               Dock, trackpad, keyboard, menu bar, lock screen
+│   │   ├── user.nix                   PATH, sops and age
+│   │   └── wallpaper.nix              desktop wallpaper
+│   ├── apps/                          installs one app each (nixpkgs, cask or App Store), with its config
+│   │   ├── t3code-cask.nix            Mac: T3 Code Nightly (official cask)
+│   │   ├── t3code-server.nix          headless NixOS: T3 Code server as a boot service
+│   │   ├── t3code-appimage.nix        NixOS desktop: T3 Code AppImage (not used yet)
+│   │   ├── t3code-settings.nix        T3 Code settings, added by each of the three above
+│   │   ├── obsidian.nix, slack.nix, spotify.nix, zoom.nix
+│   │   └── 1password.nix, betterdisplay.nix, cmux.nix, ghostty.nix, grok-bot.nix,
+│   │       helium-browser.nix, hex.nix, local.nix, orbstack.nix, raycast.nix,
+│   │       tablepro.nix, tailscale-app.nix, velja.nix, vorssaint.nix, vscode.nix (Mac only)
+│   └── services/                      NixOS services, each at https://<name>.<domain>
+│       ├── caddy.nix                  HTTPS reverse proxy on Tailscale; defines homeProxy.{domain,routes}
+│       ├── media.nix                  `media` group and media.dataDir (/data)
+│       ├── jellyfin.nix, seerr.nix, sonarr.nix, radarr.nix, lidarr.nix, prowlarr.nix,
+│       │   flaresolverr.nix, bazarr.nix, qbittorrent.nix, slskd.nix, soularr.nix
+│       ├── homepage.nix, beszel.nix, beszel-agent.nix, scrutiny.nix
+│       └── cliproxyapi.nix            API proxy for OpenAI, Claude, Gemini, Codex and Grok subscriptions
 ├── hosts/
 │   ├── mercury/default.nix            module list, hostname, state versions
 │   └── saturn/

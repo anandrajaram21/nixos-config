@@ -1,4 +1,4 @@
-# Scope: NixOS system (Radarr at radarr.<domain>: movies, imported into the media tree) | Used by: saturn
+# Scope: Radarr at radarr.<domain>: movies, imported into the media tree (NixOS) | Used by: saturn
 { config, ... }:
 
 {

@@ -1,4 +1,4 @@
-# Scope: Vorssaint (Homebrew cask), with its settings applied at every app launch | Used by: mercury
+# Scope: Vorssaint (Homebrew cask), with its settings applied at every app launch (macOS) | Used by: mercury
 { lib, ... }:
 
 let

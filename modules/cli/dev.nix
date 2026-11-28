@@ -1,4 +1,4 @@
-# Scope: CLI dev tools and language runtimes: Node via fnm, Python via uv, Bun, PHP | Used by: mercury, saturn
+# Scope: CLI dev tools and language runtimes: Node via fnm, Python via uv, Bun, PHP (every platform) | Used by: mercury, saturn
 {
   home-manager.sharedModules = [
     (

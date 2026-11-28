@@ -1,4 +1,4 @@
-# Scope: nix-darwin system (Velja, Mac App Store via mas) | Used by: mercury
+# Scope: Velja, Mac App Store via mas (macOS) | Used by: mercury
 {
   homebrew = {
     brews = [ "mas" ];

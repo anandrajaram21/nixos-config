@@ -23,21 +23,25 @@ organised, `docs/` holds the how-tos, and this file holds the rules.
 flake.nix                      mkNixos / mkDarwin: input modules + embedded Home Manager + owner.nix + ./hosts/<name>
 owner.nix                      the owner's user name, git identity, signing key and time zone
 hosts/<name>/default.nix       the modules this host uses, plus hardware and host-only settings
-modules/system/*.nix           system modules (NixOS / nix-darwin)
-modules/system/apps/*.nix      one module per app: installs it (nixpkgs, Homebrew cask, App Store)
-modules/system/services/*.nix  one module per server service (NixOS), served through Caddy
-modules/home/*.nix             Home Manager modules for the primary user
-modules/home/apps/*.nix        app config only, paired by name with system/apps/<app>.nix
+modules/base/                  what every host of a kind needs: shared.nix (all), darwin.nix, nixos.nix, server.nix
+modules/hardware/              drivers (nvidia.nix)
+modules/cli/                   terminal tools and their config, for every platform
+modules/apps/                  one module per app: installs it (nixpkgs, Homebrew cask, App Store) and configures it
+modules/mac/                   macOS settings for the primary user
+modules/services/              one module per server service (NixOS), served through Caddy
 ```
 
 Rules:
 
 - **Modules are standalone.** Each file in `modules/` sets up one thing and
   never imports another module. Only `hosts/<name>/default.nix` imports
-  modules, and it lists each one explicitly.
-- **Apps are pairs.** `modules/system/apps/<app>.nix` installs an app (and
-  allows it if unfree). `modules/home/apps/<app>.nix` configures it, only if
-  it has config, and never installs it. A host imports both.
+  modules, and it lists each one explicitly. The one shared piece is
+  `apps/t3code-settings.nix`: a Home Manager module that each T3 Code
+  installer adds to `home-manager.sharedModules`. Hosts don't import it.
+- **One feature, one module, one import.** A module installs its feature at
+  the system level and configures it for the user in the same file, so a
+  host imports it once. A module can only be imported on the platforms its
+  header names (Homebrew options, for example, only exist on macOS).
 - **Services register their own route.** `services/caddy.nix` defines
   `homeProxy.domain` (set by the host) and `homeProxy.routes`. Each service
   module sets `homeProxy.routes.<name> = <port>;` and is served at
@@ -48,15 +52,22 @@ Rules:
   down in `docs/`, so the module works on any host.
 - **No auto-imports.** No `builtins.readDir`, `listFilesRecursive` or
   directory loaders. Every import is a literal path.
-- **System and home are separate.** `modules/system/` holds NixOS and
-  nix-darwin options; `modules/home/` holds Home Manager options. A host
-  imports home modules under
-  `home-manager.users.${config.owner.username}.imports`. Home
-  Manager is embedded (`useGlobalPkgs`, `useUserPackages`); there are no
-  `homeConfigurations`.
-- **`modules/system/shared.nix` is required on every host.** It defines the
-  `owner` and `allowedUnfreePackages` options, and may only use options that exist on both
-  NixOS and nix-darwin. sops-nix is wired per platform in `flake.nix`.
+- **Home Manager parts go in `home-manager.sharedModules`.** Every module is
+  a NixOS / nix-darwin module. Its per-user part (dotfiles, `programs.*`,
+  `home.activation`) is a Home Manager module in
+  `home-manager.sharedModules = [ ({ lib, osConfig, ... }: { ... }) ];`, which
+  applies to the primary user without naming them. Inside it, `lib.hm` is
+  available and system options are read through `osConfig`. Home Manager is
+  embedded (`useGlobalPkgs`, `useUserPackages`); there are no
+  `homeConfigurations`. A host's own `home-manager.users.<user>` block only
+  holds `home.stateVersion` and that host's personal settings.
+- **Settings that `just sync` edits** (`<app>Settings = { ... };`) stay in the
+  module's top-level `let`, indented two spaces, where
+  `scripts/sync-settings.py` looks for them.
+- **`modules/base/shared.nix` is required on every host.** It defines the
+  `owner` and `allowedUnfreePackages` options, and may only use options that
+  exist on both NixOS and nix-darwin. sops-nix is wired per platform in
+  `flake.nix`.
 - **Owner details come from `owner.nix`.** Modules read
   `config.owner.username`, `.fullName`, `.email`, `.sshSigningKey` and
   `.timeZone` (`osConfig.owner.*` in Home Manager). Never hardcode a user
@@ -66,7 +77,9 @@ Rules:
   so do the owner's personal preferences that a module shouldn't force on
   every host that imports it.
 - **Headers.** Every `.nix` file except `hardware-configuration.nix` starts
-  with `# Scope: <what it does> | Used by: <hosts>` (or `| Host: <host>`).
+  with `# Scope: <what it does> (<platform>) | Used by: <hosts>` (or
+  `| Host: <host>`), where the platform is `macOS`, `NixOS` or
+  `every platform`.
   Update `Used by` whenever a host starts or stops importing a module.
 - **Unfree packages** are allowed by name only: add them to
   `allowedUnfreePackages` in the module that uses them. Never set
@@ -77,20 +90,20 @@ Rules:
 ## Where to put new things
 
 - Fits what an existing module already does (see its header)? Add it there.
-- A GUI app: add `modules/system/apps/<app>.nix`, plus
-  `modules/home/apps/<app>.nix` if it has config, and import them from each
-  host that wants the app.
+- A GUI app: add `modules/apps/<app>.nix` that installs it and holds its
+  config, and import it from each host that wants the app. A terminal tool
+  for every platform goes in `modules/cli/` the same way.
 - A new feature (an app with its config, a service, a driver): make a new
   module and import it from each host that wants it. Prefer one module per
   feature over growing a catch-all.
 - Prefer modules that work on every platform. Put platform-only parts in a
   separate module instead of branching on the platform inside one.
-- A server service: add `modules/system/services/<name>.nix` with its
+- A server service: add `modules/services/<name>.nix` with its
   `homeProxy.routes` entry, and import it from the host.
 - Hardware, mounts, keys, bus IDs, hostnames and settings for one host only:
   `hosts/<name>/default.nix`.
 - A fact about the owner that every host shares: a new `owner.*` option in
-  `modules/system/shared.nix`, set in `owner.nix`.
+  `modules/base/shared.nix`, set in `owner.nix`.
 - Secrets: `secrets/*.yaml` via sops, referenced as
   `config.sops.secrets.<name>.path`.
 - Anything Nix can't do (sign-ins, settings made in an app, permissions):
@@ -118,14 +131,14 @@ Rules:
    with `nixos-generate-config --no-filesystems`, and write `disko.nix` with
    the machine's `/dev/disk/by-id/...` path.
 2. Write `hosts/<name>/default.nix` with a header. In `imports`, list
-   `../../modules/system/shared.nix`, the platform base (`nixos-base.nix` or
-   `darwin-base.nix`) and any other system modules (plus
-   `./hardware-configuration.nix` and `./disko.nix` on NixOS). Set
-   `networking.hostName` (the machine's hostname; the `just` commands build
-   the host that matches it) and `system.stateVersion`. In
-   `home-manager.users.${config.owner.username}`, import at least
-   `shell.nix`, `git.nix` and `dev.nix`, and set `home.stateVersion`.
-3. NVIDIA: `nvidia.nix` defaults to the open modules and the `stable` driver,
+   `../../modules/base/shared.nix`, the platform base (`base/nixos.nix` or
+   `base/darwin.nix`), at least `cli/shell.nix`, `cli/git.nix` and
+   `cli/dev.nix`, and any other modules (plus `./hardware-configuration.nix`
+   and `./disko.nix` on NixOS). Set `networking.hostName` (the machine's
+   hostname; the `just` commands build the host that matches it),
+   `system.stateVersion`, and
+   `home-manager.users.${config.owner.username}.home.stateVersion`.
+3. NVIDIA: `hardware/nvidia.nix` defaults to the open modules and the `stable` driver,
    which suit Turing and newer GPUs. Set the PRIME bus IDs in the host; older
    GPUs also need driver overrides there.
 4. In `flake.nix`, add `nixosConfigurations.<name> = mkNixos "<name>";` or

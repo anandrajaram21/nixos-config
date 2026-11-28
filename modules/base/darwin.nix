@@ -1,4 +1,4 @@
-# Scope: nix-darwin system (any Mac) | Used by: mercury
+# Scope: Base for any Mac: primary user, Nix gc, sops key, Homebrew (macOS) | Used by: mercury
 { config, pkgs, ... }:
 
 let

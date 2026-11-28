@@ -95,17 +95,18 @@ host with the same name as the machine they run on.
 1. Copy `hosts/mercury` to `hosts/<name>`, and set `networking.hostName` and
    `networking.computerName` to `<name>`.
 2. In `flake.nix`, add `darwinConfigurations.<name> = mkDarwin "<name>";`.
-3. Pick the apps: remove the imports you don't want from both lists in the
-   host, and add any from `modules/system/apps/`. Each switch uninstalls
+3. Pick the apps: remove the imports you don't want from the host, and add
+   any from `modules/apps/` and `modules/cli/`. Each switch uninstalls
    Homebrew packages the config doesn't list (see
    [mercury](mercury.md#installing-apps)).
 4. Remove the original owner's settings: `cliproxy.url`, and in the Home
    Manager block, the `~/Life` folders and the `saturn` SSH alias.
 5. mercury's `system.stateVersion` and `home.stateVersion` are recent, so a
    new Mac can keep them. Don't change them after the first switch.
-6. Look through `modules/system/mac-defaults.nix` (Dock, trackpad, keyboard,
-   menu bar) and `modules/home/` (shell, git, editor and app settings). They
-   hold the original owner's preferences; change them to yours.
+6. Look through `modules/mac/defaults.nix` (Dock, trackpad, keyboard, menu
+   bar), `modules/cli/` (shell, git, editor, coding agents) and the app
+   settings in `modules/apps/`. They hold the original owner's preferences;
+   change them to yours.
 
 ### A NixOS server
 
@@ -120,7 +121,7 @@ change most of it.
 3. In `disko.nix`, set `device` to your system disk's
    `/dev/disk/by-id/...` path. disko erases this disk when you install.
 4. Remove what's specific to saturn:
-   - the NVIDIA overrides and the `nvidia.nix` import, unless you have an
+   - the NVIDIA overrides and the `hardware/nvidia.nix` import, unless you have an
      NVIDIA GPU (see [saturn](saturn.md#nvidia-driver))
    - the `ScoobyDoo` disk mounts. The media services expect their files at
      `media.dataDir` (`/data`); mount your own data disk there, or remove the

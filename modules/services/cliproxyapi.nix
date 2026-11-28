@@ -1,4 +1,4 @@
-# Scope: NixOS system (CLIProxyAPI at cliproxy.<domain>: OpenAI/Claude/Gemini/Codex/Grok API proxy for OAuth subscriptions; needs cliproxyapi_api_key and cliproxyapi_management_key secrets) | Used by: saturn
+# Scope: CLIProxyAPI at cliproxy.<domain>: OpenAI/Claude/Gemini/Codex/Grok API proxy for OAuth subscriptions; needs cliproxyapi_api_key and cliproxyapi_management_key secrets (NixOS) | Used by: saturn
 { config, lib, ... }:
 
 let

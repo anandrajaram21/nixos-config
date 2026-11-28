@@ -1,4 +1,4 @@
-# Scope: Cross-OS system, NixOS + nix-darwin (Antigravity CLI) | Used by: mercury, saturn
+# Scope: Antigravity CLI (every platform) | Used by: mercury, saturn
 { pkgs, ... }:
 
 {

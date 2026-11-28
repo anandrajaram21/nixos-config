@@ -1,4 +1,4 @@
-# Scope: Hex (Homebrew cask), with its settings merged into settings.json on every switch | Used by: mercury
+# Scope: Hex (Homebrew cask), with its settings merged into settings.json on every switch (macOS) | Used by: mercury
 { pkgs, lib, ... }:
 
 let

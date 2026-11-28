@@ -1,4 +1,4 @@
-# Scope: NixOS system (Lidarr at lidarr.<domain>: music, imported into the media tree) | Used by: saturn
+# Scope: Lidarr at lidarr.<domain>: music, imported into the media tree (NixOS) | Used by: saturn
 { config, ... }:
 
 {

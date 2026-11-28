@@ -1,4 +1,4 @@
-# Scope: git, gh, SSH commit signing and GitHub SSH via the sops key | Used by: mercury, saturn
+# Scope: git, gh, SSH commit signing and GitHub SSH via the sops key (every platform) | Used by: mercury, saturn
 {
   home-manager.sharedModules = [
     (

@@ -1,4 +1,4 @@
-# Scope: macOS desktop wallpaper | Used by: mercury
+# Scope: Desktop wallpaper (macOS) | Used by: mercury
 {
   home-manager.sharedModules = [
     (

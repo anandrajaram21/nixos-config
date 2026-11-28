@@ -1,4 +1,4 @@
-# Scope: Cross-OS system fonts (NixOS + nix-darwin) | Used by: mercury, saturn
+# Scope: GeistMono Nerd Font (every platform) | Used by: mercury, saturn
 { pkgs, ... }:
 
 {

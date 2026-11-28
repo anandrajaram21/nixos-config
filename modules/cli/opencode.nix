@@ -1,4 +1,4 @@
-# Scope: OpenCode CLI and its settings | Used by: mercury, saturn
+# Scope: OpenCode CLI and its settings (every platform) | Used by: mercury, saturn
 {
   home-manager.sharedModules = [
     ({

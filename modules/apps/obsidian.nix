@@ -1,4 +1,4 @@
-# Scope: Cross-OS system, NixOS + nix-darwin (Obsidian) | Used by: mercury
+# Scope: Obsidian (every platform) | Used by: mercury
 { pkgs, ... }:
 
 {

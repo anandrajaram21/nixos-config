@@ -1,4 +1,4 @@
-# Scope: NixOS system (Homepage at homepage.<domain>: start page with a tile, up/down check and live stats where no API key is needed, per homeProxy route, plus CPU, memory and disk) | Used by: saturn
+# Scope: Homepage at homepage.<domain>: start page with a tile, up/down check and live stats where no API key is needed, per homeProxy route, plus CPU, memory and disk (NixOS) | Used by: saturn
 { config, lib, ... }:
 
 let

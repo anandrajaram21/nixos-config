@@ -1,4 +1,4 @@
-# Scope: NixOS system (Prowlarr at prowlarr.<domain>: indexers for Sonarr, Radarr and Lidarr) | Used by: saturn
+# Scope: Prowlarr at prowlarr.<domain>: indexers for Sonarr, Radarr and Lidarr (NixOS) | Used by: saturn
 {
   services.prowlarr.enable = true;
 

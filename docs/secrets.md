@@ -20,7 +20,7 @@ Secrets are split by which hosts need them:
 | `secrets/common.yaml` | The personal key and every NixOS host | Secrets every host uses |
 | `secrets/<host>.yaml` | The personal key and that host | Secrets only that host uses |
 
-Common secrets are declared in `modules/system/shared.nix`. A secret only one
+Common secrets are declared in `modules/base/shared.nix`. A secret only one
 host uses is declared in `hosts/<host>/default.nix` with
 `sopsFile = ../../secrets/<host>.yaml;`.
 
@@ -33,7 +33,7 @@ host uses is declared in `hosts/<host>/default.nix` with
 
 ## Editing secrets
 
-On a Mac (`modules/home/mac-user.nix` installs `sops` and `age`):
+On a Mac (`modules/mac/user.nix` installs `sops` and `age`):
 
 ```bash
 # Edit a secrets file

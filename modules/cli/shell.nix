@@ -1,4 +1,4 @@
-# Scope: fish, starship, zoxide, direnv, neovim as editor | Used by: mercury, saturn
+# Scope: fish, starship, zoxide, direnv, neovim as editor (every platform) | Used by: mercury, saturn
 {
   home-manager.sharedModules = [
     (

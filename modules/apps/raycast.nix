@@ -1,4 +1,4 @@
-# Scope: nix-darwin system (Raycast, Homebrew cask) | Used by: mercury
+# Scope: Raycast, Homebrew cask (macOS) | Used by: mercury
 {
   homebrew.casks = [ "raycast" ];
 }

@@ -1,4 +1,4 @@
-# Scope: NixOS system (headless server) | Used by: saturn
+# Scope: Headless server: OpenSSH, keys only (NixOS) | Used by: saturn
 {
   services.openssh = {
     enable = true;

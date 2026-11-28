@@ -1,4 +1,4 @@
-# Scope: Cross-OS system, NixOS + nix-darwin (Spotify) | Used by: mercury
+# Scope: Spotify (every platform) | Used by: mercury
 { pkgs, ... }:
 
 {

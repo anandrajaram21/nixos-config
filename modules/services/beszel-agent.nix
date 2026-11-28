@@ -1,4 +1,4 @@
-# Scope: NixOS system (Beszel agent: reports this host to a Beszel hub; port 45876 open on tailscale0) | Used by: saturn
+# Scope: Beszel agent: reports this host to a Beszel hub; port 45876 open on tailscale0 (NixOS) | Used by: saturn
 { config, lib, ... }:
 
 let

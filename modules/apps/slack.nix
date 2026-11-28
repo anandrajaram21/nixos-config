@@ -1,4 +1,4 @@
-# Scope: Cross-OS system, NixOS + nix-darwin (Slack) | Used by: mercury
+# Scope: Slack (every platform) | Used by: mercury
 { pkgs, ... }:
 
 {

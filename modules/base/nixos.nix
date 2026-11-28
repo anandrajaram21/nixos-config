@@ -1,4 +1,4 @@
-# Scope: NixOS system (any NixOS host, server or desktop) | Used by: saturn
+# Scope: Base for any NixOS host, server or desktop: boot, Nix gc, user, Tailscale (NixOS) | Used by: saturn
 { config, pkgs, ... }:
 
 {

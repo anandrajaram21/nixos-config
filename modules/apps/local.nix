@@ -1,4 +1,4 @@
-# Scope: nix-darwin system (Local, Homebrew cask) | Used by: mercury
+# Scope: Local, Homebrew cask (macOS) | Used by: mercury
 {
   homebrew.casks = [ "local" ];
 }

@@ -1,4 +1,4 @@
-# Scope: NixOS system (qBittorrent at qbittorrent.<domain>; BitTorrent port 6881 open for peers) | Used by: saturn
+# Scope: qBittorrent at qbittorrent.<domain>; BitTorrent port 6881 open for peers (NixOS) | Used by: saturn
 { config, ... }:
 
 {

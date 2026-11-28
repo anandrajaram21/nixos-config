@@ -1,4 +1,4 @@
-# Scope: NixOS system (Sonarr at sonarr.<domain>: TV, imported into the media tree) | Used by: saturn
+# Scope: Sonarr at sonarr.<domain>: TV, imported into the media tree (NixOS) | Used by: saturn
 { config, ... }:
 
 {

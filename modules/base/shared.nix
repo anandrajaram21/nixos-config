@@ -1,4 +1,4 @@
-# Scope: Cross-OS system (NixOS + nix-darwin) | Used by: mercury, saturn
+# Scope: Settings every host needs: owner and unfree options, sops, Nix, fish (every platform) | Used by: mercury, saturn
 {
   config,
   lib,

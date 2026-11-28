@@ -1,4 +1,4 @@
-# Scope: nix-darwin system (Tailscale app, Homebrew cask) | Used by: mercury
+# Scope: Tailscale app, Homebrew cask (macOS) | Used by: mercury
 {
   homebrew.casks = [ "tailscale-app" ];
 }

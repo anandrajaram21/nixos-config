@@ -1,4 +1,4 @@
-# Scope: 1Password (Homebrew cask), and SSH through its agent; GitHub uses the sops key from git.nix | Used by: mercury
+# Scope: 1Password (Homebrew cask), and SSH through its agent; GitHub uses the sops key from git.nix (macOS) | Used by: mercury
 {
   homebrew.casks = [ "1password" ];
 

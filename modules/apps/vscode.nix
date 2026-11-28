@@ -1,4 +1,4 @@
-# Scope: nix-darwin system (VS Code, `code` on the default PATH) | Used by: mercury
+# Scope: VS Code, `code` on the default PATH (macOS) | Used by: mercury
 { pkgs, ... }:
 
 {

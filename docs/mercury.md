@@ -37,7 +37,7 @@ After that, sign in to the apps:
 
 1. 1Password: sign in, then turn on Settings → Developer → Use the SSH agent.
    SSH to every host except GitHub goes through it
-   (`modules/home/apps/1password.nix`).
+   (`modules/apps/1password.nix`).
 2. Tailscale: open the app and log in.
 3. GitHub CLI: run `gh auth login`. Git already works over SSH with the sops
    key, but `gh` needs its own token.
@@ -66,7 +66,8 @@ just sync       # copy app settings changed in their UIs back into the repo
 
 ## App settings
 
-T3 Code, Hex and Vorssaint settings are kept in `modules/home/apps/`. Each
+T3 Code, Hex and Vorssaint settings are kept in their modules in
+`modules/apps/` (T3 Code's in `t3code-settings.nix`). Each
 switch writes them over the settings on disk, and Vorssaint also reapplies
 them every time it starts.
 
@@ -82,11 +83,11 @@ it has in memory.
 
 ## Installing apps
 
-- CLI tools go in `modules/home/dev.nix` (every host) or
-  `modules/home/mac-user.nix` (Mac only).
-- Each GUI app gets its own module in `modules/system/apps/`, imported from
-  the host. If the app has config, that goes in a module with the same name
-  in `modules/home/apps/`.
+- Small CLI tools go in `modules/cli/dev.nix` (every host) or
+  `modules/mac/user.nix` (Mac only). A tool with its own config gets its own
+  module in `modules/cli/`.
+- Each GUI app gets its own module in `modules/apps/`, which installs it and
+  holds its config. Import it from the host.
 - Use nixpkgs where possible. Unfree apps also need to be added to
   `allowedUnfreePackages` in their module.
 - Use a Homebrew cask for apps that aren't in nixpkgs or that must be in

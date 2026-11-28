@@ -5,13 +5,14 @@
 [AGENTS.md](../AGENTS.md#adding-a-host) has the full checklist. In short:
 
 1. Create `hosts/<name>/default.nix`:
-   - In `imports`, list `../../modules/system/shared.nix`, the platform base
-     (`nixos-base.nix` or `darwin-base.nix`) and any other system modules.
-   - In `home-manager.users.${config.owner.username}.imports`, list the home
-     modules: at least `shell.nix`, `git.nix` and `dev.nix`, plus
-     `mac-user.nix` on a Mac. The host needs `{ config, ... }:` at the top
-     for `config.owner.username`.
-   - Set `system.stateVersion` and `home.stateVersion`.
+   - In `imports`, list `../../modules/base/shared.nix`, the platform base
+     (`base/nixos.nix` or `base/darwin.nix`), at least `cli/shell.nix`,
+     `cli/git.nix` and `cli/dev.nix` (plus `mac/user.nix` on a Mac), and any
+     apps or services. Each module installs and configures its feature, so
+     it's listed once.
+   - Set `system.stateVersion`, and
+     `home-manager.users.${config.owner.username}.home.stateVersion`. The host
+     needs `{ config, ... }:` at the top for `config.owner.username`.
    - On NixOS, add `hardware-configuration.nix` (from
      `nixos-generate-config --no-filesystems`) and `disko.nix` (with `device`
      set to the machine's `/dev/disk/by-id/...`).

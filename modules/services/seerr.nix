@@ -1,4 +1,4 @@
-# Scope: NixOS system (Seerr at seerr.<domain>: movie and TV requests) | Used by: saturn
+# Scope: Seerr at seerr.<domain>: movie and TV requests (NixOS) | Used by: saturn
 { config, ... }:
 
 {
