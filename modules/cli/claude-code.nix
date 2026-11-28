@@ -1,7 +1,8 @@
 # Scope: Claude Code CLI and its settings; routes through cliproxy when cliproxy.url is set (every platform) | Used by: mercury, saturn
-{ config, ... }:
+{ config, pkgs, ... }:
 
 {
+  environment.systemPackages = [ pkgs.claude-code ];
   allowedUnfreePackages = [ "claude-code" ];
 
   home-manager.users.${config.owner.username} =

@@ -1,17 +1,15 @@
 # Scope: User setup: pnpm home, sops and age, login message (macOS) | Used by: mercury
-{ config, ... }:
+{ config, pkgs, ... }:
 
 {
-  home-manager.users.${config.owner.username} =
-    { pkgs, ... }:
-    {
-      home.packages = with pkgs; [
-        sops
-        age
-      ];
+  environment.systemPackages = with pkgs; [
+    sops
+    age
+  ];
 
-      home.sessionVariables.PNPM_HOME = "$HOME/Library/pnpm";
+  home-manager.users.${config.owner.username} = {
+    home.sessionVariables.PNPM_HOME = "$HOME/Library/pnpm";
 
-      home.file.".hushlogin".text = "";
-    };
+    home.file.".hushlogin".text = "";
+  };
 }

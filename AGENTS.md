@@ -40,8 +40,12 @@ Rules:
   installer adds to the owner's Home Manager imports. Hosts don't import it.
 - **One feature, one module, one import.** A module installs its feature at
   the system level and configures it for the user in the same file, so a
-  host imports it once. A module can only be imported on the platforms its
-  header names (Homebrew options, for example, only exist on macOS).
+  host imports it once. Programs go in `environment.systemPackages`, so every
+  account can run them; never in `home.packages`. Settings go in the owner's
+  Home Manager block. A Home Manager `programs.*` module may also add its
+  package to the owner's profile; that's fine. A module can only be imported
+  on the platforms its header names (Homebrew options, for example, only
+  exist on macOS).
 - **Services register their own route.** `services/caddy.nix` defines
   `homeProxy.domain` (set by the host) and `homeProxy.routes`. Each service
   module sets `homeProxy.routes.<name> = <port>;` and is served at

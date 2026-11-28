@@ -1,7 +1,12 @@
 # Scope: git, gh, SSH commit signing and GitHub SSH via the sops key (every platform) | Used by: mercury, saturn
-{ config, ... }:
+{ config, pkgs, ... }:
 
 {
+  environment.systemPackages = with pkgs; [
+    git
+    gh
+  ];
+
   home-manager.users.${config.owner.username} =
     { config, osConfig, ... }:
 

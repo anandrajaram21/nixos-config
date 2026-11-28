@@ -1,26 +1,26 @@
 # Scope: CLI dev tools and language runtimes: Node via fnm, Python via uv, Bun, PHP (every platform) | Used by: mercury, saturn
-{ config, ... }:
+{ config, pkgs, ... }:
 
 {
+  environment.systemPackages = with pkgs; [
+    fnm
+    ripgrep
+    fd
+    jq
+    just
+    tmux
+    android-tools
+    agent-browser
+    bun
+    pnpm
+    uv
+    php
+    phpPackages.composer
+  ];
+
   home-manager.users.${config.owner.username} =
     { pkgs, lib, ... }:
     {
-      home.packages = with pkgs; [
-        fnm
-        ripgrep
-        fd
-        jq
-        just
-        tmux
-        android-tools
-        agent-browser
-        bun
-        pnpm
-        uv
-        php
-        phpPackages.composer
-      ];
-
       home.sessionVariables = {
         BUN_INSTALL = "$HOME/.bun";
         PNPM_HOME = lib.mkDefault "$HOME/.local/share/pnpm";

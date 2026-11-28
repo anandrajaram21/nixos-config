@@ -77,9 +77,9 @@ over Tailscale.
 
 ## Caveats
 
-- **One configured user.** Home settings (shell, git, app config) go only to
-  the owner in `owner.nix`. Other accounts on the same machine get none of
-  them.
+- **One configured user.** Programs are installed for every account, but
+  home settings (shell, git, app config) go only to the owner in `owner.nix`.
+  Other accounts on the same machine run the programs with their own settings.
 - **Platforms.** A module only works on the platforms its header names.
   Importing a macOS-only module (anything using Homebrew, for example) on
   NixOS fails to evaluate.
