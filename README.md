@@ -70,6 +70,32 @@ over Tailscale.
 - Everything about the owner (user name, git identity, time zone) is in
   `owner.nix`, so modules don't name a specific person.
 
+## Caveats
+
+- **Single user.** Modules configure Home Manager through
+  `home-manager.sharedModules`, which applies to every Home Manager user. A
+  second user on the same machine would get the same shell, git and app
+  settings.
+- **Platforms.** A module only works on the platforms its header names.
+  Importing a macOS-only module (anything using Homebrew, for example) on
+  NixOS fails to evaluate.
+- **Homebrew is managed in full.** Each switch on a Mac uninstalls any formula
+  or cask that isn't in the config, including ones installed by hand.
+- **App settings are overwritten.** T3 Code, Hex and Vorssaint settings in the
+  repo are written over the app's own on every switch. Run `just sync` first
+  to keep changes made in the app.
+- **Server app settings aren't in Nix.** Each service's own settings (folders,
+  logins, connections between apps) are made in its web UI and live on the
+  server, so they need setting again after a reinstall.
+- **Tracked files only.** Flakes only see files git tracks, so `git add` new
+  files before building.
+- **Existing dotfiles are moved aside.** If Home Manager would overwrite a file
+  it doesn't manage, it renames it to `<file>.hm-backup`.
+- **Unstable inputs.** nixpkgs follows `nixos-unstable`, so `just update` can
+  bring breaking changes. `flake.lock` pins what's tested.
+- **The personal age key is required.** Without it, secrets can't be edited
+  and Macs can't decrypt them. Keep a copy somewhere safe.
+
 ## Using this yourself
 
 Fork the repo, put your details in `owner.nix`, make your own keys and
