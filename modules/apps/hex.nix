@@ -1,5 +1,10 @@
 # Scope: Hex (Homebrew cask), with its settings merged into settings.json on every switch (macOS) | Used by: mercury
-{ pkgs, lib, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 
 let
   hexSettings = {
@@ -315,24 +320,21 @@ in
 {
   homebrew.casks = [ "anomaly-hex" ];
 
-  home-manager.sharedModules = [
-    (
-      { pkgs, lib, ... }:
-      {
-        home.activation.hexSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-          f="$HOME/Library/Application Support/hex/settings.json"
-          if [[ ! -v DRY_RUN ]]; then
-            mkdir -p "$(dirname "$f")"
-            if [[ -s "$f" ]]; then
-              tmp="$(mktemp)"
-              ${lib.getExe pkgs.jq} -s '.[0] * .[1]' "$f" ${settingsFile} > "$tmp"
-              mv "$tmp" "$f"
-            else
-              install -m 644 ${settingsFile} "$f"
-            fi
+  home-manager.users.${config.owner.username} =
+    { pkgs, lib, ... }:
+    {
+      home.activation.hexSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        f="$HOME/Library/Application Support/hex/settings.json"
+        if [[ ! -v DRY_RUN ]]; then
+          mkdir -p "$(dirname "$f")"
+          if [[ -s "$f" ]]; then
+            tmp="$(mktemp)"
+            ${lib.getExe pkgs.jq} -s '.[0] * .[1]' "$f" ${settingsFile} > "$tmp"
+            mv "$tmp" "$f"
+          else
+            install -m 644 ${settingsFile} "$f"
           fi
-        '';
-      }
-    )
-  ];
+        fi
+      '';
+    };
 }

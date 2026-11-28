@@ -37,7 +37,7 @@ Rules:
   never imports another module. Only `hosts/<name>/default.nix` imports
   modules, and it lists each one explicitly. The one shared piece is
   `apps/t3code-settings.nix`: a Home Manager module that each T3 Code
-  installer adds to `home-manager.sharedModules`. Hosts don't import it.
+  installer adds to the owner's Home Manager imports. Hosts don't import it.
 - **One feature, one module, one import.** A module installs its feature at
   the system level and configures it for the user in the same file, so a
   host imports it once. A module can only be imported on the platforms its
@@ -52,12 +52,14 @@ Rules:
   down in `docs/`, so the module works on any host.
 - **No auto-imports.** No `builtins.readDir`, `listFilesRecursive` or
   directory loaders. Every import is a literal path.
-- **Home Manager parts go in `home-manager.sharedModules`.** Every module is
-  a NixOS / nix-darwin module. Its per-user part (dotfiles, `programs.*`,
+- **Home Manager parts go to the owner.** Every module is a NixOS /
+  nix-darwin module. Its per-user part (dotfiles, `programs.*`,
   `home.activation`) is a Home Manager module in
-  `home-manager.sharedModules = [ ({ lib, osConfig, ... }: { ... }) ];`, which
-  applies to the primary user without naming them. Inside it, `lib.hm` is
-  available and system options are read through `osConfig`. Home Manager is
+  `home-manager.users.${config.owner.username} = { lib, osConfig, ... }: { ... };`,
+  so it applies only to the owner, never to other accounts. Write it as a
+  function when it needs `lib.hm`; system options are read through
+  `osConfig`. Never use `home-manager.sharedModules`, which applies to every
+  user. Home Manager is
   embedded (`useGlobalPkgs`, `useUserPackages`); there are no
   `homeConfigurations`. A host's own `home-manager.users.<user>` block only
   holds `home.stateVersion` and that host's personal settings.

@@ -72,10 +72,9 @@ over Tailscale.
 
 ## Caveats
 
-- **Single user.** Modules configure Home Manager through
-  `home-manager.sharedModules`, which applies to every Home Manager user. A
-  second user on the same machine would get the same shell, git and app
-  settings.
+- **One configured user.** Home settings (shell, git, app config) go only to
+  the owner in `owner.nix`. Other accounts on the same machine get none of
+  them.
 - **Platforms.** A module only works on the platforms its header names.
   Importing a macOS-only module (anything using Homebrew, for example) on
   NixOS fails to evaluate.
@@ -91,8 +90,10 @@ over Tailscale.
   files before building.
 - **Existing dotfiles are moved aside.** If Home Manager would overwrite a file
   it doesn't manage, it renames it to `<file>.hm-backup`.
-- **Unstable inputs.** nixpkgs follows `nixos-unstable`, so `just update` can
-  bring breaking changes. `flake.lock` pins what's tested.
+- **Rolling nixpkgs.** Inputs follow `nixos-unstable`, nixpkgs' rolling
+  branch, not a stable release like 26.05. Packages are newer, but
+  `just update` can occasionally break a build or change how something
+  behaves. Until you update, `flake.lock` keeps the versions that last worked.
 - **The personal age key is required.** Without it, secrets can't be edited
   and Macs can't decrypt them. Keep a copy somewhere safe.
 

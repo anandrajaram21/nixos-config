@@ -1,5 +1,5 @@
 # Scope: Vorssaint (Homebrew cask), with its settings applied at every app launch (macOS) | Used by: mercury
-{ lib, ... }:
+{ config, lib, ... }:
 
 let
   vorssaintSettings = {
@@ -829,15 +829,12 @@ in
 {
   homebrew.casks = [ "vorssaint" ];
 
-  home-manager.sharedModules = [
-    (
-      { lib, ... }:
-      {
-        xdg.configFile."vorssaint/settings.plist".text = lib.generators.toPlist { escape = true; } {
-          vorssaintBackupVersion = 1;
-          settings = vorssaintSettings;
-        };
-      }
-    )
-  ];
+  home-manager.users.${config.owner.username} =
+    { lib, ... }:
+    {
+      xdg.configFile."vorssaint/settings.plist".text = lib.generators.toPlist { escape = true; } {
+        vorssaintBackupVersion = 1;
+        settings = vorssaintSettings;
+      };
+    };
 }

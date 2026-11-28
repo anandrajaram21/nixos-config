@@ -53,5 +53,5 @@ in
     };
   };
 
-  home-manager.sharedModules = [ ./t3code-settings.nix ];
+  home-manager.users.${config.owner.username}.imports = [ ./t3code-settings.nix ];
 }

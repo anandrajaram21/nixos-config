@@ -1,5 +1,5 @@
 # Scope: T3 Code desktop app (official prebuilt AppImage with T3 Connect) and its settings (NixOS) | Used by: none yet
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 let
   pname = "t3code";
@@ -23,5 +23,5 @@ in
 {
   environment.systemPackages = [ t3code ];
 
-  home-manager.sharedModules = [ ./t3code-settings.nix ];
+  home-manager.users.${config.owner.username}.imports = [ ./t3code-settings.nix ];
 }
