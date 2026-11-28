@@ -9,7 +9,8 @@ Nix only installs and runs the services. The settings below are saved in
 again after a reinstall.
 
 Do the steps in order; later steps use API keys and logins from earlier ones.
-Open the addresses from a device on the tailnet. The apps connect to each
+Open the addresses from a device on the tailnet. `<domain>` is
+`homeProxy.domain` in `hosts/saturn/default.nix`. The apps connect to each
 other at `127.0.0.1`, since they all run on saturn.
 
 Keep these as you go: the Jellyfin, Sonarr, Radarr, Lidarr and slskd API keys,
@@ -19,7 +20,7 @@ and the qBittorrent login.
 
 ## 1. Jellyfin
 
-Open `https://jellyfin.home.anandrajaram.dev`.
+Open `https://jellyfin.<domain>`.
 
 1. Setup wizard:
    - Pick a display language. **Next**.
@@ -44,9 +45,9 @@ Open `https://jellyfin.home.anandrajaram.dev`.
    - Tick **Enable tone mapping**.
    - **Save**.
 3. **Dashboard → Networking:**
-   - Published server URIs: `all=https://jellyfin.home.anandrajaram.dev`
+   - Published server URIs: `all=https://jellyfin.<domain>`
    - Known proxies: `127.0.0.1`
-   - LAN networks: `192.168.0.0/24`
+   - LAN networks: your home network, for example `192.168.0.0/24`
    - **Save**, then restart Jellyfin from **Dashboard → Restart**.
 4. **Dashboard → API Keys → +**: app name `arr`, **OK**. Copy the key (the
    Jellyfin key).
@@ -64,7 +65,7 @@ Open `https://jellyfin.home.anandrajaram.dev`.
 
 ## 2. qBittorrent
 
-Open `https://qbittorrent.home.anandrajaram.dev`.
+Open `https://qbittorrent.<domain>`.
 
 1. On saturn, find the latest temporary password (each restart prints a new
    one) at the end of this line:
@@ -92,7 +93,7 @@ Open `https://qbittorrent.home.anandrajaram.dev`.
 
 ## 3. Sonarr
 
-Open `https://sonarr.home.anandrajaram.dev`.
+Open `https://sonarr.<domain>`.
 
 1. First open: **Authentication Method: Forms (Login Page)**,
    **Authentication Required: Enabled**, username and password, **Save**.
@@ -122,7 +123,7 @@ Open `https://sonarr.home.anandrajaram.dev`.
 
 ## 4. Radarr
 
-Open `https://radarr.home.anandrajaram.dev`.
+Open `https://radarr.<domain>`.
 
 Same as Sonarr, with:
 
@@ -135,7 +136,7 @@ Same as Sonarr, with:
 
 ## 5. Lidarr
 
-Open `https://lidarr.home.anandrajaram.dev`.
+Open `https://lidarr.<domain>`.
 
 1. First open: **Forms (Login Page)**, **Enabled**, username and password.
 2. **Settings → Media Management** (**Show Advanced**):
@@ -168,7 +169,7 @@ Open `https://lidarr.home.anandrajaram.dev`.
 
 ## 6. Prowlarr
 
-Open `https://prowlarr.home.anandrajaram.dev`.
+Open `https://prowlarr.<domain>`.
 
 1. First open: **Forms (Login Page)**, **Enabled**, username and password.
 2. **Settings → Indexers → + → FlareSolverr:** Name `FlareSolverr`, Tags
@@ -191,7 +192,7 @@ Open `https://prowlarr.home.anandrajaram.dev`.
 
 ## 7. Bazarr
 
-Open `https://bazarr.home.anandrajaram.dev`.
+Open `https://bazarr.<domain>`.
 
 1. **Settings → General → Security:** Authentication **Form**, username and
    password. **Save** (top).
@@ -209,7 +210,7 @@ Open `https://bazarr.home.anandrajaram.dev`.
 
 ## 8. Seerr
 
-Open `https://seerr.home.anandrajaram.dev`.
+Open `https://seerr.<domain>`.
 
 1. **Configure Jellyfin:** URL `http://127.0.0.1:8096` (hostname `127.0.0.1`,
    port `8096`, SSL off), any email, your Jellyfin admin username and
@@ -226,7 +227,7 @@ Open `https://seerr.home.anandrajaram.dev`.
 
 ## 9. slskd
 
-Open `https://slskd.home.anandrajaram.dev`.
+Open `https://slskd.<domain>`.
 
 1. Make an API key for Soularr, on any machine: `openssl rand -hex 24`
    (the slskd key).
@@ -247,7 +248,7 @@ Open `https://slskd.home.anandrajaram.dev`.
        - /data/media/music
    web:
      authentication:
-       username: altf4
+       username: <web username>
        password: <new password>
        api_keys:
          soularr:
@@ -257,7 +258,7 @@ Open `https://slskd.home.anandrajaram.dev`.
 
 4. **Save**. If it shows a restart-required banner:
    `sudo systemctl restart podman-slskd`.
-5. Sign in again as `altf4`. The header shows it connected to Soulseek; the
+5. Sign in again with the new web username. The header shows it connected to Soulseek; the
    music share is scanned in the background.
 
 ## 10. Soularr
@@ -346,4 +347,4 @@ backup_count = 3
 3. Force a transcode in Jellyfin (play a video at a lower quality): on
    saturn, `nvidia-smi` lists a `jellyfin-ffmpeg` process.
 4. On the TV, add the server by address (autodiscovery doesn't work):
-   `http://192.168.0.69:8096`.
+   `http://<saturn's LAN IP>:8096`.

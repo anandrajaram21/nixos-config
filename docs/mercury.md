@@ -28,8 +28,9 @@ The script skips steps that are already done, so it's safe to run again. It:
    key can't be decrypted and git signing won't work.
 4. Installs casks whose installers need `sudo` (Tailscale), since
    `brew bundle` can't ask for a password during the switch.
-5. Runs the first `darwin-rebuild switch --flake .#mercury`. Pass a different
-   host name as the first argument to build that host instead.
+5. Runs the first `darwin-rebuild switch`. It builds the only Mac in the
+   flake, or the one named in the first argument
+   (`./scripts/mac-setup.sh mercury`).
 6. Sets fish as the login shell and switches the repo's remote to SSH.
 
 After that, sign in to the apps:
@@ -52,14 +53,15 @@ doesn't manage.
 
 ## Everyday use
 
-`just` lists every command.
+`just` lists every command. They build the host named after the machine's
+hostname.
 
 ```bash
-just switch-mercury     # apply config changes
-just update             # update all inputs, then switch
-just rollback-mercury   # go back to the previous generation
-just gc                 # delete generations older than 30 days (also runs weekly)
-just sync               # copy app settings changed in their UIs back into the repo
+just switch     # apply config changes
+just update     # update all inputs (then run just switch)
+just rollback   # go back to the previous generation
+just gc         # delete generations older than 30 days (also runs weekly)
+just sync       # copy app settings changed in their UIs back into the repo
 ```
 
 ## App settings

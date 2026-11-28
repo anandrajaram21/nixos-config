@@ -10,7 +10,8 @@
 <a href="docs/mercury.md">mercury</a> ·
 <a href="docs/saturn.md">saturn</a> ·
 <a href="docs/secrets.md">secrets</a> ·
-<a href="docs/adding-a-host.md">adding a host</a>
+<a href="docs/adding-a-host.md">adding a host</a> ·
+<a href="docs/forking.md">using it yourself</a>
 </p>
 
 </div>
@@ -66,12 +67,21 @@ over Tailscale.
   only used for Mac apps nixpkgs doesn't cover.
 - Secrets never go in Nix files; modules reference the decrypted files by
   path.
+- Everything about the owner (user name, git identity, time zone) is in
+  `owner.nix`, so modules don't name a specific person.
+
+## Using this yourself
+
+Fork the repo, put your details in `owner.nix`, make your own keys and
+secrets, and copy `mercury` or `saturn` as a starting point for your machines.
+[docs/forking.md](docs/forking.md) goes through each step.
 
 ## Layout
 
 ```text
 .
 ├── flake.nix           inputs, hosts, checks, formatter
+├── owner.nix           your user name, git identity and time zone
 ├── justfile            commands: switch, check, update, sync, ...
 ├── hosts/              one folder per machine: its module list and hardware
 ├── modules/
@@ -95,6 +105,7 @@ over Tailscale.
 .
 ├── flake.nix                          inputs, mkNixos / mkDarwin, hosts, checks, formatter
 ├── flake.lock                         pinned input versions
+├── owner.nix                          user name, git name and email, signing key, time zone
 ├── justfile                           commands: switch, check, update, sync, ...
 ├── .sops.yaml                         which keys can decrypt secrets/
 ├── secrets/
@@ -102,7 +113,7 @@ over Tailscale.
 │   └── saturn.yaml                    saturn only: Cloudflare token, CLIProxyAPI management key
 ├── modules/
 │   ├── system/
-│   │   ├── shared.nix                 every host (required): unfree list, sops, nix, timezone, fish
+│   │   ├── shared.nix                 every host (required): owner and unfree options, sops, nix, fish
 │   │   ├── fonts.nix                  every host: GeistMono Nerd Font
 │   │   ├── nixos-base.nix             every NixOS host: boot, nix gc, user, Tailscale, base packages
 │   │   ├── server.nix                 headless servers: OpenSSH, keys only
@@ -165,6 +176,7 @@ over Tailscale.
 | [Monitoring](docs/saturn-monitoring.md) | Homepage, Beszel and Scrutiny |
 | [Secrets](docs/secrets.md) | sops keys, secret files, editing secrets |
 | [Adding a host](docs/adding-a-host.md) | Adding a new machine |
+| [Using this yourself](docs/forking.md) | Forking the repo and setting it up for your own machines |
 | [AGENTS.md](AGENTS.md) | Rules for AI coding agents |
 
 <br>

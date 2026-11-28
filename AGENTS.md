@@ -20,7 +20,8 @@ organised, `docs/` holds the how-tos, and this file holds the rules.
 ## Architecture
 
 ```text
-flake.nix                      mkNixos / mkDarwin: input modules + embedded Home Manager + ./hosts/<name>
+flake.nix                      mkNixos / mkDarwin: input modules + embedded Home Manager + owner.nix + ./hosts/<name>
+owner.nix                      the owner's user name, git identity, signing key and time zone
 hosts/<name>/default.nix       the modules this host uses, plus hardware and host-only settings
 modules/system/*.nix           system modules (NixOS / nix-darwin)
 modules/system/apps/*.nix      one module per app: installs it (nixpkgs, Homebrew cask, App Store)
@@ -49,14 +50,21 @@ Rules:
   directory loaders. Every import is a literal path.
 - **System and home are separate.** `modules/system/` holds NixOS and
   nix-darwin options; `modules/home/` holds Home Manager options. A host
-  imports home modules under `home-manager.users.<user>.imports`. Home
+  imports home modules under
+  `home-manager.users.${config.owner.username}.imports`. Home
   Manager is embedded (`useGlobalPkgs`, `useUserPackages`); there are no
   `homeConfigurations`.
 - **`modules/system/shared.nix` is required on every host.** It defines the
-  `allowedUnfreePackages` option, and may only use options that exist on both
+  `owner` and `allowedUnfreePackages` options, and may only use options that exist on both
   NixOS and nix-darwin. sops-nix is wired per platform in `flake.nix`.
+- **Owner details come from `owner.nix`.** Modules read
+  `config.owner.username`, `.fullName`, `.email`, `.sshSigningKey` and
+  `.timeZone` (`osConfig.owner.*` in Home Manager). Never hardcode a user
+  name, home path or email in a module or host.
 - **Host specifics stay in the host.** Bus IDs, driver versions, mounts,
-  hostnames, domains and state versions go in `hosts/<name>/default.nix`.
+  hostnames, domains and state versions go in `hosts/<name>/default.nix`, and
+  so do the owner's personal preferences that a module shouldn't force on
+  every host that imports it.
 - **Headers.** Every `.nix` file except `hardware-configuration.nix` starts
   with `# Scope: <what it does> | Used by: <hosts>` (or `| Host: <host>`).
   Update `Used by` whenever a host starts or stops importing a module.
@@ -81,6 +89,8 @@ Rules:
   `homeProxy.routes` entry, and import it from the host.
 - Hardware, mounts, keys, bus IDs, hostnames and settings for one host only:
   `hosts/<name>/default.nix`.
+- A fact about the owner that every host shares: a new `owner.*` option in
+  `modules/system/shared.nix`, set in `owner.nix`.
 - Secrets: `secrets/*.yaml` via sops, referenced as
   `config.sops.secrets.<name>.path`.
 - Anything Nix can't do (sign-ins, settings made in an app, permissions):
@@ -97,6 +107,8 @@ Rules:
   "What's in it" and file list, and the docs.
 - Write plainly: no emoji, badges or marketing tone. Use a `> [!CAUTION]`
   alert only for steps that can lose data.
+- When a change adds something a forker has to replace (an `owner` field, a
+  secret, a personal setting), update `docs/forking.md`.
 - Keep this file generic. Facts about a specific machine (hardware, IPs,
   disks, access, workarounds) go in `docs/<host>.md`, not here.
 
@@ -109,15 +121,16 @@ Rules:
    `../../modules/system/shared.nix`, the platform base (`nixos-base.nix` or
    `darwin-base.nix`) and any other system modules (plus
    `./hardware-configuration.nix` and `./disko.nix` on NixOS). Set
-   `networking.hostName` and `system.stateVersion`. In
-   `home-manager.users.<user>`, import at least `shell.nix`, `git.nix` and
-   `dev.nix`, and set `home.stateVersion`.
+   `networking.hostName` (the machine's hostname; the `just` commands build
+   the host that matches it) and `system.stateVersion`. In
+   `home-manager.users.${config.owner.username}`, import at least
+   `shell.nix`, `git.nix` and `dev.nix`, and set `home.stateVersion`.
 3. NVIDIA: `nvidia.nix` defaults to the open modules and the `stable` driver,
    which suit Turing and newer GPUs. Set the PRIME bus IDs in the host; older
    GPUs also need driver overrides there.
 4. In `flake.nix`, add `nixosConfigurations.<name> = mkNixos "<name>";` or
-   `darwinConfigurations.<name> = mkDarwin "<name>";`, and add an `eval-all`
-   line in the `justfile`.
+   `darwinConfigurations.<name> = mkDarwin "<name>";`. The checks and `just`
+   commands find it from there.
 5. For NixOS, add the host's age key to `.sops.yaml` and run
    `sops updatekeys` (see `docs/secrets.md`).
 6. Update the `Used by` headers of every module the host imports, the
@@ -133,8 +146,7 @@ just check        # nix flake check --no-build --all-systems
 just eval-all     # every host's drvPath, from either OS
 ```
 
-On the host itself, also build it without switching (`just --list` shows the
-recipe for each host).
+On the host itself, also build it without switching: `just build`.
 
 For a pure refactor, compare `just eval-all` output before and after; it
 shouldn't change. Moving definitions between files or reordering imports can

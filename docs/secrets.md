@@ -5,9 +5,10 @@
 Secrets are encrypted with [sops-nix](https://github.com/Mic92/sops-nix) and
 committed in `secrets/`. `.sops.yaml` lists the keys that can decrypt them:
 
-- `altf4`: a personal age key, stored at
+- A personal age key (named `altf4` in this repo), stored at
   `~/Library/Application Support/sops/age/keys.txt` on each Mac. It's used to
-  edit secrets, and Macs decrypt with it too. A copy is kept in 1Password.
+  edit secrets, and Macs decrypt with it too. Keep a copy somewhere safe, such
+  as a password manager; without it the secrets can't be edited.
 - One key per NixOS host (for example `saturn`), made from the host's SSH host
   key. The host uses it to decrypt secrets into `/run/secrets/` at boot and
   on rebuild.
@@ -16,8 +17,8 @@ Secrets are split by which hosts need them:
 
 | File | Who can decrypt | Contains |
 |---|---|---|
-| `secrets/common.yaml` | `altf4` and every NixOS host | Secrets every host uses |
-| `secrets/<host>.yaml` | `altf4` and that host | Secrets only that host uses |
+| `secrets/common.yaml` | The personal key and every NixOS host | Secrets every host uses |
+| `secrets/<host>.yaml` | The personal key and that host | Secrets only that host uses |
 
 Common secrets are declared in `modules/system/shared.nix`. A secret only one
 host uses is declared in `hosts/<host>/default.nix` with
@@ -27,7 +28,7 @@ host uses is declared in `hosts/<host>/default.nix` with
 |---|---|---|
 | `github_ssh_key` | `common.yaml` | GitHub SSH and commit signing |
 | `cliproxyapi_api_key` | `common.yaml` | CLIProxyAPI access key, used by the server and its clients |
-| `cloudflare_api_token` | `saturn.yaml` | Caddy's DNS challenge for `*.home.anandrajaram.dev` |
+| `cloudflare_api_token` | `saturn.yaml` | Caddy's DNS challenge for `*.<homeProxy.domain>` |
 | `cliproxyapi_management_key` | `saturn.yaml` | CLIProxyAPI's management API and `/management.html` |
 
 ## Editing secrets

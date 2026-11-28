@@ -2,8 +2,8 @@
 
 # Monitoring
 
-saturn runs three monitoring apps, each at
-`https://<name>.home.anandrajaram.dev` on the tailnet.
+saturn runs three monitoring apps, each at `https://<name>.<domain>` on the
+tailnet (`<domain>` is `homeProxy.domain` in `hosts/saturn/default.nix`).
 
 | App | Shows | Setup |
 |---|---|---|
@@ -27,14 +27,14 @@ only read SMART data; they never write to the disks.
 The Beszel agent doesn't start until it has the hub's public key, so this
 needs one extra switch.
 
-1. Open `https://beszel.home.anandrajaram.dev` and create the admin account.
+1. Open `https://beszel.<domain>` and create the admin account.
 2. Click **Add System** and enter:
    - Name: `saturn`
    - Host / IP: `127.0.0.1`
    - Port: `45876`
 3. Copy the **Public Key**, then click **Add System**.
 4. In `hosts/saturn/default.nix`, set the key (it's a public key, so it can be
-   committed), then run `just switch-saturn`:
+   committed), then run `just switch` on saturn:
 
    ```nix
    services.beszel.agent.environment.KEY = "ssh-ed25519 AAAA...";

@@ -31,16 +31,16 @@ that needs input at boot (BIOS settings, picking a boot entry) is possible.
 
 ## Everyday use
 
-Run these on saturn from the clone in `~/nixos-config`. `just` lists every
-command.
+Run these on saturn from the clone in `~/nixos-config`. They build the host
+named after the machine's hostname. `just` lists every command.
 
 ```bash
-just switch-saturn     # apply config changes
-just boot-saturn       # build now, use it from the next boot
-just update            # update all inputs, then switch
-just bump-t3           # update the T3 Code server to the latest nightly, then switch
-just rollback-saturn   # go back to the previous generation
-just gc                # delete generations older than 30 days (also runs weekly)
+just switch     # apply config changes
+just boot       # build now, use it from the next boot
+just update     # update all inputs (then run just switch)
+just bump-t3    # pin the T3 Code server to the latest nightly (then run just switch)
+just rollback   # go back to the previous generation
+just gc         # delete generations older than 30 days (also runs weekly)
 ```
 
 Flakes only see files that git tracks, so `git add` new files before
@@ -50,12 +50,12 @@ Before committing, format and check that every host still evaluates:
 
 ```bash
 just fmt        # nix fmt
-just check      # evaluates saturn and mercury
-just eval-all   # prints both hosts' drvPaths
+just check      # evaluates every host
+just eval-all   # prints every host's drvPath
 ```
 
 Each rebuild adds an entry to the boot menu (the last 10 are kept). The menu
-can't be seen on saturn, so to go back, run `just rollback-saturn` over SSH,
+can't be seen on saturn, so to go back, run `just rollback` over SSH,
 or choose the entry for the next boot with
 `sudo bootctl set-oneshot <entry>.conf`.
 
