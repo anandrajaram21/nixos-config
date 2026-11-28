@@ -43,6 +43,7 @@
       python = pkgs.python3.withPackages (p: [ p.tomlkit ]);
       mergeToml = pkgs.writeScript "merge-grok-config.py" ''
         #!${lib.getExe python}
+        import os
         import pathlib
         import sys
         import tomlkit
@@ -58,7 +59,10 @@
 
         target.parent.mkdir(parents=True, exist_ok=True)
         tmp = target.with_suffix(".toml.tmp")
-        tmp.write_text(tomlkit.dumps(doc))
+        mode = target.stat().st_mode & 0o777 if target.exists() else 0o600
+        with os.fdopen(os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as out:
+            out.write(tomlkit.dumps(doc))
+        tmp.chmod(mode)
         tmp.replace(target)
       '';
     in

@@ -328,11 +328,11 @@ in
         if [[ ! -v DRY_RUN ]]; then
           mkdir -p "$(dirname "$f")"
           if [[ -s "$f" ]]; then
-            tmp="$(mktemp)"
-            ${lib.getExe pkgs.jq} -s '.[0] * .[1]' "$f" ${settingsFile} > "$tmp"
+            tmp="$(mktemp "$f.XXXXXX")"
+            ${lib.getExe pkgs.jq} -s '.[0] * .[1]' "$f" ${settingsFile} > "$tmp" || { rm -f "$tmp"; exit 1; }
             mv "$tmp" "$f"
           else
-            install -m 644 ${settingsFile} "$f"
+            install -m 600 ${settingsFile} "$f"
           fi
         fi
       '';

@@ -131,11 +131,11 @@ let
     if [[ ! -v DRY_RUN ]]; then
       mkdir -p "$HOME/.t3/userdata"
       if [[ -s "$f" ]]; then
-        tmp="$(mktemp)"
-        ${lib.getExe pkgs.jq} -s '.[0] * .[1]' "$f" ${json.generate file settings} > "$tmp"
+        tmp="$(mktemp "$f.XXXXXX")"
+        ${lib.getExe pkgs.jq} -s '.[0] * .[1]' "$f" ${json.generate file settings} > "$tmp" || { rm -f "$tmp"; exit 1; }
         mv "$tmp" "$f"
       else
-        install -m 644 ${json.generate file settings} "$f"
+        install -m 600 ${json.generate file settings} "$f"
       fi
     fi
   '';
