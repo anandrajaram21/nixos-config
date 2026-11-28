@@ -78,8 +78,9 @@ for cask in tailscale-app; do
 done
 
 step "nix-darwin switch (.#$HOST)"
-sudo nix --extra-experimental-features "nix-command flakes" \
-  run github:nix-darwin/nix-darwin#darwin-rebuild -- switch --flake ".#$HOST"
+# Build first so darwin-rebuild comes from the nix-darwin pinned in flake.lock.
+SYSTEM="$(nixe build --no-link --print-out-paths ".#darwinConfigurations.$HOST.system")"
+sudo "$SYSTEM/sw/bin/darwin-rebuild" switch --flake ".#$HOST"
 
 step "Login shell"
 FISH=/run/current-system/sw/bin/fish
@@ -90,13 +91,14 @@ else
 fi
 
 step "Repo remote -> SSH"
-ORIGIN="$(git remote get-url origin)"
+ORIGIN="$(git remote get-url origin 2>/dev/null || true)"
 case "$ORIGIN" in
   https://github.com/*)
     SSH_URL="git@github.com:${ORIGIN#https://github.com/}"
     git remote set-url origin "$SSH_URL"
     echo "origin is now $SSH_URL."
     ;;
+  "") echo "No origin remote." ;;
   *) echo "Left origin as $ORIGIN." ;;
 esac
 
