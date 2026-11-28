@@ -45,6 +45,8 @@
 
   nixpkgs.hostPlatform = "aarch64-darwin";
 
+  system.defaults.screensaver.askForPasswordDelay = 14400;
+
   # Install release; never change.
   system.stateVersion = 7;
 

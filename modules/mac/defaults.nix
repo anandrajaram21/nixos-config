@@ -27,10 +27,7 @@ in
       NSStatusItemSelectionPadding = 4;
     };
 
-    screensaver = {
-      askForPassword = true;
-      askForPasswordDelay = 14400;
-    };
+    screensaver.askForPassword = true;
 
     CustomUserPreferences."com.apple.dock".recent-apps = [ ];
   };
