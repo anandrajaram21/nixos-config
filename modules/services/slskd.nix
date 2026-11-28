@@ -10,7 +10,7 @@ in
 
   # Container, not the NixOS module: the module's config is read-only, so the web UI couldn't change it.
   virtualisation.oci-containers.containers.slskd = {
-    image = "docker.io/slskd/slskd:latest";
+    image = "docker.io/slskd/slskd:0.26.2";
     user = "${
       toString config.users.users.${config.owner.username}.uid
     }:${toString config.users.groups.media.gid}";

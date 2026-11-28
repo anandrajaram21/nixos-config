@@ -9,7 +9,7 @@ in
   virtualisation.podman.enable = true;
 
   virtualisation.oci-containers.containers.soularr = {
-    image = "docker.io/mrusse08/soularr:latest";
+    image = "docker.io/mrusse08/soularr:v1.2.3";
     user = "${
       toString config.users.users.${config.owner.username}.uid
     }:${toString config.users.groups.media.gid}";
