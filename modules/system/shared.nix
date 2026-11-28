@@ -57,7 +57,9 @@
 
     sops.defaultSopsFile = ../../secrets/common.yaml;
     sops.secrets.github_ssh_key.owner = config.owner.username;
-    sops.secrets.cliproxyapi_api_key.owner = config.owner.username;
+    sops.secrets.cliproxyapi_api_key = lib.mkIf (config.cliproxy.url != null) {
+      owner = config.owner.username;
+    };
 
     time.timeZone = lib.mkDefault config.owner.timeZone;
 

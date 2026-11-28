@@ -5,6 +5,9 @@ let
   port = 8317;
 in
 {
+  sops.secrets.cliproxyapi_api_key = { };
+  sops.secrets.cliproxyapi_management_key = { };
+
   services.cliproxyapi = {
     enable = true;
     settings = {
