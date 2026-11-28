@@ -88,6 +88,10 @@ over Tailscale.
 - **App settings are overwritten.** T3 Code, Hex and Vorssaint settings in the
   repo are written over the app's own on every switch. Run `just sync` first
   to keep changes made in the app.
+- **Coding agents run without asking.** Claude Code is set to bypass its
+  permission prompts and OpenCode allows every action, so both run commands
+  and edit files without confirmation. Change their modules in `modules/cli/`
+  if you want prompts.
 - **Server app settings aren't in Nix.** Each service's own settings (folders,
   logins, connections between apps) are made in its web UI and live on the
   server, so they need setting again after a reinstall.

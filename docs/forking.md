@@ -99,7 +99,8 @@ host with the same name as the machine they run on.
    any from `modules/apps/` and `modules/cli/`. Each switch uninstalls
    Homebrew packages the config doesn't list (see
    [mercury](mercury.md#installing-apps)).
-4. Remove the original owner's settings: `cliproxy.url`, and in the Home
+4. Remove the original owner's settings: `cliproxy.url`, the 4-hour
+   screen-lock password delay (`askForPasswordDelay`), and in the Home
    Manager block, the `~/Life` folders and the `saturn` SSH alias.
 5. mercury's `system.stateVersion` and `home.stateVersion` are recent, so a
    new Mac can keep them. Don't change them after the first switch.
@@ -143,7 +144,9 @@ change most of it.
 
 ## 5. Check and apply
 
-Commit or `git add` your changes first; flakes only see tracked files. Then:
+Commit or `git add` your changes first; flakes only see tracked files. If
+`just` isn't installed yet, start a shell with it using `nix shell nixpkgs#just`.
+Then:
 
 ```bash
 just fmt        # format
@@ -158,10 +161,11 @@ To apply:
   `just switch`.
 - A NixOS machine: install it as in step 4, then use `just switch` on it.
 
-Then search for anything personal left over, and change what you find:
+Then search for anything personal left over (user name, domain, tailnet name),
+and change what you find:
 
 ```bash
-grep -rn -e altf4 -e anandrajaram --exclude-dir=.git .
+grep -rn -e altf4 -e anandrajaram -e onca-minor --exclude-dir=.git .
 ```
 
 Update the README and `docs/` to describe your machines. `AGENTS.md` is

@@ -89,6 +89,8 @@ Open `https://qbittorrent.<domain>`.
      - Tick **When ratio reaches**, set `0`.
      - then: **Stop torrent**. Not Remove: that could delete a torrent before
        it's imported.
+   - Ratio `0` stops seeding as soon as a download finishes. Private trackers
+     ban accounts for that; use the ratio or seed time they require instead.
 4. Sign out and back in with the new password.
 
 ## 3. Sonarr
