@@ -42,8 +42,8 @@ Both hosts use Home Manager for user config and
 
 ### saturn services
 
-Each one is served at `https://<name>.home.anandrajaram.dev`, reachable only
-over Tailscale.
+Each one is served at `https://<name>.<domain>`, reachable only
+over Tailscale. `<domain>` is `homeDomain` in `owner.nix`.
 
 | Group | Services |
 |---|---|

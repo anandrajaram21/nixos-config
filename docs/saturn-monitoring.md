@@ -3,7 +3,7 @@
 # Monitoring
 
 saturn runs three monitoring apps, each at `https://<name>.<domain>` on the
-tailnet (`<domain>` is `homeProxy.domain` in `hosts/saturn/default.nix`).
+tailnet (`<domain>` is `homeDomain` in `owner.nix`).
 
 | App | Shows | Setup |
 |---|---|---|

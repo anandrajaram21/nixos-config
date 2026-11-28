@@ -35,6 +35,12 @@
         type = lib.types.str;
         example = "Europe/London";
       };
+      homeDomain = lib.mkOption {
+        type = lib.types.nullOr lib.types.str;
+        default = null;
+        example = "home.example.com";
+        description = "Domain the home server serves its services under, as https://<name>.<homeDomain>.";
+      };
     };
 
     cliproxy.url = lib.mkOption {

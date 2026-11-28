@@ -96,7 +96,7 @@
     ];
   };
 
-  homeProxy.domain = "home.anandrajaram.dev";
+  homeProxy.domain = config.owner.homeDomain;
   cliproxy.url = "https://cliproxy.${config.homeProxy.domain}";
   services.cliproxyapi.settings.management.panel-github-repository =
     "https://github.com/anandrajaram21/Cli-Proxy-API-Management-Center";

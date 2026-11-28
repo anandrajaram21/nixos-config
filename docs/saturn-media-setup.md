@@ -10,7 +10,7 @@ again after a reinstall.
 
 Do the steps in order; later steps use API keys and logins from earlier ones.
 Open the addresses from a device on the tailnet. `<domain>` is
-`homeProxy.domain` in `hosts/saturn/default.nix`. The apps connect to each
+`homeDomain` in `owner.nix`. The apps connect to each
 other at `127.0.0.1`, since they all run on saturn.
 
 Keep these as you go: the Jellyfin, Sonarr, Radarr, Lidarr and slskd API keys,

@@ -30,7 +30,7 @@ that set `cliproxy.url` or run CLIProxyAPI.
 |---|---|---|
 | `github_ssh_key` | `common.yaml` | GitHub SSH and commit signing |
 | `cliproxyapi_api_key` | `common.yaml` | CLIProxyAPI access key, used by the server and its clients |
-| `cloudflare_api_token` | `saturn.yaml` | Caddy's DNS challenge for `*.<homeProxy.domain>` |
+| `cloudflare_api_token` | `saturn.yaml` | Caddy's DNS challenge for `*.<homeDomain>` |
 | `cliproxyapi_management_key` | `saturn.yaml` | CLIProxyAPI's management API and `/management.html` |
 
 ## Editing secrets

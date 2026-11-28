@@ -41,7 +41,7 @@
   networking.hostName = "mercury";
   networking.computerName = "mercury";
 
-  cliproxy.url = "https://cliproxy.home.anandrajaram.dev";
+  cliproxy.url = "https://cliproxy.${config.owner.homeDomain}";
 
   nixpkgs.hostPlatform = "aarch64-darwin";
 

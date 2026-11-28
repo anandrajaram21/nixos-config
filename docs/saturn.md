@@ -62,10 +62,11 @@ or choose the entry for the next boot with
 ## Services
 
 Each service in `modules/services/` is served at
-`https://<name>.home.anandrajaram.dev`, and only reachable over Tailscale:
+`https://<name>.<domain>` (`<domain>` is `homeDomain` in `owner.nix`), and
+only reachable over Tailscale:
 
 ```text
-tailnet device → <name>.home.anandrajaram.dev → saturn's Tailscale IP:443 → Caddy → 127.0.0.1:<port>
+tailnet device → <name>.<domain> → saturn's Tailscale IP:443 → Caddy → 127.0.0.1:<port>
 ```
 
 | Name | What it does |
@@ -111,8 +112,8 @@ Some ports are also open outside Tailscale:
   192.168.0.69.
 
 To check that it works, from a tailnet device:
-`dig +short jellyfin.home.anandrajaram.dev` should return the Tailscale IP,
-and `curl -I https://jellyfin.home.anandrajaram.dev` should succeed with a
+`dig +short jellyfin.<domain>` should return the Tailscale IP,
+and `curl -I https://jellyfin.<domain>` should succeed with a
 valid certificate. Certificate errors show up in `journalctl -u caddy`.
 
 ## Storage

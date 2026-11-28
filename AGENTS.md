@@ -47,8 +47,9 @@ Rules:
   on the platforms its header names (Homebrew options, for example, only
   exist on macOS).
 - **Services register their own route.** `services/caddy.nix` defines
-  `homeProxy.domain` (set by the host) and `homeProxy.routes`. Each service
-  module sets `homeProxy.routes.<name> = <port>;` and is served at
+  `homeProxy.domain` (set by the host, usually to `owner.homeDomain`) and
+  `homeProxy.routes`. Each service module sets
+  `homeProxy.routes.<name> = <port>;` and is served at
   `https://<name>.<domain>` over Tailscale. Media services use
   `config.media.dataDir` and the `media` group from `services/media.nix`, and
   set `RequiresMountsFor` on the data directory. Service modules only install,

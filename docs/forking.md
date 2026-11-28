@@ -33,6 +33,7 @@ host reads it.
 | `fullName`, `email` | git's commit author |
 | `sshSigningKey` | The public half of your GitHub SSH key (step 3), so git can verify your signed commits |
 | `timeZone` | Every host's time zone, for example `Europe/London`. A host can set its own `time.timeZone` instead |
+| `homeDomain` | The domain saturn serves its services under (`https://<name>.<homeDomain>`), and that Macs reach CLIProxyAPI at. Leave it out if you don't run a server |
 
 Set `username` to the account you log in with. On a Mac, nix-darwin manages
 an existing account and doesn't create it.
@@ -130,7 +131,8 @@ change most of it.
    - the Beszel `KEY`, the Homepage disk widget, the SSH key in
      `openssh.authorizedKeys` (put your own there), the LAN interface name
      for Jellyfin and the CLIProxyAPI panel fork.
-5. Set `homeProxy.domain` to a domain you control on Cloudflare, and follow
+5. Set `homeDomain` in `owner.nix` to a domain you control on Cloudflare
+   (the host passes it to `homeProxy.domain`), and follow
    [saturn's services section](saturn.md#services) for the DNS record and
    the `cloudflare_api_token` secret. Without a domain, remove `caddy.nix`
    and the services.
