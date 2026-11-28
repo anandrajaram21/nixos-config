@@ -160,9 +160,11 @@ bricks' `Used by` headers and the README layout in sync.
 - Anything Nix can't do (sign-ins, app-only settings, permissions) goes in
   that host's guide, `docs/<host>.md`. New how-tos go in `docs/` and get a
   row in the README's Docs table. The README stays an overview (contents,
-  ideology, layout): no step-by-step instructions there. Keep the README's
-  "What's in it", the docs and this file in sync when adding or removing
-  apps, services or hosts.
+  principles, layout): no step-by-step instructions there. Keep the README's
+  "What's in it", its brick-by-brick layout, the docs and this file in sync
+  when adding or removing apps, services or hosts. Docs open with a
+  `[← parent]` link and an emoji title, and use GitHub alerts
+  (`> [!WARNING]`) for anything that can lose data or trip someone up.
 - Future Linux desktop / gaming: new bricks, e.g. `system/desktop.nix`,
   `system/gaming.nix`, `home/desktop.nix`. Ghostty on Linux needs the
   `ghostty` package instead of `ghostty-bin`. T3 Code: `t3code-cask.nix` on

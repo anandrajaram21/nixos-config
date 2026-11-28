@@ -1,15 +1,35 @@
-# Media stack setup (saturn)
-
 [← saturn](saturn.md#services)
 
-Nix only installs and runs the services. Everything below is set once in each
-app's web UI and saved under `/var/lib/<app>` on saturn, so it survives
-rebuilds; it only needs redoing after a reinstall. Do it in this order: each
-step uses something from the ones before. Open every address on a tailnet
-device. Apps talk to each other at `127.0.0.1`, since they all run on saturn.
-Collect these API keys as you go: Jellyfin, Sonarr, Radarr, Lidarr, slskd.
+# 🎬 Media stack setup
 
-## 1. Jellyfin: `https://jellyfin.home.anandrajaram.dev`
+One-time setup for every media app on saturn, done in each app's web UI.
+
+Nix only installs and runs the services. Everything below is saved under
+`/var/lib/<app>` on saturn, so it survives rebuilds and only needs redoing
+after a reinstall.
+
+> [!TIP]
+> Go in order: each step uses something from the ones before it. Open the
+> addresses from any tailnet device. The apps talk to each other at
+> `127.0.0.1`, since they all run on saturn.
+
+| # | App | Address | Gives you |
+|:-:|---|---|---|
+| 1 | [Jellyfin](#1-jellyfin) | `jellyfin.home.anandrajaram.dev` | 🔑 Jellyfin key |
+| 2 | [qBittorrent](#2-qbittorrent) | `qbittorrent.home.anandrajaram.dev` | a login for the \*arr apps |
+| 3 | [Sonarr](#3-sonarr) | `sonarr.home.anandrajaram.dev` | 🔑 Sonarr key |
+| 4 | [Radarr](#4-radarr) | `radarr.home.anandrajaram.dev` | 🔑 Radarr key |
+| 5 | [Lidarr](#5-lidarr) | `lidarr.home.anandrajaram.dev` | 🔑 Lidarr key |
+| 6 | [Prowlarr](#6-prowlarr) | `prowlarr.home.anandrajaram.dev` | indexers in every \*arr app |
+| 7 | [Bazarr](#7-bazarr) | `bazarr.home.anandrajaram.dev` | subtitles |
+| 8 | [Seerr](#8-seerr) | `seerr.home.anandrajaram.dev` | a request page |
+| 9 | [slskd](#9-slskd) | `slskd.home.anandrajaram.dev` | 🔑 slskd key |
+| 10 | [Soularr](#10-soularr) | no UI | Soulseek downloads for Lidarr |
+| 11 | [Test the chain](#11-test-the-chain) | | |
+
+## 1. Jellyfin
+
+Open `https://jellyfin.home.anandrajaram.dev`.
 
 1. Setup wizard:
    - Pick a display language. **Next**.
@@ -26,7 +46,8 @@ Collect these API keys as you go: Jellyfin, Sonarr, Radarr, Lidarr, slskd.
    - Hardware acceleration: **Nvidia NVENC**.
    - Enable hardware decoding for: tick **H264**, **HEVC**, **MPEG2**,
      **VC1**, **VP8**, **VP9**, **HEVC 10bit**. Leave **AV1**, **VP9 10bit**,
-     **HEVC RExt 8/10bit** and **HEVC RExt 12bit** unticked (Pascal can't).
+     **HEVC RExt 8/10bit** and **HEVC RExt 12bit** unticked: the GTX 1060
+     (Pascal) can't decode them.
    - Tick **Enable hardware encoding**.
    - Tick **Allow encoding in HEVC format**. Leave **Allow encoding in AV1
      format** unticked.
@@ -37,8 +58,8 @@ Collect these API keys as you go: Jellyfin, Sonarr, Radarr, Lidarr, slskd.
    - Known proxies: `127.0.0.1`
    - LAN networks: `192.168.0.0/24`
    - **Save**, then restart Jellyfin from **Dashboard → Restart**.
-4. **Dashboard → API Keys → +**: app name `arr`, **OK**. Copy the key
-   (the **Jellyfin key**).
+4. **Dashboard → API Keys → +**: app name `arr`, **OK**. Copy the key. That's
+   the 🔑 **Jellyfin key**.
 5. **Dashboard → Plugins → Catalog → LrcLib → Install**, then
    **Dashboard → Restart**.
 6. **Dashboard → Libraries → Music → ⋮ → Manage library:**
@@ -51,11 +72,13 @@ Collect these API keys as you go: Jellyfin, Sonarr, Radarr, Lidarr, slskd.
    - **Scan Media Library → +**: **Daily**, `04:00`, **Add** (keep the
      existing interval trigger).
 
-## 2. qBittorrent: `https://qbittorrent.home.anandrajaram.dev`
+## 2. qBittorrent
 
-1. On saturn, get the latest temporary password (each restart prints a new
-   one): `journalctl -u qbittorrent | grep 'temporary password' | tail -1`;
-   the password is at the end of the line.
+Open `https://qbittorrent.home.anandrajaram.dev`.
+
+1. On saturn, find the latest temporary password (each restart prints a new
+   one) at the end of this line:
+   `journalctl -u qbittorrent | grep 'temporary password' | tail -1`
 2. Sign in as `admin` with it.
 3. **Tools → Options**, tab by tab, then **Save** at the bottom:
    - **Web UI → Authentication:** set a new username/password. Untick
@@ -73,11 +96,13 @@ Collect these API keys as you go: Jellyfin, Sonarr, Radarr, Lidarr, slskd.
      - Untick **Use UPnP / NAT-PMP port forwarding from my router**.
    - **BitTorrent → Seeding Limits:**
      - Tick **When ratio reaches**, set `0`.
-     - then: **Stop torrent** (not Remove: removing could delete a torrent
-       before it's imported).
+     - then: **Stop torrent**. Not Remove: that could delete a torrent before
+       it's imported.
 4. Sign out and back in with the new password.
 
-## 3. Sonarr: `https://sonarr.home.anandrajaram.dev`
+## 3. Sonarr
+
+Open `https://sonarr.home.anandrajaram.dev`.
 
 1. First open: **Authentication Method: Forms (Login Page)**,
    **Authentication Required: Enabled**, username and password, **Save**.
@@ -103,9 +128,12 @@ Collect these API keys as you go: Jellyfin, Sonarr, Radarr, Lidarr, slskd.
    - Notification triggers: tick **On Import**, **On Upgrade**, **On Rename**,
      **On Series Delete**, **On Episode File Delete**.
    - **Test**, then **Save**.
-5. **Settings → General → Security:** copy the **API Key** (the **Sonarr key**).
+5. **Settings → General → Security:** copy the **API Key**. That's the 🔑
+   **Sonarr key**.
 
-## 4. Radarr: `https://radarr.home.anandrajaram.dev`
+## 4. Radarr
+
+Open `https://radarr.home.anandrajaram.dev`.
 
 Same as Sonarr, with:
 
@@ -114,9 +142,11 @@ Same as Sonarr, with:
 - qBittorrent category `movies`.
 - Connect triggers: **On Import**, **On Upgrade**, **On Rename**, **On Movie
   Delete**, **On Movie File Delete**.
-- Copy the API key (the **Radarr key**).
+- Copy the API key. That's the 🔑 **Radarr key**.
 
-## 5. Lidarr: `https://lidarr.home.anandrajaram.dev`
+## 5. Lidarr
+
+Open `https://lidarr.home.anandrajaram.dev`.
 
 1. First open: **Forms (Login Page)**, **Enabled**, username and password.
 2. **Settings → Media Management** (**Show Advanced**):
@@ -131,9 +161,9 @@ Same as Sonarr, with:
    `8080`, your login, Category `music`, tick **Remove Completed** and
    **Remove Failed**. **Test**, **Save**. On the page, **Completed Download
    Handling → Enable** ticked, **Save Changes**.
-4. **Settings → Connect → + → Webhook** (Jellyfin rescans music after each
-   import; Lidarr's own Emby/Jellyfin connection calls routes Jellyfin no
-   longer serves):
+4. **Settings → Connect → + → Webhook**, so Jellyfin rescans music after each
+   import. (Lidarr's built-in Emby/Jellyfin connection calls API routes
+   Jellyfin no longer has.)
    - Get the Music library ID on saturn:
      `curl -s "http://127.0.0.1:8096/Library/VirtualFolders?ApiKey=<jellyfin-key>" | jq -r '.[] | "\(.Name)  \(.ItemId)"'`
    - Name `Jellyfin music rescan`.
@@ -141,11 +171,15 @@ Same as Sonarr, with:
      Retag**, **On Album Delete**.
    - URL: `http://127.0.0.1:8096/Items/<music-id>/Refresh?Recursive=true&ApiKey=<jellyfin-key>`
    - Method: **POST**. **Test**, **Save**.
-   - Lidarr only sends this for downloads it tracked; after a Manual Import,
-     scan the Music library in Jellyfin by hand.
-5. **Settings → General:** copy the API key (the **Lidarr key**).
 
-## 6. Prowlarr: `https://prowlarr.home.anandrajaram.dev`
+   Lidarr only sends this for downloads it tracked. After a Manual Import,
+   scan the Music library in Jellyfin by hand.
+
+5. **Settings → General:** copy the API key. That's the 🔑 **Lidarr key**.
+
+## 6. Prowlarr
+
+Open `https://prowlarr.home.anandrajaram.dev`.
 
 1. First open: **Forms (Login Page)**, **Enabled**, username and password.
 2. **Settings → Indexers → + → FlareSolverr:** Name `FlareSolverr`, Tags
@@ -161,12 +195,14 @@ Same as Sonarr, with:
    | Lidarr | `http://127.0.0.1:9696` | `http://127.0.0.1:8686` | Lidarr key | **Add and Remove Only** |
 
 5. **Indexers → Sync App Indexers.** The indexers appear in all three apps.
-6. Music comes from Soulseek first: in **Lidarr → Settings → Indexers**, open
+6. **Music comes from Soulseek first.** In **Lidarr → Settings → Indexers**, open
    each indexer Prowlarr added, untick **Enable RSS** and **Enable Automatic
    Search**, keep **Enable Interactive Search**, **Save**. (Add and Remove
    Only stops Prowlarr from switching these back on.)
 
-## 7. Bazarr: `https://bazarr.home.anandrajaram.dev`
+## 7. Bazarr
+
+Open `https://bazarr.home.anandrajaram.dev`.
 
 1. **Settings → General → Security:** Authentication **Form**, username and
    password. **Save** (top).
@@ -182,7 +218,9 @@ Same as Sonarr, with:
 5. **Settings → Providers → +:** add providers (OpenSubtitles.com needs a free
    account; Podnapisi needs none). **Save**.
 
-## 8. Seerr: `https://seerr.home.anandrajaram.dev`
+## 8. Seerr
+
+Open `https://seerr.home.anandrajaram.dev`.
 
 1. **Configure Jellyfin:** URL `http://127.0.0.1:8096` (hostname `127.0.0.1`,
    port `8096`, SSL off), any email, your Jellyfin admin username and
@@ -197,9 +235,12 @@ Same as Sonarr, with:
    `/data/media/tv`, tick **Season Folders** and **Enable Scan**. **Add Server**.
 5. **Finish Setup**.
 
-## 9. slskd: `https://slskd.home.anandrajaram.dev`
+## 9. slskd
 
-1. Make an API key for Soularr (on any machine): `openssl rand -hex 24`.
+Open `https://slskd.home.anandrajaram.dev`.
+
+1. Make an API key for Soularr, on any machine: `openssl rand -hex 24`.
+   That's the 🔑 **slskd key**.
 2. Sign in as `slskd` / `slskd`.
 3. **System → Options → Edit.** Add or replace these sections (YAML; keep the
    indentation):
@@ -230,7 +271,9 @@ Same as Sonarr, with:
 5. Sign in again as `altf4`. The header shows it connected to Soulseek; the
    music share is scanned in the background.
 
-## 10. Soularr (no UI)
+## 10. Soularr
+
+Soularr has no UI; it's configured with one file.
 
 1. On saturn: `nano /var/lib/soularr/config.ini`, paste the template below,
    and fill in `[Lidarr] api_key` (Lidarr key) and `[Slskd] api_key` (from
@@ -239,6 +282,9 @@ Same as Sonarr, with:
    `journalctl -u podman-soularr -f`. It reports "No releases wanted" until
    Lidarr has monitored albums. It doesn't start at all until
    `config.ini` exists.
+
+<details>
+<summary><b>config.ini template</b></summary>
 
 ```ini
 [Lidarr]
@@ -299,7 +345,11 @@ max_bytes = 1048576
 backup_count = 3
 ```
 
+</details>
+
 ## 11. Test the chain
+
+If all four of these work, the stack is wired up.
 
 1. Request a movie in Seerr: it shows in Radarr, downloads in qBittorrent,
    then appears in Jellyfin. Same for a show through Sonarr.
@@ -308,4 +358,5 @@ backup_count = 3
    Jellyfin rescans.
 3. Force a transcode in Jellyfin (play a video at a lower quality): on
    saturn, `nvidia-smi` lists a `jellyfin-ffmpeg` process.
-4. On the TV, add the server by address: `http://192.168.0.69:8096`.
+4. On the TV, add the server by address (autodiscovery doesn't work):
+   `http://192.168.0.69:8096`.

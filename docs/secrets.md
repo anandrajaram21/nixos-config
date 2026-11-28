@@ -1,43 +1,66 @@
-# Secrets
-
 [← README](../README.md)
 
+# 🔐 Secrets
+
 Secrets are encrypted with [sops-nix](https://github.com/Mic92/sops-nix) and
-committed in `secrets/`. `.sops.yaml` lists who can decrypt them:
+committed in `secrets/`. Each machine decrypts them for itself; nothing secret
+ends up in the Nix store.
 
-- `altf4`: a personal age key at
-  `~/Library/Application Support/sops/age/keys.txt` on each Mac. It's used to
-  edit secrets, and Macs also decrypt with it. Keep a backup of it.
-- One key per NixOS host (e.g. `saturn`), derived from its SSH host key and
-  used at boot and on rebuild to decrypt into `/run/secrets/`.
+## Who can decrypt
 
-Secrets are split by who needs them:
+`.sops.yaml` lists the keys:
 
-| File | Recipients | Holds |
+| Key | Lives at | Used for |
+|---|---|---|
+| `altf4` | `~/Library/Application Support/sops/age/keys.txt` on each Mac | Editing secrets, and decrypting on Macs |
+| One per NixOS host (e.g. `saturn`) | Derived from the host's SSH host key | Decrypting into `/run/secrets/` at boot and on rebuild |
+
+> [!IMPORTANT]
+> Keep a backup of the `altf4` key (it's in 1Password). Without it, no one can
+> edit the secrets.
+
+## Files
+
+Secrets are split by which machines need them:
+
+| File | Who can decrypt | Holds |
 |---|---|---|
 | `secrets/common.yaml` | `altf4` and every NixOS host | Secrets every host uses |
 | `secrets/<host>.yaml` | `altf4` and that host | Secrets only that host uses |
 
-`modules/system/shared.nix` declares the common secrets. A host-only secret
-goes in `hosts/<host>/default.nix` with `sopsFile = ../../secrets/<host>.yaml;`.
+Common secrets are declared in `modules/system/shared.nix`. A host-only secret
+is declared in `hosts/<host>/default.nix` with
+`sopsFile = ../../secrets/<host>.yaml;`.
 
 | Secret | File | Used for |
 |---|---|---|
-| `github_ssh_key` | `common.yaml` | GitHub SSH auth and commit signing for altf4 |
-| `cliproxyapi_api_key` | `common.yaml` | Bearer access key for CLIProxyAPI (shared between hub and clients) |
+| `github_ssh_key` | `common.yaml` | GitHub SSH auth and commit signing |
+| `cliproxyapi_api_key` | `common.yaml` | CLIProxyAPI access key, shared by the hub and its clients |
 | `cloudflare_api_token` | `saturn.yaml` | Caddy's DNS challenge for `*.home.anandrajaram.dev` |
-| `cliproxyapi_management_key` | `saturn.yaml` | CLIProxyAPI Management API and `/management.html` admin panel |
+| `cliproxyapi_management_key` | `saturn.yaml` | CLIProxyAPI's management API and `/management.html` admin panel |
+
+## Editing
+
+On a Mac (`modules/home/mac-user.nix` installs `sops` and `age`):
 
 ```bash
-# Edit secrets (on a Mac; modules/home/mac-user.nix installs sops and age)
-sops secrets/common.yaml
-
-# After adding a host or key to .sops.yaml, re-encrypt for the new recipients
-sops updatekeys secrets/common.yaml
+sops secrets/common.yaml               # open, edit and re-encrypt on save
+sops updatekeys secrets/common.yaml    # re-encrypt after changing .sops.yaml
 ```
 
-To add a NixOS host, get its age key from its SSH host key with
-`nix run nixpkgs#ssh-to-age -- -i /etc/ssh/ssh_host_ed25519_key.pub`, add it
-under `keys`, add it to the `common.yaml` rule, add a `<host>.yaml` rule, and
-run `sops updatekeys secrets/common.yaml`. After a reinstall, a host gets a new
-host key, so update its entry the same way before rebuilding.
+## Adding a host's key
+
+1. Get the host's age key from its SSH host key:
+
+   ```bash
+   nix run nixpkgs#ssh-to-age -- -i /etc/ssh/ssh_host_ed25519_key.pub
+   ```
+
+2. In `.sops.yaml`, add it under `keys`, add it to the `common.yaml` rule, and
+   add a rule for `<host>.yaml`.
+3. Run `sops updatekeys secrets/common.yaml` (and the same for the host's own
+   file, if it has one).
+
+> [!NOTE]
+> A reinstall gives a host a new SSH host key. Update its entry the same way
+> before rebuilding, or it can't decrypt anything.
