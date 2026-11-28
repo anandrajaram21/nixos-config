@@ -132,7 +132,7 @@ over Tailscale.
 │       ├── dev.nix                    every host: CLI tools, Node, Python, Bun, pnpm, PHP
 │       ├── claude-code.nix            every host: Claude Code and its settings
 │       ├── opencode.nix               every host: OpenCode and its settings
-│       ├── mac-user.nix               Mac: PATH, sops and age, ~/Life folders
+│       ├── mac-user.nix               Mac: PATH, sops and age
 │       ├── mac-wallpaper.nix          Mac: desktop wallpaper
 │       └── apps/                      app config; the app comes from system/apps/<same name>
 │           ├── t3code.nix             every host

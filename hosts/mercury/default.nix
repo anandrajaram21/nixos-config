@@ -41,26 +41,34 @@
   # Install release; never change.
   system.stateVersion = 7;
 
-  home-manager.users.${config.owner.username} = {
-    imports = [
-      ../../modules/home/shell.nix
-      ../../modules/home/git.nix
-      ../../modules/home/dev.nix
-      ../../modules/home/claude-code.nix
-      ../../modules/home/opencode.nix
-      ../../modules/home/mac-user.nix
-      ../../modules/home/mac-wallpaper.nix
-      ../../modules/home/apps/1password.nix
-      ../../modules/home/apps/cmux.nix
-      ../../modules/home/apps/ghostty.nix
-      ../../modules/home/apps/grok-build.nix
-      ../../modules/home/apps/hex.nix
-      ../../modules/home/apps/orbstack.nix
-      ../../modules/home/apps/t3code.nix
-      ../../modules/home/apps/vorssaint.nix
-    ];
+  home-manager.users.${config.owner.username} =
+    { lib, ... }:
+    {
+      imports = [
+        ../../modules/home/shell.nix
+        ../../modules/home/git.nix
+        ../../modules/home/dev.nix
+        ../../modules/home/claude-code.nix
+        ../../modules/home/opencode.nix
+        ../../modules/home/mac-user.nix
+        ../../modules/home/mac-wallpaper.nix
+        ../../modules/home/apps/1password.nix
+        ../../modules/home/apps/cmux.nix
+        ../../modules/home/apps/ghostty.nix
+        ../../modules/home/apps/grok-build.nix
+        ../../modules/home/apps/hex.nix
+        ../../modules/home/apps/orbstack.nix
+        ../../modules/home/apps/t3code.nix
+        ../../modules/home/apps/vorssaint.nix
+      ];
 
-    # Install release; never change.
-    home.stateVersion = "26.11";
-  };
+      home.activation.lifeDirs = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        run mkdir -p "$HOME/Life/Work" "$HOME/Life/Personal"
+      '';
+
+      programs.ssh.settings."saturn saturn.onca-minor.ts.net".HostName = "saturn";
+
+      # Install release; never change.
+      home.stateVersion = "26.11";
+    };
 }

@@ -92,6 +92,8 @@
 
   homeProxy.domain = "home.anandrajaram.dev";
   cliproxy.url = "https://cliproxy.${config.homeProxy.domain}";
+  services.cliproxyapi.settings.management.panel-github-repository =
+    "https://github.com/anandrajaram21/Cli-Proxy-API-Management-Center";
 
   services.beszel.agent.environment = {
     KEY = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBXCehA8EajgXjw0XMoOobTTimvMrG7DfP7PEyi/GHiQ";
