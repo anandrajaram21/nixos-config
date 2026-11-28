@@ -96,9 +96,12 @@ aren't cached, but they only download the vendor's build). For example,
 `ghostty` doesn't build on macOS, so the Mac uses `ghostty-bin`.
 
 GUI apps from nixpkgs update with `just update`, not through their own
-updaters. Homebrew apps removed from the config stay installed, because
-`homebrew.onActivation.cleanup` is `"none"`. Set it to `"uninstall"` to remove
-them.
+updaters.
+
+The config is the full list of Homebrew packages. Each switch uninstalls any
+formula or cask that isn't in it, including ones installed by hand with
+`brew install`, so add new ones to a module instead. Uninstalling keeps the
+app's data in `~/Library`. App Store apps are never removed this way.
 
 ## App permissions after updates
 

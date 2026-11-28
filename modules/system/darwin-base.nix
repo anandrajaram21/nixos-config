@@ -23,5 +23,7 @@
     enable = true;
     enableFishIntegration = true;
     onActivation.autoUpdate = true;
+    # Not "zap": that also trashes app data that a cask can share with another (e.g. t3-code and its nightly).
+    onActivation.cleanup = "uninstall";
   };
 }
