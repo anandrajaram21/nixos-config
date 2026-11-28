@@ -139,8 +139,8 @@ is the layout from the
 [TRaSH Guides](https://trash-guides.info/File-and-Folder-Structure/), so
 their guides apply as written.
 
-App databases are on the SSD in `/var/lib/<app>`. Back that up; it holds
-every app's settings.
+App databases, which hold every app's settings, are on the SSD in
+`/var/lib/<app>`.
 
 If Windows left the disk hibernated or not cleanly unmounted, ntfs-3g won't
 mount it read-write, and `/mnt/data`, `/data` and the media services stay
@@ -185,8 +185,7 @@ After the first boot, over SSH:
 3. GitHub CLI and coding agents: run `gh auth login`, then sign in to Claude
    Code, OpenCode, Grok Build (`grok`) and Antigravity CLI (`agy`).
 4. Services: if saturn's Tailscale IP changed, update the `*.home` record in
-   Cloudflare. Then restore `/var/lib/<app>` from a backup, or follow
-   [Media setup](saturn-media-setup.md).
+   Cloudflare. Then follow [Media setup](saturn-media-setup.md).
 5. T3 Connect: run `t3 connect link`, open the URL it prints on any device,
    enter the code, then run `sudo systemctl restart t3code`. The `t3code`
    service starts the server at boot; `t3 connect status` shows whether it's
@@ -209,9 +208,7 @@ Unfree packages have to be listed by name in `allowedUnfreePackages`.
 `nvidia.nix` lists the driver; add others (such as CUDA) there.
 
 Jellyfin transcodes with NVENC on the GTX 1060 (turned on in its dashboard,
-see [Media setup](saturn-media-setup.md)). The Intel iGPU's Quick Sync isn't
-set up; it would need `intel-media-driver` in
-`hardware.graphics.extraPackages`.
+see [Media setup](saturn-media-setup.md)).
 
 ## Known issues
 
