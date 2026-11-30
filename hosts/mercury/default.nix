@@ -26,12 +26,12 @@
     ../../modules/apps/local-mac.nix
     ../../modules/apps/obsidian.nix
     ../../modules/apps/orbstack.nix
-    ../../modules/apps/raycast.nix
     ../../modules/apps/slack.nix
     ../../modules/apps/spotify.nix
     ../../modules/apps/t3code-mac.nix
     ../../modules/apps/tablepro.nix
     ../../modules/apps/tailscale-app.nix
+    ../../modules/apps/tinycast.nix
     ../../modules/apps/velja.nix
     ../../modules/apps/vorssaint.nix
     ../../modules/apps/vscode-mac.nix
