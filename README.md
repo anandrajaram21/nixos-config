@@ -85,8 +85,8 @@ over Tailscale. `<domain>` is `homeDomain` in `owner.nix`.
   NixOS fails to evaluate.
 - **Homebrew is managed in full.** Each switch on a Mac uninstalls any formula
   or cask that isn't in the config, including ones installed by hand.
-- **App settings are overwritten.** T3 Code, Hex and Vorssaint settings in the
-  repo are written over the app's own on every switch. Run `just sync` first
+- **App settings are overwritten.** T3 Code, Hex, Tinycast and Vorssaint
+  settings in the repo are written over the app's own on every switch. Run `just sync` first
   to keep changes made in the app.
 - **Coding agents run without asking.** Claude Code is set to bypass its
   permission prompts and OpenCode allows every action, so both run commands

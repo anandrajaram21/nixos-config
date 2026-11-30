@@ -66,7 +66,7 @@ just sync       # copy app settings changed in their UIs back into the repo
 
 ## App settings
 
-T3 Code, Hex and Vorssaint settings are kept in their modules in
+T3 Code, Hex, Tinycast and Vorssaint settings are kept in their modules in
 `modules/apps/` (T3 Code's in `t3code-settings.nix`). Each
 switch writes them over the settings on disk, and Vorssaint also reapplies
 them every time it starts.
@@ -81,6 +81,12 @@ and add the app to `APPS` in `scripts/sync-settings.py`.
 
 Quit Hex before switching, or it may overwrite the new settings with the ones
 it has in memory.
+
+Tinycast reads its settings from `~/.config/tinycast/settings.json` only while
+Settings → Backup → Settings File is on, and only the app can turn it on. After
+a fresh install, turn it on and choose Import, so the file the switch wrote
+applies. Quicklinks, snippets and notes aren't in the file; back them up with
+Settings → Backup.
 
 ## Installing apps
 

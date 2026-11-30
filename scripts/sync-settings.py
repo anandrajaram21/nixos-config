@@ -60,6 +60,11 @@ APPS = {
         "sources": [("hexSettings", read_json("Library/Application Support/hex/settings.json"))],
         "ignore": {"migrations", "transcription_recents", "meetings.calendar.connected"},
     },
+    "tinycast": {
+        "module": "tinycast.nix",
+        "installed": "/Applications/Tinycast.app",
+        "sources": [("tinycastSettings", read_json(".config/tinycast/settings.json"))],
+    },
     "vorssaint": {
         "module": "vorssaint.nix",
         "installed": "/Applications/Vorssaint.app",
