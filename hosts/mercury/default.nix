@@ -24,7 +24,6 @@
     ../../modules/apps/helium-browser-mac.nix
     ../../modules/apps/hex.nix
     ../../modules/apps/local-mac.nix
-    ../../modules/apps/loom.nix
     ../../modules/apps/obsidian.nix
     ../../modules/apps/orbstack.nix
     ../../modules/apps/slack.nix
