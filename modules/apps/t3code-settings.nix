@@ -5,6 +5,16 @@ let
   serverSettings = {
     idleCompaction = "onReturn";
     branchNamingMode = "semantic";
+    defaultModelSelection = {
+      instanceId = "claudeAgent";
+      model = "claude-opus-5-5";
+      options = [
+        {
+          id = "effort";
+          value = "high";
+        }
+      ];
+    };
     storageCleanup = {
       worktreeAfterDays = 2;
       worktreeSettledAfterDays = 2;
