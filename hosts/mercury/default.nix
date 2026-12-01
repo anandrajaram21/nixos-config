@@ -18,13 +18,13 @@
     ../../modules/mac/wallpaper.nix
     ../../modules/apps/1password-mac.nix
     ../../modules/apps/betterdisplay.nix
-    ../../modules/apps/cap.nix
     ../../modules/apps/cmux.nix
     ../../modules/apps/ghostty-mac.nix
     ../../modules/apps/grok-bot.nix
     ../../modules/apps/helium-browser-mac.nix
     ../../modules/apps/hex.nix
     ../../modules/apps/local-mac.nix
+    ../../modules/apps/loom.nix
     ../../modules/apps/obsidian.nix
     ../../modules/apps/orbstack.nix
     ../../modules/apps/slack.nix
