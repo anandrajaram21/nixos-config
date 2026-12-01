@@ -43,7 +43,7 @@ After that, sign in to the apps:
    key, but `gh` needs its own token.
 4. Claude Code, OpenCode, Grok Build, Antigravity CLI (`agy`) and T3 Code:
    sign in to each. In T3 Code, also sign in to T3 Connect.
-5. Other apps (Tinycast, Hex, Slack, Spotify, Zoom, Obsidian, OrbStack, ...):
+5. Other apps (Tinycast, Hex, Cap, Slack, Spotify, Zoom, Obsidian, OrbStack, ...):
    sign in or grant permissions when each one asks.
 
 For other devices to reach T3 Code's server on mercury, set its server

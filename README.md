@@ -175,9 +175,10 @@ secrets, and copy `mercury` or `saturn` as a starting point for your machines.
 │   │   ├── t3code-linux.nix           NixOS desktop: T3 Code AppImage (not used yet)
 │   │   ├── t3code-settings.nix        T3 Code settings, added by each of the three above
 │   │   ├── obsidian.nix, slack.nix, spotify.nix, zoom.nix
-│   │   └── 1password-mac.nix, betterdisplay.nix, cmux.nix, ghostty-mac.nix, grok-bot.nix,
-│   │       helium-browser-mac.nix, hex.nix, local-mac.nix, orbstack.nix, tablepro.nix,
-│   │       tailscale-app.nix, tinycast.nix, velja.nix, vorssaint.nix, vscode-mac.nix (Mac only)
+│   │   └── 1password-mac.nix, betterdisplay.nix, cap.nix, cmux.nix, ghostty-mac.nix,
+│   │       grok-bot.nix, helium-browser-mac.nix, hex.nix, local-mac.nix, orbstack.nix,
+│   │       tablepro.nix, tailscale-app.nix, tinycast.nix, velja.nix, vorssaint.nix,
+│   │       vscode-mac.nix (Mac only)
 │   └── services/                      NixOS services, each at https://<name>.<domain>
 │       ├── caddy.nix                  HTTPS reverse proxy on Tailscale; defines homeProxy.{domain,routes}
 │       ├── media.nix                  `media` group and media.dataDir (/data)
