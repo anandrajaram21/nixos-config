@@ -303,7 +303,7 @@ let
     terminal_paste_hotkey = null;
     transcription = {
       language = "en";
-      model = "parakeet_unified_en";
+      model = "whisper_large_v3_turbo";
     };
     transcription_device = "auto";
     typed_text_hotkey = null;
