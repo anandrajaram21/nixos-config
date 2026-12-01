@@ -1,5 +1,10 @@
-# Scope: T3 Code settings, merged into its files on every switch. A Home Manager module that t3code-mac, t3code-server and t3code-linux add; hosts don't import it (every platform) | Used by: mercury, saturn
-{ pkgs, lib, ... }:
+# Scope: T3 Code settings, merged into its files on every switch. A Home Manager module that t3code-mac, t3code-server and t3code-linux add; hosts don't import it. Adds a cliproxy usage-limit source when cliproxy.url is set (every platform) | Used by: mercury, saturn
+{
+  pkgs,
+  lib,
+  osConfig,
+  ...
+}:
 
 let
   serverSettings = {
@@ -124,6 +129,19 @@ let
     mathRenderingEnabled = false;
   };
 
+  cliproxyUrl = osConfig.cliproxy.url;
+  cliproxyHost = lib.head (lib.splitString "/" (lib.last (lib.splitString "://" cliproxyUrl)));
+  # managementKey is left out: the app keeps it in ~/.t3/userdata/secrets, and the merge preserves it.
+  managedServerSettings =
+    serverSettings
+    // lib.optionalAttrs (cliproxyUrl != null) {
+      usageLimitSources."cliproxy-${cliproxyHost}" = {
+        kind = "cliproxy";
+        url = cliproxyUrl;
+        enabled = true;
+      };
+    };
+
   json = pkgs.formats.json { };
   merge = file: settings: ''
     f="$HOME/.t3/userdata/${file}"
@@ -141,7 +159,7 @@ let
 in
 {
   home.activation.t3codeSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    ${merge "settings.json" serverSettings}
+    ${merge "settings.json" managedServerSettings}
     ${merge "client-settings.json" clientSettings}
   '';
 }

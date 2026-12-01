@@ -42,7 +42,9 @@ After that, sign in to the apps:
 3. GitHub CLI: run `gh auth login`. Git already works over SSH with the sops
    key, but `gh` needs its own token.
 4. Claude Code, OpenCode, Grok Build, Antigravity CLI (`agy`) and T3 Code:
-   sign in to each. In T3 Code, also sign in to T3 Connect.
+   sign in to each. In T3 Code, also sign in to T3 Connect, and enter the
+   CLIProxyAPI management key (`cliproxyapi_management_key` in
+   `secrets/saturn.yaml`) for the cliproxy usage-limit source the switch adds.
 5. Other apps (Tinycast, Hex, Loom, Slack, Spotify, Zoom, Obsidian, OrbStack, ...):
    sign in or grant permissions when each one asks.
 
