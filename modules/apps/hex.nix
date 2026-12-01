@@ -227,7 +227,7 @@ let
         remind = true;
       };
       default_policy = "ask";
-      enabled = false;
+      enabled = true;
       export = {
         descriptive_filenames = false;
         notes_file = false;
