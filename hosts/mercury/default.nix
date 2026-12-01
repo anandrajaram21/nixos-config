@@ -36,6 +36,7 @@
     ../../modules/apps/velja.nix
     ../../modules/apps/vorssaint.nix
     ../../modules/apps/vscode-mac.nix
+    ../../modules/apps/xcode.nix
     ../../modules/apps/zoom.nix
   ];
 

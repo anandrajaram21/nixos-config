@@ -46,6 +46,17 @@ After that, sign in to the apps:
 5. Other apps (Tinycast, Hex, Loom, Slack, Spotify, Zoom, Obsidian, OrbStack, ...):
    sign in or grant permissions when each one asks.
 
+The switch installs Xcode from the App Store (`modules/apps/xcode.nix`).
+Point the command line tools at it, accept the license and add the iOS
+platform (about 8 GB):
+
+```bash
+sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+sudo xcodebuild -license accept
+sudo xcodebuild -runFirstLaunch
+xcodebuild -downloadPlatform iOS
+```
+
 For other devices to reach T3 Code's server on mercury, set its server
 exposure to network-accessible in the app. That setting is stored in
 `~/.t3/userdata/desktop-settings.json` (`serverExposureMode`), which this repo
@@ -111,7 +122,10 @@ updaters.
 The config is the full list of Homebrew packages. Each switch uninstalls any
 formula or cask that isn't in it, including ones installed by hand with
 `brew install`, so add new ones to a module instead. Uninstalling keeps the
-app's data in `~/Library`. App Store apps are never removed this way.
+app's data in `~/Library`. It also tries to uninstall App Store apps that
+aren't listed (`masApps`); that step needs `sudo`, which the switch can't ask
+for, so it fails the switch instead of removing the app. Add App Store apps to
+a module as well.
 
 ## App permissions after updates
 
