@@ -83,6 +83,7 @@ tailnet device → <name>.<domain> → saturn's Tailscale IP:443 → Caddy → 1
 | `scrutiny` | Disk health from SMART data |
 | `cliproxy` | CLIProxyAPI: one API endpoint for several AI subscriptions (admin page at `/management.html`) |
 | `omc` | Oh My CPA: console for CLIProxyAPI with request records, costs and insights |
+| `mausbot` | OpenMausBot: a chat app for a team of AI bots (see [OpenMausBot](#openmausbot)) |
 
 Nix only installs and runs the services. Each app's own settings (folders,
 download clients, connections between apps, logins) are set in its web UI and
@@ -137,6 +138,37 @@ in its database.
 Before Oh My CPA, a small collector stored usage in
 `/var/lib/cliproxy-usage/usage.sqlite3`. It no longer runs; the file can be
 deleted once its history isn't needed.
+
+### OpenMausBot
+
+`modules/services/openmausbot.nix` runs the
+[OpenMausBot](https://github.com/milind-soni/OpenMausBot) server image
+(pinned by version and digest) under Podman, at `https://mausbot.<domain>`.
+
+- Its bots run inside the container, not as altf4: they can't see the home
+  folder, `/data` or the data disk, and the container has its own network, so
+  they can't reach the other services' local ports either.
+- Chats, settings and the engines' sign-ins are in `/var/lib/openmausbot`
+  (the container's `/data`).
+- The Claude Code, Codex and Grok Build CLIs come from nixpkgs (the
+  container reads `/nix/store`). They are separate from altf4's own sign-ins,
+  so sign in to each one from the app.
+- Webhook triggers aren't exposed; nothing outside the container can reach
+  them.
+
+Every browser, desktop app or phone has to pair. On saturn, run:
+
+```bash
+openmausbot pair    # runs inside the container through sudo; prints a one-time link
+```
+
+Open the link, or paste it into the desktop app under **+ > Connect to
+another computer**. Other `openmausbot` subcommands (`setup`, `account
+status`) work the same way. Logs: `journalctl -u podman-openmausbot`.
+
+To update, change the image's tag and digest in the module. The digest of a
+release is the one `podman pull ghcr.io/milind-soni/openmausbot:v<version>`
+prints.
 
 ## Storage
 
