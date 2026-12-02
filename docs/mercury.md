@@ -101,6 +101,10 @@ a fresh install, turn it on and choose Import, so the file the switch wrote
 applies. Quicklinks, snippets and notes aren't in the file; back them up with
 Settings → Backup.
 
+InputLock's settings aren't managed. After a fresh install, pick the mic in its
+menu bar menu and turn on Launch at Login. The chosen device is stored by its
+CoreAudio UID, which differs between Macs.
+
 ## Installing apps
 
 - Small CLI tools go in `modules/cli/dev.nix` (every host) or

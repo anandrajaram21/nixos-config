@@ -23,6 +23,7 @@
     ../../modules/apps/grok-bot.nix
     ../../modules/apps/helium-browser-mac.nix
     ../../modules/apps/hex.nix
+    ../../modules/apps/inputlock.nix
     ../../modules/apps/local-mac.nix
     ../../modules/apps/obsidian.nix
     ../../modules/apps/orbstack.nix
