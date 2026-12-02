@@ -302,7 +302,7 @@ let
     sound_theme = "classic";
     terminal_paste_hotkey = null;
     transcription = {
-      language = "en";
+      language = "auto";
       model = "whisper_large_v3_turbo";
     };
     transcription_device = "auto";
