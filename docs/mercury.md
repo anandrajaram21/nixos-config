@@ -4,7 +4,7 @@
 
 Apple Silicon MacBook running nix-darwin, Homebrew and Home Manager.
 
-**Contents:** [Setting up a new Mac](#setting-up-a-new-mac) · [Everyday use](#everyday-use) · [App settings](#app-settings) · [Installing apps](#installing-apps) · [App permissions after updates](#app-permissions-after-updates)
+**Contents:** [Setting up a new Mac](#setting-up-a-new-mac) · [Everyday use](#everyday-use) · [App settings](#app-settings) · [Installing apps](#installing-apps) · [App permissions after updates](#app-permissions-after-updates) · [browse](#browse)
 
 ## Setting up a new Mac
 
@@ -47,6 +47,8 @@ After that, sign in to the apps:
    `secrets/saturn.yaml`) for the cliproxy usage-limit source the switch adds.
 5. Other apps (Tinycast, Hex, Slack, Spotify, Zoom, Obsidian, OrbStack, ...):
    sign in or grant permissions when each one asks.
+6. browse, which lets agents use Chrome, isn't managed by this repo. Install
+   it by hand, see [browse](#browse).
 
 The switch installs Xcode from the App Store (`modules/apps/xcode.nix`).
 Point the command line tools at it, accept the license and add the iOS
@@ -155,3 +157,41 @@ tccutil reset All <bundle-id>
 To check whether an app is affected, run
 `codesign -dv "/Applications/Nix Apps/<App>.app"`. `Signature=adhoc` means it
 is.
+
+## browse
+
+[browse](https://opencode.ai/browse) lets agents (Claude Code, OpenCode, ...)
+drive Chrome through a browser extension, using the logins and tabs already
+there. It's installed by hand, not by this repo, and updates itself.
+
+Install it, then follow the prompt to add the extension to Chrome and pair it:
+
+```bash
+curl -fsSL https://opencode.ai/browse/install | bash
+```
+
+The installer:
+
+- puts the `browse` binary in `~/.local/bin`
+- adds an MCP server to the agents you choose (for Claude Code, the
+  `browse` entry in `~/.claude.json`). Pass `--agent claude opencode` to
+  choose them without the picker, or run `browse install --agent <name>` later
+  to add another agent.
+- keeps its files in `~/.config/browse`, `~/.local/share/browse`,
+  `~/.local/state/browse` and `~/.cache/browse`
+- runs a relay on `127.0.0.1:19988`, which agents start when they need it
+
+Restart the agent afterwards so it loads the new MCP server.
+
+```bash
+browse status      # version, agents, relay and the connected browser
+browse pair        # pair another browser or profile
+browse update      # update now (it also updates itself)
+browse uninstall   # remove it from the agents and delete its files
+```
+
+To manage it with Nix instead, package the npm tarball
+(`@opencode/browse-darwin-arm64`) at a pinned version and hash, set
+`OPENCODE_BROWSER_AUTO_UPDATE=off` so it doesn't update itself, and declare
+the MCP server (`browse mcp`) in `modules/cli/claude-code.nix`. The extension
+still has to be added and paired by hand.

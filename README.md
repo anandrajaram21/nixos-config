@@ -206,7 +206,7 @@ secrets, and copy `mercury` or `saturn` as a starting point for your machines.
 
 | Guide | Covers |
 |---|---|
-| [mercury](docs/mercury.md) | Setting up a new Mac, everyday commands, app settings, installing apps, permissions after updates |
+| [mercury](docs/mercury.md) | Setting up a new Mac, everyday commands, app settings, installing apps, permissions after updates, browse |
 | [saturn](docs/saturn.md) | Hardware, everyday commands, services, storage, installing, NVIDIA, known issues |
 | [Media setup](docs/saturn-media-setup.md) | Setting up each media app in its web UI |
 | [Monitoring](docs/saturn-monitoring.md) | Homepage, Beszel and Scrutiny |
