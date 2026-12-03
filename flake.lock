@@ -113,11 +113,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796269859,
-        "narHash": "sha256-Kpu8SR4lXZKB3oMbNeF5563mv6KZLLx1DKcZ0odNgdk=",
+        "lastModified": 1796288566,
+        "narHash": "sha256-6sPIOinZk7LnUeqq72OQ9YhwaWetm5X2Bz19DHqkapk=",
         "owner": "anandrajaram21",
         "repo": "wp-fast",
-        "rev": "c744744fd5e55f22347fc552727ad8a1375bc24b",
+        "rev": "651e0ee826a3b4abf29f7a38d1e23327cca71085",
         "type": "github"
       },
       "original": {
