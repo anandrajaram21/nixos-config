@@ -13,6 +13,7 @@
     ../../modules/cli/opencode.nix
     ../../modules/cli/grok-build.nix
     ../../modules/cli/antigravity-cli.nix
+    ../../modules/cli/wpf.nix
     ../../modules/mac/defaults.nix
     ../../modules/mac/user.nix
     ../../modules/mac/wallpaper.nix

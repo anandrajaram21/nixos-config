@@ -66,6 +66,16 @@ exposure to network-accessible in the app. That setting is stored in
 `~/.t3/userdata/desktop-settings.json` (`serverExposureMode`), which this repo
 doesn't manage.
 
+wpf needs a one-time setup, which asks for the admin password. It trusts its
+local CA in the keychain, installs a helper for `/etc/hosts` and starts its
+daemon on ports 80 and 443:
+
+```bash
+wpf setup --autostart
+```
+
+`wpf uninstall` reverses it.
+
 ## Everyday use
 
 `just` lists every command. They build the host named after the machine's

@@ -20,6 +20,8 @@
       url = "github:nix-darwin/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Own nixpkgs: its go.mod can need a newer Go than ours pins.
+    wp-fast.url = "github:anandrajaram21/wp-fast";
   };
 
   outputs =
@@ -31,7 +33,7 @@
       sops-nix,
       nix-darwin,
       ...
-    }:
+    }@inputs:
     let
       homeManager = {
         home-manager.useGlobalPkgs = true;
@@ -45,6 +47,7 @@
       mkNixos =
         name:
         nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs; };
           modules = [
             disko.nixosModules.disko
             sops-nix.nixosModules.sops
@@ -56,6 +59,7 @@
       mkDarwin =
         name:
         nix-darwin.lib.darwinSystem {
+          specialArgs = { inherit inputs; };
           modules = [
             sops-nix.darwinModules.sops
             home-manager.darwinModules.home-manager

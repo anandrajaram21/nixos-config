@@ -76,13 +76,30 @@
         "type": "github"
       }
     },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1796087880,
+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "disko": "disko",
         "home-manager": "home-manager",
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs",
-        "sops-nix": "sops-nix"
+        "sops-nix": "sops-nix",
+        "wp-fast": "wp-fast"
       }
     },
     "sops-nix": {
@@ -102,6 +119,24 @@
       "original": {
         "owner": "Mic92",
         "repo": "sops-nix",
+        "type": "github"
+      }
+    },
+    "wp-fast": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_2"
+      },
+      "locked": {
+        "lastModified": 1796269859,
+        "narHash": "sha256-Kpu8SR4lXZKB3oMbNeF5563mv6KZLLx1DKcZ0odNgdk=",
+        "owner": "anandrajaram21",
+        "repo": "wp-fast",
+        "rev": "c744744fd5e55f22347fc552727ad8a1375bc24b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anandrajaram21",
+        "repo": "wp-fast",
         "type": "github"
       }
     }
