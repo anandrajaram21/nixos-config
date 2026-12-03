@@ -20,8 +20,10 @@
       url = "github:nix-darwin/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # Own nixpkgs: its go.mod can need a newer Go than ours pins.
-    wp-fast.url = "github:anandrajaram21/wp-fast";
+    wp-fast = {
+      url = "github:anandrajaram21/wp-fast";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
