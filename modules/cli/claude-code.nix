@@ -35,10 +35,16 @@
             commit = "";
             pr = "";
           };
+          env = {
+            # Restore upstream default; nixpkgs' wrapper forces "system", which on macOS drops bundled roots once a custom CA is in System.keychain.
+            CLAUDE_CODE_CERT_STORE = "bundled,system";
+          }
+          // lib.optionalAttrs (cliproxyUrl != null) {
+            ANTHROPIC_BASE_URL = cliproxyUrl;
+          };
         }
         // lib.optionalAttrs (cliproxyUrl != null) {
           apiKeyHelper = toString authHelper;
-          env.ANTHROPIC_BASE_URL = cliproxyUrl;
         };
       };
     };
