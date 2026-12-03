@@ -76,6 +76,15 @@ wpf setup --autostart
 
 `wpf uninstall` reverses it.
 
+wpf comes from the wp-fast flake input, pinned in `flake.lock`. To pick up new
+wp-fast commits:
+
+```bash
+just bump-wpf   # pin wp-fast to the latest commit on main
+just switch
+wpf daemon restart
+```
+
 ## Everyday use
 
 `just` lists every command. They build the host named after the machine's

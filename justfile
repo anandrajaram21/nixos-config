@@ -58,6 +58,11 @@ fmt:
 update:
     nix flake update
 
+# Pin wpf to the latest commit on wp-fast's main branch, then run just switch
+bump-wpf:
+    nix flake update wp-fast
+    @echo "wp-fast pinned at $(jq -r '.nodes["wp-fast"].locked.rev[:7]' flake.lock)"
+
 # Pin the T3 Code server (t3code-server.nix) to the latest nightly release, then run just switch
 bump-t3:
     #!/usr/bin/env bash
