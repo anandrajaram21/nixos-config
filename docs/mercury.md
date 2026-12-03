@@ -80,7 +80,7 @@ wpf comes from the wp-fast flake input, pinned in `flake.lock`. To pick up new
 wp-fast commits:
 
 ```bash
-just bump-wpf   # pin wp-fast to the latest commit on main
+nix flake update wp-fast   # pin wp-fast to the latest commit on main
 just switch
 wpf daemon restart
 ```
