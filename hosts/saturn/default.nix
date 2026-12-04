@@ -40,6 +40,7 @@
     ../../modules/services/scrutiny.nix
     ../../modules/services/homepage.nix
     ../../modules/services/cliproxyapi.nix
+    ../../modules/services/cliproxy-usage.nix
   ];
 
   # nouveau deadlocks when waking the GPU from runtime suspend.

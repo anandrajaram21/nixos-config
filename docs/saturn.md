@@ -116,6 +116,37 @@ To check that it works, from a tailnet device:
 and `curl -I https://jellyfin.<domain>` should succeed with a
 valid certificate. Certificate errors show up in `journalctl -u caddy`.
 
+### CLIProxyAPI usage history
+
+CLIProxyAPI keeps no usage history of its own. `cliproxy-usage` turns on its
+usage statistics, subscribes to its `usage` stream (Redis protocol on the API
+port, authenticated with `cliproxyapi_management_key`) and stores one row per
+request (time, provider, model, session, token counts; no prompts, no API
+keys) in `/var/lib/cliproxy-usage/usage.sqlite3`. Rows older than 400 days are
+deleted. Caddy serves it at `https://cliproxy.<domain>/usage-collector/`, and
+it answers only requests that carry the management key.
+
+The management panel comes from the
+[fork](https://github.com/anandrajaram21/Cli-Proxy-API-Management-Center) set
+in `panel-github-repository`. Its Overview page, which opens by default, reads
+from the collector: tokens and estimated API cost per provider and model for
+the past 24 hours, 7, 30 or 90 days. History starts when the collector is
+first deployed. Costs use API list prices hardcoded in the panel
+(`src/features/overview/usageModel.ts`); models without a price there show a
+dash. Records that arrive while the collector is down are kept by CLIProxyAPI
+for up to an hour and collected when it comes back.
+
+To backfill earlier history from T3 Code's local cache and state database on
+each machine (run once `cliproxy-usage` is deployed on saturn):
+
+```bash
+scripts/import-t3-usage.py --url https://cliproxy.<domain>
+```
+
+Rows at or after the collector's first live record are skipped, and re-running
+the script is safe because rows are deduplicated by ID. Pass `--t3-dir` if T3's
+data directory is not `~/.t3/userdata`.
+
 ## Storage
 
 > [!CAUTION]

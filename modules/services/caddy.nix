@@ -8,12 +8,33 @@
 
 let
   cfg = config.homeProxy;
-  route = name: port: ''
-    @${name} host ${name}.${cfg.domain}
-    handle @${name} {
+  pathRoute = path: port: ''
+    handle ${path}/* {
       reverse_proxy 127.0.0.1:${toString port}
     }
   '';
+  route =
+    name: port:
+    let
+      paths = cfg.pathRoutes.${name} or { };
+    in
+    if paths == { } then
+      ''
+        @${name} host ${name}.${cfg.domain}
+        handle @${name} {
+          reverse_proxy 127.0.0.1:${toString port}
+        }
+      ''
+    else
+      ''
+        @${name} host ${name}.${cfg.domain}
+        handle @${name} {
+          ${lib.concatStrings (lib.mapAttrsToList pathRoute paths)}
+          handle {
+            reverse_proxy 127.0.0.1:${toString port}
+          }
+        }
+      '';
 in
 {
   options.homeProxy = {
@@ -26,6 +47,14 @@ in
       type = lib.types.attrsOf lib.types.port;
       default = { };
       description = "Service name to local port. Service modules add their own.";
+    };
+    pathRoutes = lib.mkOption {
+      type = lib.types.attrsOf (lib.types.attrsOf lib.types.port);
+      default = { };
+      example = {
+        cliproxy."/usage-collector" = 8318;
+      };
+      description = "Path prefixes on an existing route's host that go to another local port, as <route>.<prefix> = <port>.";
     };
   };
 
