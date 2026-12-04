@@ -10,6 +10,15 @@ let
   serverSettings = {
     idleCompaction = "onReturn";
     branchNamingMode = "semantic";
+    defaultThreadEnvMode = "worktree";
+    linkedEnvironmentsEnabled = true;
+    providerHealthRefreshInterval = 120000;
+    backgroundActivity = {
+      schemaVersion = 1;
+      profile = "custom";
+      baseProfile = "balanced";
+      overrides.providerHealthRefreshInterval = 120000;
+    };
     defaultModelSelection = {
       instanceId = "claudeAgent";
       model = "claude-opus-5-5";
@@ -31,6 +40,17 @@ let
       opencode = {
         driver = "opencode";
         enabled = true;
+        usageAccess = "allowed";
+      };
+      antigravity = {
+        driver = "antigravity";
+        displayName = "Antigravity";
+        enabled = true;
+        usageAccess = "allowed";
+      };
+      claudeAgent = {
+        driver = "claudeAgent";
+        usageAccess = "allowed";
       };
       codex = {
         driver = "codex";
@@ -137,6 +157,7 @@ let
     // lib.optionalAttrs (cliproxyUrl != null) {
       usageLimitSources."cliproxy-${cliproxyHost}" = {
         kind = "cliproxy";
+        label = "Saturn CLIProxy";
         url = cliproxyUrl;
         enabled = true;
       };
