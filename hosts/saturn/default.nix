@@ -18,7 +18,6 @@
     ../../modules/cli/git.nix
     ../../modules/cli/dev.nix
     ../../modules/cli/claude-code.nix
-    ../../modules/cli/agento11y.nix
     ../../modules/cli/opencode.nix
     ../../modules/cli/grok-build.nix
     ../../modules/cli/antigravity-cli.nix
