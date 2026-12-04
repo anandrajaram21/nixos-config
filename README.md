@@ -50,7 +50,7 @@ over Tailscale. `<domain>` is `homeDomain` in `owner.nix`.
 |---|---|
 | **Media** | Jellyfin, Seerr, Sonarr, Radarr, Lidarr, Prowlarr, Bazarr, qBittorrent, slskd, Soularr |
 | **Monitoring** | Homepage, Beszel, Scrutiny |
-| **Other** | CLIProxyAPI and its usage collector, T3 Code server |
+| **Other** | CLIProxyAPI and its Oh My CPA console, T3 Code server |
 
 ## How it's organised
 
@@ -188,7 +188,7 @@ secrets, and copy `mercury` or `saturn` as a starting point for your machines.
 │       │   flaresolverr.nix, bazarr.nix, qbittorrent.nix, slskd.nix, soularr.nix
 │       ├── homepage.nix, beszel.nix, beszel-agent.nix, scrutiny.nix
 │       ├── cliproxyapi.nix            API proxy for OpenAI, Claude, Gemini, Codex and Grok subscriptions
-│       └── cliproxy-usage.nix, .py    stores CLIProxyAPI's per-request token usage for the panel's Overview
+│       └── oh-my-cpa.nix              web console for CLIProxyAPI: request records, pricing, insights
 ├── hosts/
 │   ├── mercury/default.nix            module list, hostname, state versions
 │   └── saturn/
@@ -197,7 +197,6 @@ secrets, and copy `mercury` or `saturn` as a starting point for your machines.
 │       └── disko.nix                  SSD partition layout
 ├── docs/                              setup and maintenance guides
 ├── scripts/
-│   ├── import-t3-usage.py             backfills T3 Code usage history into `cliproxy-usage`
 │   ├── mac-setup.sh                   bootstraps a new Mac
 │   └── sync-settings.py               `just sync`: copies app settings back into the repo
 ├── assets/                            icon, wallpapers

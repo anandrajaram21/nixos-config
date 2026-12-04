@@ -82,6 +82,7 @@ tailnet device → <name>.<domain> → saturn's Tailscale IP:443 → Caddy → 1
 | `beszel` | CPU, memory, disk, network, GPU and container history, with alerts |
 | `scrutiny` | Disk health from SMART data |
 | `cliproxy` | CLIProxyAPI: one API endpoint for several AI subscriptions (admin page at `/management.html`) |
+| `omc` | Oh My CPA: console for CLIProxyAPI with request records, costs and insights |
 
 Nix only installs and runs the services. Each app's own settings (folders,
 download clients, connections between apps, logins) are set in its web UI and
@@ -116,36 +117,26 @@ To check that it works, from a tailnet device:
 and `curl -I https://jellyfin.<domain>` should succeed with a
 valid certificate. Certificate errors show up in `journalctl -u caddy`.
 
-### CLIProxyAPI usage history
+### Oh My CPA
 
-CLIProxyAPI keeps no usage history of its own. `cliproxy-usage` turns on its
-usage statistics, subscribes to its `usage` stream (Redis protocol on the API
-port, authenticated with `cliproxyapi_management_key`) and stores one row per
-request (time, provider, model, session, token counts; no prompts, no API
-keys) in `/var/lib/cliproxy-usage/usage.sqlite3`. Rows older than 400 days are
-deleted. Caddy serves it at `https://cliproxy.<domain>/usage-collector/`, and
-it answers only requests that carry the management key.
+[Oh My CPA](https://github.com/WizisCool/oh-my-cpa) is a web console for
+CLIProxyAPI at `https://omc.<domain>`. Sign in with
+`cliproxyapi_management_key`. `oh-my-cpa.nix` runs the prebuilt release
+binary, turns on CLIProxyAPI's usage statistics and lets the console read its
+`usage` stream, so it keeps a record of every request (tokens, latency, cost
+from OpenRouter prices). Only one program can read that stream. Records that
+arrive while the console is down are kept by CLIProxyAPI for up to an hour.
 
-The management panel comes from the
-[fork](https://github.com/anandrajaram21/Cli-Proxy-API-Management-Center) set
-in `panel-github-repository`. Its Overview page, which opens by default, reads
-from the collector: tokens and estimated API cost per provider and model for
-the past 24 hours, 7, 30 or 90 days. History starts when the collector is
-first deployed. Costs use API list prices hardcoded in the panel
-(`src/features/overview/usageModel.ts`); models without a price there show a
-dash. Records that arrive while the collector is down are kept by CLIProxyAPI
-for up to an hour and collected when it comes back.
+Its database is `/var/lib/oh-my-cpa/oh-my-cpa.db`, encrypted with the key in
+`/var/lib/oh-my-cpa/master-key`, which the service creates on first start.
+Back up both together: the database can't be read without that key. The
+console's own updater is off; to upgrade, change `version` and `hash` in the
+module. Settings made in the console (pricing, retention, routing) are stored
+in its database.
 
-To backfill earlier history from T3 Code's local cache and state database on
-each machine (run once `cliproxy-usage` is deployed on saturn):
-
-```bash
-scripts/import-t3-usage.py --url https://cliproxy.<domain>
-```
-
-Rows at or after the collector's first live record are skipped, and re-running
-the script is safe because rows are deduplicated by ID. Pass `--t3-dir` if T3's
-data directory is not `~/.t3/userdata`.
+Before Oh My CPA, a small collector stored usage in
+`/var/lib/cliproxy-usage/usage.sqlite3`. It no longer runs; the file can be
+deleted once its history isn't needed.
 
 ## Storage
 

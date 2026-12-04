@@ -52,7 +52,7 @@ in
       type = lib.types.attrsOf (lib.types.attrsOf lib.types.port);
       default = { };
       example = {
-        cliproxy."/usage-collector" = 8318;
+        cliproxy."/example" = 8318;
       };
       description = "Path prefixes on an existing route's host that go to another local port, as <route>.<prefix> = <port>.";
     };
