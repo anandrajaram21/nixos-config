@@ -165,7 +165,7 @@ secrets, and copy `mercury` or `saturn` as a starting point for your machines.
 │   │   ├── claude-code.nix            Claude Code and its settings
 │   │   ├── opencode.nix               OpenCode and its settings
 │   │   ├── grok-build.nix             Grok Build (`grok`) and its config
-│   │   ├── antigravity-cli.nix        Antigravity CLI (`agy`), through CLIProxyAPI when `cliproxy.url` is set
+│   │   ├── antigravity-cli.nix        Antigravity CLI (`agy`)
 │   │   └── wpf.nix                    wpf, local WordPress sites (from the wp-fast flake)
 │   ├── mac/
 │   │   ├── defaults.nix               Dock, trackpad, keyboard, menu bar, lock screen

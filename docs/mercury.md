@@ -45,10 +45,6 @@ After that, sign in to the apps:
    sign in to each. In T3 Code, also sign in to T3 Connect, and enter the
    CLIProxyAPI management key (`cliproxyapi_management_key` in
    `secrets/saturn.yaml`) for the cliproxy usage-limit source the switch adds.
-   `agy` runs through CLIProxyAPI's OpenAI API, with Gemini 4 Neon at medium
-   thinking as its default model; its model list is `agyModels` in
-   `modules/cli/antigravity-cli.nix`. T3 Code's Antigravity runs the
-   unwrapped `agy`, so sign in to it with Google as usual.
 5. Other apps (Tinycast, Hex, Slack, Spotify, Zoom, Obsidian, OrbStack, ...):
    sign in or grant permissions when each one asks.
 6. browse, which lets agents use Chrome, isn't managed by this repo. Install
