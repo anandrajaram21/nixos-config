@@ -45,9 +45,14 @@ After that, sign in to the apps:
    sign in to each. In T3 Code, also sign in to T3 Connect, and enter the
    CLIProxyAPI management key (`cliproxyapi_management_key` in
    `secrets/saturn.yaml`) for the cliproxy usage-limit source the switch adds.
-5. Other apps (Tinycast, Hex, Slack, Spotify, Zoom, Obsidian, OrbStack, ...):
+5. agento11y needs no sign-in. It runs in local mode, so Claude Code sessions
+   stay on this machine; open its app with `agento11y local open`. Its Claude
+   Code plugin is enabled by the switch, and Claude Code installs it from
+   GitHub on first start. To backfill older sessions, run
+   `agento11y history import claude-code --local`.
+6. Other apps (Tinycast, Hex, Slack, Spotify, Zoom, Obsidian, OrbStack, ...):
    sign in or grant permissions when each one asks.
-6. browse, which lets agents use Chrome, isn't managed by this repo. Install
+7. browse, which lets agents use Chrome, isn't managed by this repo. Install
    it by hand, see [browse](#browse).
 
 The switch installs Xcode from the App Store (`modules/apps/xcode.nix`).
