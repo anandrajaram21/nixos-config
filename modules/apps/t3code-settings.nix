@@ -132,15 +132,22 @@ let
   cliproxyUrl = osConfig.cliproxy.url;
   cliproxyHost = lib.head (lib.splitString "/" (lib.last (lib.splitString "://" cliproxyUrl)));
   # managementKey is left out: the app keeps it in ~/.t3/userdata/secrets, and the merge preserves it.
-  managedServerSettings =
-    serverSettings
-    // lib.optionalAttrs (cliproxyUrl != null) {
+  # With cliproxy set, the system agy is a wrapper that sends everything through
+  # cliproxy (cli/antigravity-cli.nix). T3's Antigravity runs the unwrapped
+  # binary instead, so it keeps its Google sign-in, models and limits.
+  managedServerSettings = lib.recursiveUpdate serverSettings (
+    lib.optionalAttrs (cliproxyUrl != null) {
       usageLimitSources."cliproxy-${cliproxyHost}" = {
         kind = "cliproxy";
         url = cliproxyUrl;
         enabled = true;
       };
-    };
+      providerInstances.antigravity = {
+        driver = "antigravity";
+        config.binaryPath = lib.getExe pkgs.antigravity-cli;
+      };
+    }
+  );
 
   json = pkgs.formats.json { };
   merge = file: settings: ''
