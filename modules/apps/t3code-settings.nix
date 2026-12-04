@@ -60,8 +60,8 @@ let
   };
 
   clientSettings = {
-    notificationMode = "off";
-    inAppNotificationsEnabled = false;
+    notificationMode = "notifications-and-sound";
+    inAppNotificationsEnabled = true;
     diffColorScheme = "red-green";
     chatWidth = "comfortable";
     effortDisplay = "label";
