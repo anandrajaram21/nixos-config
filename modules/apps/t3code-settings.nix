@@ -12,6 +12,8 @@ let
     branchNamingMode = "semantic";
     defaultThreadEnvMode = "worktree";
     linkedEnvironmentsEnabled = true;
+    enableDeviceSupport = true;
+    enableAgentDeviceAccess = true;
     providerHealthRefreshInterval = 120000;
     backgroundActivity = {
       schemaVersion = 1;
