@@ -39,7 +39,7 @@ Both hosts use Home Manager for user config and
 | **Coding agents** | Claude Code, OpenCode, Grok Build, Antigravity CLI, T3 Code | all |
 | **WordPress** | wpf, for local WordPress sites | mercury |
 | **macOS** | Dock, trackpad, keyboard, menu bar and lock screen settings; wallpaper | mercury |
-| **Apps** | Ghostty, 1Password, Tinycast, OrbStack, VS Code, Obsidian, Slack, Spotify, Zoom, Xcode and others | mercury |
+| **Apps** | Ghostty, 1Password, Tinycast, OrbStack, OpenBot, VS Code, Obsidian, Slack, Spotify, Zoom, Xcode and others | mercury |
 
 ### saturn services
 
@@ -178,8 +178,8 @@ secrets, and copy `mercury` or `saturn` as a starting point for your machines.
 │   │   ├── t3code-settings.nix        T3 Code settings, added by each of the three above
 │   │   ├── obsidian.nix, slack.nix, spotify.nix, zoom.nix
 │   │   └── 1password-mac.nix, betterdisplay.nix, cmux.nix, ghostty-mac.nix, grok-bot.nix,
-│   │       helium-browser-mac.nix, hex.nix, inputlock.nix, local-mac.nix, orbstack.nix,
-│   │       tablepro.nix, tailscale-app.nix, tinycast.nix, velja.nix, vorssaint.nix,
+│   │       helium-browser-mac.nix, hex.nix, inputlock.nix, local-mac.nix, openbot-mac.nix,
+│   │       orbstack.nix, tablepro.nix, tailscale-app.nix, tinycast.nix, velja.nix, vorssaint.nix,
 │   │       vscode-mac.nix, xcode.nix (Mac only)
 │   └── services/                      NixOS services, each at https://<name>.<domain>
 │       ├── caddy.nix                  HTTPS reverse proxy on Tailscale; defines homeProxy.{domain,routes,pathRoutes}

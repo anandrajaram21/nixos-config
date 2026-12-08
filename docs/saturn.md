@@ -171,6 +171,13 @@ OpenBot doesn't update itself in a container. To upgrade, change `version`
 in `openbot.nix` and the `seccomp.json` hash for that tag. Never go back to an
 older version: it can't open a database a newer one migrated.
 
+mercury runs the OpenBot Mac app (`modules/apps/openbot-mac.nix`), signed in
+to the same account. It runs its own agents on the Mac and lists saturn as a
+second server; agents, conversations and provider sign-ins aren't shared
+between the two. Its updater is off because Nix installed it, so upgrade it
+the same way (`version` and `hash`), and keep both on the same version so the
+apps and servers match.
+
 ## Storage
 
 > [!CAUTION]
