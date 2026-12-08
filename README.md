@@ -50,7 +50,7 @@ over Tailscale. `<domain>` is `homeDomain` in `owner.nix`.
 |---|---|
 | **Media** | Jellyfin, Seerr, Sonarr, Radarr, Lidarr, Prowlarr, Bazarr, qBittorrent, slskd, Soularr |
 | **Monitoring** | Homepage, Beszel, Scrutiny |
-| **Other** | CLIProxyAPI and its Oh My CPA console, T3 Code server |
+| **Other** | CLIProxyAPI and its Oh My CPA console, T3 Code server, OpenBot server |
 
 ## How it's organised
 
@@ -188,7 +188,8 @@ secrets, and copy `mercury` or `saturn` as a starting point for your machines.
 │       │   flaresolverr.nix, bazarr.nix, qbittorrent.nix, slskd.nix, soularr.nix
 │       ├── homepage.nix, beszel.nix, beszel-agent.nix, scrutiny.nix
 │       ├── cliproxyapi.nix            API proxy for OpenAI, Claude, Gemini, Codex and Grok subscriptions
-│       └── oh-my-cpa.nix              web console for CLIProxyAPI: request records, pricing, insights
+│       ├── oh-my-cpa.nix              web console for CLIProxyAPI: request records, pricing, insights
+│       └── openbot.nix                OpenBot server container, used from the OpenBot apps (no web UI)
 ├── hosts/
 │   ├── mercury/default.nix            module list, hostname, state versions
 │   └── saturn/

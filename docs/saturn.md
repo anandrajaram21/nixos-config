@@ -84,6 +84,8 @@ tailnet device → <name>.<domain> → saturn's Tailscale IP:443 → Caddy → 1
 | `cliproxy` | CLIProxyAPI: one API endpoint for several AI subscriptions (admin page at `/management.html`) |
 | `omc` | Oh My CPA: console for CLIProxyAPI with request records, costs and insights |
 
+OpenBot also runs on saturn, without an address of its own (see [OpenBot](#openbot)).
+
 Nix only installs and runs the services. Each app's own settings (folders,
 download clients, connections between apps, logins) are set in its web UI and
 stored in `/var/lib/<app>` on saturn, so they only need setting again after a
@@ -137,6 +139,37 @@ in its database.
 Before Oh My CPA, a small collector stored usage in
 `/var/lib/cliproxy-usage/usage.sqlite3`. It no longer runs; the file can be
 deleted once its history isn't needed.
+
+### OpenBot
+
+[OpenBot](https://openbot.run) runs a team of coding agents (Claude Code,
+Codex, Gemini, OpenCode and others) in one workspace. `openbot.nix` runs its
+official container (`ghcr.io/nightly-labs/openbot`) as a self-hosted server.
+It has no web UI and opens no port, so it has no `<name>.<domain>` address:
+the desktop app, the phone app and `https://openbot.run/app` reach it through
+the OpenBot account service. It's free for personal, noncommercial use
+(PolyForm Noncommercial).
+
+After the first switch, sign the server in to your OpenBot account. It asks
+for your email and the code sent to it:
+
+```sh
+sudo podman exec -it openbot openbot login --name saturn
+```
+
+Then connect providers (Claude, Codex and others) from the app, in the
+server's provider settings. `sudo podman exec openbot openbot status` shows
+the version and sign-in, and `journalctl -u podman-openbot` the logs.
+
+Everything (database, provider sign-ins, agent workspaces, and the keyring
+that encrypts them) is in the podman volume `openbot-data`. Back it up as one
+unit, with the container stopped. Agents run any command inside the container
+without asking, and the container is the only boundary, so the module mounts
+nothing else from the host.
+
+OpenBot doesn't update itself in a container. To upgrade, change `version`
+in `openbot.nix` and the `seccomp.json` hash for that tag. Never go back to an
+older version: it can't open a database a newer one migrated.
 
 ## Storage
 
