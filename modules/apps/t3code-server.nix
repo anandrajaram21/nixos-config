@@ -7,13 +7,13 @@
 }:
 
 let
-  version = "0.1.14-nightly.20261128.5372";
+  version = "0.1.16-nightly.20261209.5954";
   t3 = pkgs.stdenvNoCC.mkDerivation {
     pname = "t3code-server";
     inherit version;
     src = pkgs.fetchurl {
       url = "https://github.com/pingdotgg/t3code/releases/download/v${version}/t3-${version}-linux-x64.tar.gz";
-      hash = "sha256-7UcTbVaWppMwONCmcW5gJpxQMLsrZPrid8E9jp0bMCI=";
+      hash = "sha256-Y9hv9qO7p0XwCNkrDnCQmDp1/0/C4iVMwhMcElizrGE=";
     };
     # Node SEA binary: stripping or patchelf corrupts the embedded app, so it runs as-is via nix-ld.
     dontFixup = true;
