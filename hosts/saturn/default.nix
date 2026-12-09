@@ -41,6 +41,7 @@
     ../../modules/services/homepage.nix
     ../../modules/services/cliproxyapi.nix
     ../../modules/services/oh-my-cpa.nix
+    ../../modules/services/openbot.nix
   ];
 
   # nouveau deadlocks when waking the GPU from runtime suspend.
