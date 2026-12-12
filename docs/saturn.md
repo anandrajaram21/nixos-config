@@ -138,6 +138,13 @@ Before Oh My CPA, a small collector stored usage in
 `/var/lib/cliproxy-usage/usage.sqlite3`. It no longer runs; the file can be
 deleted once its history isn't needed.
 
+### Job hunt
+
+A weekly timer emails a short list of roles, with a draft and a tailored
+resume for each. It does not apply and it does not write to anyone but the
+owner. There is no web page for it. Setup, the Firecrawl key, and the
+resume path are in [Job hunt](jobhunt.md).
+
 ## Storage
 
 > [!CAUTION]

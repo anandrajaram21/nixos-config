@@ -144,6 +144,25 @@ change most of it.
 
 [Adding a host](adding-a-host.md) has the full checklist for new hosts.
 
+### Job hunt
+
+saturn runs a weekly job-search digest (`modules/services/jobhunt.nix`).
+It is personal: the career profile is `pkgs/jobhunt/profile.toml`, the
+resume is a file on the server, and `secrets/jobhunt.yaml` holds the
+Firecrawl key, the chat-model key, and the SMTP password. The committed
+file is a placeholder. The digest is sent to `owner.email`.
+
+After you copy saturn, either turn it off or replace it. To turn it off,
+set `services.jobhunt.enable = false` and delete the three
+`sops.secrets.firecrawl_api_key`, `deepseek_api_key`, and
+`jobhunt_smtp_password` lines in the host file. Leaving those lines makes
+the build expect `secrets/jobhunt.yaml`. To keep it, replace the profile,
+put your own resume at `/var/lib/jobhunt/resume.tex`, and replace the
+three values in `secrets/jobhunt.yaml` (re-encrypt it to your own age
+keys).
+The program refuses to email any address other than the one in
+`services.jobhunt.smtp.to`.
+
 ## 5. Check and apply
 
 Commit or `git add` your changes first; flakes only see tracked files. If

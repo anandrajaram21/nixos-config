@@ -41,6 +41,7 @@
     ../../modules/services/homepage.nix
     ../../modules/services/cliproxyapi.nix
     ../../modules/services/oh-my-cpa.nix
+    ../../modules/services/jobhunt.nix
   ];
 
   # nouveau deadlocks when waking the GPU from runtime suspend.
@@ -117,6 +118,11 @@
 
   sops.secrets.cloudflare_api_token.sopsFile = ../../secrets/saturn.yaml;
   sops.secrets.cliproxyapi_management_key.sopsFile = ../../secrets/saturn.yaml;
+  sops.secrets.firecrawl_api_key.sopsFile = ../../secrets/jobhunt.yaml;
+  sops.secrets.deepseek_api_key.sopsFile = ../../secrets/jobhunt.yaml;
+  sops.secrets.jobhunt_smtp_password.sopsFile = ../../secrets/jobhunt.yaml;
+
+  services.jobhunt.enable = true;
 
   # Jellyfin on the LAN too, for the TV (plain HTTP).
   networking.firewall.interfaces.enp7s0f1.allowedTCPPorts = [ 8096 ];

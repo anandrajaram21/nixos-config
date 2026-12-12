@@ -1,0 +1,12 @@
+#!/bin/sh
+# Stand-in compiler for tests and the offline demo. Writes a tiny PDF and exits 0.
+outdir="."
+prev=""
+for arg in "$@"; do
+  if [ "$prev" = "--outdir" ]; then
+    outdir=$arg
+  fi
+  prev=$arg
+done
+mkdir -p "$outdir"
+printf '%s\n' '%PDF-1.4' '1 0 obj<<>>endobj' 'trailer<<>>' '%%EOF' > "$outdir/resume.pdf"

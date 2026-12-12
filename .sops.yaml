@@ -12,6 +12,11 @@ creation_rules:
       - age:
           - *altf4
           - *saturn
+  - path_regex: secrets/jobhunt\.yaml$
+    key_groups:
+      - age:
+          - *altf4
+          - *saturn
   - path_regex: secrets/mercury\.yaml$
     key_groups:
       - age:

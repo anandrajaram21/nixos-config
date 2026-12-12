@@ -1,0 +1,134 @@
+# Candidate profile for the job-hunt digest.
+# Edit this file. On saturn, rebuild after the change so /etc/jobhunt/profile.toml updates.
+# The Nix module replaces paths.resume, paths.state, paths.output, and the SMTP
+# recipient with the owner from owner.nix. Secrets do not go in this file.
+
+[candidate]
+name = "Anand Rajaram"
+email = "anandrajaram21@gmail.com"
+github = "anandrajaram21"
+location = "India"
+# Approximate, for the prompt. Dates on the resume win if they disagree.
+years_experience = 2
+headline = "Backend and systems engineer, with WordPress, APIs, and small AI-agent and CLI projects."
+summary = """
+I have spent a little over two years at rtCamp, working with WordPress, PHP, and React. The work I am most proud of there is a site synchronization plugin I built. My backend work covers APIs, business logic, authentication, and databases. Alongside that I build AI agents and CLI tools. Two of them are wp-fast, a local WordPress CLI with an MCP server, and InputLock, a small macOS menu bar app that keeps the sound input on the microphone I choose. I am looking for backend, DevOps, systems, and AI-engineering roles in India or remote from India.
+"""
+
+[[experience]]
+employer = "rtCamp"
+duration = "2+ years"
+focus = ["WordPress", "PHP", "React"]
+highlight = "Built a site synchronization plugin. This is the work I am most proud of."
+also = ["APIs", "business logic", "authentication", "databases"]
+
+[targets]
+roles = ["backend", "DevOps", "systems", "software engineering", "AI engineering"]
+# Hirebase requires each title to be 1 to 3 words. Put tools in keywords.
+titles = [
+  "Backend Engineer",
+  "DevOps Engineer",
+  "Software Engineer",
+  "Systems Engineer",
+  "AI Engineer",
+  "Platform Engineer",
+  "Site Reliability Engineer",
+]
+keywords = [
+  "Python",
+  "PHP",
+  "WordPress",
+  "React",
+  "PostgreSQL",
+  "API",
+  "Linux",
+  "Nix",
+  "Docker",
+]
+# Lakhs per annum. A role is dropped only when its listed pay is entirely below this.
+# Roles that do not list pay are kept, because many India postings omit it.
+min_lpa = 20
+require_known_salary = false
+# Drop a posting whose minimum years of experience is above this. The fit score handles the rest.
+max_years_asked = 8
+job_types = ["Full Time"]
+
+[fx]
+# Rupees per 1 unit of foreign currency, used only to compare listed pay with min_lpa.
+usd = 85
+eur = 99
+gbp = 113
+
+[github]
+username = "anandrajaram21"
+# READMEs are fetched at run time and added to the prompt. Forks are left out.
+repos = [
+  "wp-fast",
+  "InputLock",
+  "jev-browser",
+  "ExplainGPT",
+  "CareBridge",
+  "yt-api",
+  "face-finder",
+  "gutenberg-comment-prettifier",
+  "nixos-config",
+]
+
+[search]
+# Each returned neural-search job is 4 Firecrawl credits, each jobs/search job is 2,
+# and the resume embedding is 5. Two passes at these limits is on the order of 100 credits
+# when every page is full, plus 2 credits per digest role for a LinkedIn lookup.
+neural_limit = 8
+salary_limit = 8
+pages = 1
+hide_recruiting_agencies = true
+
+[[search.passes]]
+name = "india"
+location_types = ["Remote", "Hybrid", "In-Person"]
+
+[[search.passes.geo_locations]]
+country = "India"
+
+[[search.passes]]
+name = "remote"
+location_types = ["Remote"]
+
+[people]
+enabled = true
+profile_links = true
+titles = [
+  "Engineering Manager",
+  "Head of Engineering",
+  "Director of Engineering",
+  "Technical Recruiter",
+  "Talent Acquisition",
+]
+
+[llm]
+# deepseek-flash is served by DeepSeek-V4.1-Flash. Any OpenAI-compatible base URL works.
+base_url = "https://api.deepseek.com"
+model = "deepseek-flash"
+thinking = "disabled"
+timeout_seconds = 180
+
+[smtp]
+host = "smtp.gmail.com"
+port = 587
+username = "anandrajaram21@gmail.com"
+from = "anandrajaram21@gmail.com"
+to = "anandrajaram21@gmail.com"
+starttls = true
+
+[alerts]
+top_n = 5
+min_fit = 60
+exceptional_min = 88
+email_when_empty = true
+transport = "email"
+
+[paths]
+# The saturn module overrides these. For a checkout dry run, pass --resume, --state, and --output.
+resume = "/var/lib/jobhunt/resume.tex"
+state = "/var/lib/jobhunt/jobhunt.sqlite"
+output = "/var/lib/jobhunt/out"

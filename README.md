@@ -50,7 +50,7 @@ over Tailscale. `<domain>` is `homeDomain` in `owner.nix`.
 |---|---|
 | **Media** | Jellyfin, Seerr, Sonarr, Radarr, Lidarr, Prowlarr, Bazarr, qBittorrent, slskd, Soularr |
 | **Monitoring** | Homepage, Beszel, Scrutiny |
-| **Other** | CLIProxyAPI and its Oh My CPA console, T3 Code server |
+| **Other** | CLIProxyAPI and its Oh My CPA console, T3 Code server, weekly job-hunt digest |
 
 ## How it's organised
 
@@ -129,6 +129,7 @@ secrets, and copy `mercury` or `saturn` as a starting point for your machines.
 │   ├── mac/            macOS settings
 │   └── services/       one module per saturn service
 ├── secrets/            sops-encrypted secrets
+├── pkgs/jobhunt/       weekly job-hunt program and the profile it reads
 ├── docs/               setup and maintenance guides
 ├── scripts/            new-Mac setup, app settings sync
 └── assets/             icon, wallpapers
@@ -148,7 +149,8 @@ secrets, and copy `mercury` or `saturn` as a starting point for your machines.
 ├── .sops.yaml                         which keys can decrypt secrets/
 ├── secrets/
 │   ├── common.yaml                    secrets for every host
-│   └── saturn.yaml                    saturn only: Cloudflare token, CLIProxyAPI management key
+│   ├── saturn.yaml                    saturn only: Cloudflare token, CLIProxyAPI management key
+│   └── jobhunt.yaml                   saturn job hunt: Firecrawl, DeepSeek, SMTP (placeholders)
 ├── modules/
 │   ├── base/
 │   │   ├── shared.nix                 every host (required): owner and unfree options, sops, nix, fish
@@ -181,20 +183,23 @@ secrets, and copy `mercury` or `saturn` as a starting point for your machines.
 │   │       helium-browser-mac.nix, hex.nix, inputlock.nix, local-mac.nix, orbstack.nix,
 │   │       tablepro.nix, tailscale-app.nix, tinycast.nix, velja.nix, vorssaint.nix,
 │   │       vscode-mac.nix, xcode.nix (Mac only)
-│   └── services/                      NixOS services, each at https://<name>.<domain>
+│   └── services/                      NixOS services. The web ones are at https://<name>.<domain>
 │       ├── caddy.nix                  HTTPS reverse proxy on Tailscale; defines homeProxy.{domain,routes,pathRoutes}
 │       ├── media.nix                  `media` group and media.dataDir (/data)
 │       ├── jellyfin.nix, seerr.nix, sonarr.nix, radarr.nix, lidarr.nix, prowlarr.nix,
 │       │   flaresolverr.nix, bazarr.nix, qbittorrent.nix, slskd.nix, soularr.nix
 │       ├── homepage.nix, beszel.nix, beszel-agent.nix, scrutiny.nix
 │       ├── cliproxyapi.nix            API proxy for OpenAI, Claude, Gemini, Codex and Grok subscriptions
-│       └── oh-my-cpa.nix              web console for CLIProxyAPI: request records, pricing, insights
+│       ├── oh-my-cpa.nix              web console for CLIProxyAPI: request records, pricing, insights
+│       └── jobhunt.nix                weekly job-hunt digest, emailed only to the owner
 ├── hosts/
 │   ├── mercury/default.nix            module list, hostname, state versions
 │   └── saturn/
 │       ├── default.nix                module list, GTX 1060 overrides, data disk mounts, secrets
 │       ├── hardware-configuration.nix generated with --no-filesystems
 │       └── disko.nix                  SSD partition layout
+├── pkgs/
+│   └── jobhunt/                       job-hunt program, profile, and its README
 ├── docs/                              setup and maintenance guides
 ├── scripts/
 │   ├── mac-setup.sh                   bootstraps a new Mac
@@ -214,6 +219,7 @@ secrets, and copy `mercury` or `saturn` as a starting point for your machines.
 | [Media setup](docs/saturn-media-setup.md) | Setting up each media app in its web UI |
 | [Monitoring](docs/saturn-monitoring.md) | Homepage, Beszel and Scrutiny |
 | [Secrets](docs/secrets.md) | sops keys, secret files, editing secrets |
+| [Job hunt](docs/jobhunt.md) | Weekly role digest on saturn: Firecrawl, tailored resumes, email to the owner |
 | [Adding a host](docs/adding-a-host.md) | Adding a new machine |
 | [Using this yourself](docs/forking.md) | Forking the repo and setting it up for your own machines |
 | [AGENTS.md](AGENTS.md) | Rules for AI coding agents |

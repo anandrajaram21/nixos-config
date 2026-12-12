@@ -78,6 +78,16 @@
       nixosConfigurations.saturn = mkNixos "saturn";
       darwinConfigurations.mercury = mkDarwin "mercury";
 
+      packages = forAllSystems (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+        in
+        {
+          jobhunt = pkgs.callPackage ./pkgs/jobhunt { };
+        }
+      );
+
       checks = nixpkgs.lib.foldlAttrs (
         acc: name: host:
         nixpkgs.lib.recursiveUpdate acc {
