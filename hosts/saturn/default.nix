@@ -2,6 +2,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }:
 
@@ -42,11 +43,13 @@
     ../../modules/services/cliproxyapi.nix
     ../../modules/services/oh-my-cpa.nix
   ];
+  
+  boot.kernelParams = [ "pcie_aspm=off" ]
 
-  # nouveau deadlocks when waking the GPU from runtime suspend.
-  boot.kernelParams = lib.mkIf (!lib.elem "nvidia" config.services.xserver.videoDrivers) [
+  ++ lib.optionals (!lib.elem "nvidia" config.services.xserver.videoDrivers) [
     "nouveau.runpm=0"
   ];
+  boot.consoleLogLevel = 3;
 
   hardware.enableRedistributableFirmware = true;
 
