@@ -1,4 +1,4 @@
-# Scope: OrbStack, with its shell init and SSH config (macOS) | Used by: mercury
+# Scope: OrbStack, with its shell init and SSH config (macOS) | Used by: mercury, uranus
 { config, pkgs, ... }:
 
 {

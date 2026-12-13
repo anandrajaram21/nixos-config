@@ -1,4 +1,4 @@
-# Scope: Desktop wallpaper (macOS) | Used by: mercury
+# Scope: Desktop wallpaper (macOS) | Used by: mercury, uranus
 { config, ... }:
 
 {

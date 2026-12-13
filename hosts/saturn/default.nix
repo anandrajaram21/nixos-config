@@ -43,8 +43,10 @@
     ../../modules/services/cliproxyapi.nix
     ../../modules/services/oh-my-cpa.nix
   ];
-  
-  boot.kernelParams = [ "pcie_aspm=off" ]
+
+  boot.kernelParams = [
+    "pcie_aspm=off"
+  ]
 
   ++ lib.optionals (!lib.elem "nvidia" config.services.xserver.videoDrivers) [
     "nouveau.runpm=0"

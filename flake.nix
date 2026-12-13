@@ -77,6 +77,7 @@
     {
       nixosConfigurations.saturn = mkNixos "saturn";
       darwinConfigurations.mercury = mkDarwin "mercury";
+      darwinConfigurations.uranus = mkDarwin "uranus";
 
       checks = nixpkgs.lib.foldlAttrs (
         acc: name: host:

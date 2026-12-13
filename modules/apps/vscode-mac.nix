@@ -1,4 +1,4 @@
-# Scope: VS Code, `code` on the default PATH (macOS) | Used by: mercury
+# Scope: VS Code, `code` on the default PATH (macOS) | Used by: mercury, uranus
 { pkgs, ... }:
 
 {
