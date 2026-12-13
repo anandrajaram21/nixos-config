@@ -1,4 +1,4 @@
-# Scope: Ghostty app and its config (macOS; nixpkgs ghostty is Linux-only) | Used by: mercury
+# Scope: Ghostty app and its config (macOS; nixpkgs ghostty is Linux-only) | Used by: mercury, uranus
 { config, pkgs, ... }:
 
 {

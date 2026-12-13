@@ -1,4 +1,4 @@
-# Scope: OpenCode CLI and its settings (every platform) | Used by: mercury, saturn
+# Scope: OpenCode CLI and its settings (every platform) | Used by: mercury, saturn, uranus
 { config, pkgs, ... }:
 
 {

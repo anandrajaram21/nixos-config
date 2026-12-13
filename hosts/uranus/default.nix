@@ -1,0 +1,52 @@
+# Scope: Host entry point (nix-darwin) | Host: uranus
+{ config, ... }:
+
+{
+  imports = [
+    ../../modules/base/shared.nix
+    ../../modules/base/fonts.nix
+    ../../modules/base/darwin.nix
+    ../../modules/cli/shell.nix
+    ../../modules/cli/git.nix
+    ../../modules/cli/dev.nix
+    ../../modules/cli/claude-code.nix
+    ../../modules/cli/opencode.nix
+    ../../modules/cli/antigravity-cli.nix
+    ../../modules/mac/defaults.nix
+    ../../modules/mac/user.nix
+    ../../modules/mac/wallpaper.nix
+    ../../modules/mac/remote-access.nix
+    ../../modules/apps/1password-mac.nix
+    ../../modules/apps/cmux.nix
+    ../../modules/apps/ghostty-mac.nix
+    ../../modules/apps/helium-browser-mac.nix
+    ../../modules/apps/orbstack.nix
+    ../../modules/apps/t3code-mac.nix
+    ../../modules/apps/tailscale-app.nix
+    ../../modules/apps/tinycast.nix
+    ../../modules/apps/vorssaint.nix
+    ../../modules/apps/vscode-mac.nix
+    ../../modules/apps/xcode.nix
+  ];
+
+  networking.hostName = "uranus";
+  networking.computerName = "uranus";
+
+  cliproxy.url = "https://cliproxy.${config.owner.homeDomain}";
+
+  nixpkgs.hostPlatform = "aarch64-darwin";
+
+  users.users.${config.owner.username}.openssh.authorizedKeys.keys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINrmz9lXsHdKIIsF7C8pPhASp26icrNWPudfVBOk2GTC saturn"
+  ];
+
+  # Install release; never change.
+  system.stateVersion = 7;
+
+  home-manager.users.${config.owner.username} = {
+    programs.ssh.settings."saturn saturn.onca-minor.ts.net".HostName = "saturn";
+
+    # Install release; never change.
+    home.stateVersion = "26.11";
+  };
+}

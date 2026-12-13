@@ -4,11 +4,12 @@
 
 <h1>nixos-config</h1>
 
-<p>Nix configuration for my MacBook and home server.</p>
+<p>Nix configuration for my MacBooks and home server.</p>
 
 <p>
 <a href="docs/mercury.md">mercury</a> ·
 <a href="docs/saturn.md">saturn</a> ·
+<a href="docs/uranus.md">uranus</a> ·
 <a href="docs/secrets.md">secrets</a> ·
 <a href="docs/adding-a-host.md">adding a host</a> ·
 <a href="docs/forking.md">using it yourself</a>
@@ -24,8 +25,9 @@
 |---|---|---|---|
 | **mercury** | Apple Silicon MacBook | macOS, nix-darwin, Homebrew | [docs/mercury.md](docs/mercury.md) |
 | **saturn** | Home server, i7-8750H and GTX 1060 | NixOS, disko, headless | [docs/saturn.md](docs/saturn.md) |
+| **uranus** | Apple Silicon MacBook, lid closed: remote iOS builds for T3 Code | macOS, nix-darwin, Homebrew | [docs/uranus.md](docs/uranus.md) |
 
-Both hosts use Home Manager for user config and
+Every host uses Home Manager for user config and
 [sops-nix](https://github.com/Mic92/sops-nix) for secrets. Inputs track
 `nixos-unstable` and are pinned in `flake.lock`.
 
@@ -36,10 +38,13 @@ Both hosts use Home Manager for user config and
 | **Shell** | fish, starship, zoxide, direnv, eza, neovim | all |
 | **Git** | git and gh, with SSH commit signing | all |
 | **Languages** | Node (fnm), Python (uv), Bun, pnpm, PHP | all |
-| **Coding agents** | Claude Code, OpenCode, Grok Build, Antigravity CLI, T3 Code | all |
+| **Coding agents** | Claude Code, OpenCode, Antigravity CLI, T3 Code | all |
+| **Grok Build** | Grok Build CLI | mercury, saturn |
 | **WordPress** | wpf, for local WordPress sites | mercury |
-| **macOS** | Dock, trackpad, keyboard, menu bar and lock screen settings; wallpaper | mercury |
+| **macOS** | Dock, trackpad, keyboard, menu bar and lock screen settings; wallpaper | mercury, uranus |
+| **Remote access** | macOS SSH and Screen Sharing | uranus |
 | **Apps** | Ghostty, 1Password, Tinycast, OrbStack, VS Code, Obsidian, Slack, Spotify, Zoom, Xcode and others | mercury |
+| **Apps** | T3 Code, Xcode, Ghostty, VS Code, 1Password, Tailscale, cmux, Helium, OrbStack, Tinycast, Vorssaint | uranus |
 
 ### saturn services
 
@@ -110,7 +115,7 @@ over Tailscale. `<domain>` is `homeDomain` in `owner.nix`.
 ## Using this yourself
 
 Fork the repo, put your details in `owner.nix`, make your own keys and
-secrets, and copy `mercury` or `saturn` as a starting point for your machines.
+secrets, and copy `mercury`, `uranus` or `saturn` as a starting point for your machines.
 [docs/forking.md](docs/forking.md) goes through each step.
 
 ## Layout
@@ -170,7 +175,8 @@ secrets, and copy `mercury` or `saturn` as a starting point for your machines.
 │   ├── mac/
 │   │   ├── defaults.nix               Dock, trackpad, keyboard, menu bar, lock screen
 │   │   ├── user.nix                   PATH, sops and age
-│   │   └── wallpaper.nix              desktop wallpaper
+│   │   ├── wallpaper.nix              desktop wallpaper
+│   │   └── remote-access.nix          SSH and Screen Sharing on
 │   ├── apps/                          installs one app each (nixpkgs, cask or App Store), with its config
 │   │   ├── t3code-mac.nix             Mac: T3 Code Nightly (official cask)
 │   │   ├── t3code-server.nix          headless NixOS: T3 Code server as a boot service
@@ -191,6 +197,7 @@ secrets, and copy `mercury` or `saturn` as a starting point for your machines.
 │       └── oh-my-cpa.nix              web console for CLIProxyAPI: request records, pricing, insights
 ├── hosts/
 │   ├── mercury/default.nix            module list, hostname, state versions
+│   ├── uranus/default.nix             module list, hostname, SSH keys, state versions
 │   └── saturn/
 │       ├── default.nix                module list, GTX 1060 overrides, data disk mounts, secrets
 │       ├── hardware-configuration.nix generated with --no-filesystems
@@ -210,6 +217,7 @@ secrets, and copy `mercury` or `saturn` as a starting point for your machines.
 | Guide | Covers |
 |---|---|
 | [mercury](docs/mercury.md) | Setting up a new Mac, everyday commands, app settings, installing apps, permissions after updates, browse |
+| [uranus](docs/uranus.md) | Setting up the headless iOS Mac, staying awake, SSH and Screen Sharing, reboots |
 | [saturn](docs/saturn.md) | Hardware, everyday commands, services, storage, installing, NVIDIA, known issues |
 | [Media setup](docs/saturn-media-setup.md) | Setting up each media app in its web UI |
 | [Monitoring](docs/saturn-monitoring.md) | Homepage, Beszel and Scrutiny |

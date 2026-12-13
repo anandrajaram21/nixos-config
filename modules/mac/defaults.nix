@@ -1,4 +1,4 @@
-# Scope: macOS preferences for the primary user: Dock, trackpad, keyboard, menu bar, lock screen (macOS) | Used by: mercury
+# Scope: macOS preferences for the primary user: Dock, trackpad, keyboard, menu bar, lock screen (macOS) | Used by: mercury, uranus
 { config, ... }:
 
 let

@@ -1,4 +1,4 @@
-# Scope: cmux app and its config (macOS) | Used by: mercury
+# Scope: cmux app and its config (macOS) | Used by: mercury, uranus
 { config, pkgs, ... }:
 
 {

@@ -1,4 +1,4 @@
-# Scope: User setup: pnpm home, sops and age, login message (macOS) | Used by: mercury
+# Scope: User setup: pnpm home, sops and age, login message (macOS) | Used by: mercury, uranus
 { config, pkgs, ... }:
 
 {
