@@ -43,7 +43,7 @@ Every host uses Home Manager for user config and
 | **WordPress** | wpf, for local WordPress sites | mercury |
 | **macOS** | Dock, trackpad, keyboard, menu bar and lock screen settings; wallpaper | mercury, uranus |
 | **Remote access** | macOS SSH and Screen Sharing | uranus |
-| **Apps** | Ghostty, 1Password, Tinycast, OrbStack, VS Code, Obsidian, Slack, Spotify, Zoom, Xcode and others | mercury |
+| **Apps** | Ghostty, 1Password, Tinycast, OrbStack, OpenBot, VS Code, Obsidian, Slack, Spotify, Zoom, Xcode and others | mercury |
 | **Apps** | T3 Code, Xcode, Ghostty, VS Code, 1Password, Tailscale, cmux, Helium, OrbStack, Tinycast, Vorssaint | uranus |
 
 ### saturn services
@@ -55,7 +55,7 @@ over Tailscale. `<domain>` is `homeDomain` in `owner.nix`.
 |---|---|
 | **Media** | Jellyfin, Seerr, Sonarr, Radarr, Lidarr, Prowlarr, Bazarr, qBittorrent, slskd, Soularr |
 | **Monitoring** | Homepage, Beszel, Scrutiny |
-| **Other** | CLIProxyAPI and its Oh My CPA console, T3 Code server |
+| **Other** | CLIProxyAPI and its Oh My CPA console, T3 Code server, OpenBot server |
 
 ## How it's organised
 
@@ -184,8 +184,8 @@ secrets, and copy `mercury`, `uranus` or `saturn` as a starting point for your m
 │   │   ├── t3code-settings.nix        T3 Code settings, added by each of the three above
 │   │   ├── obsidian.nix, slack.nix, spotify.nix, zoom.nix
 │   │   └── 1password-mac.nix, betterdisplay.nix, cmux.nix, ghostty-mac.nix, grok-bot.nix,
-│   │       helium-browser-mac.nix, hex.nix, inputlock.nix, local-mac.nix, orbstack.nix,
-│   │       tablepro.nix, tailscale-app.nix, tinycast.nix, velja.nix, vorssaint.nix,
+│   │       helium-browser-mac.nix, hex.nix, inputlock.nix, local-mac.nix, openbot-mac.nix,
+│   │       orbstack.nix, tablepro.nix, tailscale-app.nix, tinycast.nix, velja.nix, vorssaint.nix,
 │   │       vscode-mac.nix, xcode.nix (Mac only)
 │   └── services/                      NixOS services, each at https://<name>.<domain>
 │       ├── caddy.nix                  HTTPS reverse proxy on Tailscale; defines homeProxy.{domain,routes,pathRoutes}
@@ -194,7 +194,8 @@ secrets, and copy `mercury`, `uranus` or `saturn` as a starting point for your m
 │       │   flaresolverr.nix, bazarr.nix, qbittorrent.nix, slskd.nix, soularr.nix
 │       ├── homepage.nix, beszel.nix, beszel-agent.nix, scrutiny.nix
 │       ├── cliproxyapi.nix            API proxy for OpenAI, Claude, Gemini, Codex and Grok subscriptions
-│       └── oh-my-cpa.nix              web console for CLIProxyAPI: request records, pricing, insights
+│       ├── oh-my-cpa.nix              web console for CLIProxyAPI: request records, pricing, insights
+│       └── openbot.nix                OpenBot server container, used from the OpenBot apps (no web UI)
 ├── hosts/
 │   ├── mercury/default.nix            module list, hostname, state versions
 │   ├── uranus/default.nix             module list, hostname, SSH keys, state versions

@@ -42,6 +42,7 @@
     ../../modules/services/homepage.nix
     ../../modules/services/cliproxyapi.nix
     ../../modules/services/oh-my-cpa.nix
+    ../../modules/services/openbot.nix
   ];
 
   boot.kernelParams = [

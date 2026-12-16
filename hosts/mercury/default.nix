@@ -27,6 +27,7 @@
     ../../modules/apps/inputlock.nix
     ../../modules/apps/local-mac.nix
     ../../modules/apps/obsidian.nix
+    ../../modules/apps/openbot-mac.nix
     ../../modules/apps/orbstack.nix
     ../../modules/apps/slack.nix
     ../../modules/apps/spotify.nix
