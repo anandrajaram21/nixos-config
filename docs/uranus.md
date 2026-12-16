@@ -7,7 +7,7 @@ a remote iOS development machine for T3 Code. It runs the T3 Code app, Xcode
 and the iOS Simulator, and is reached over SSH and Screen Sharing through
 Tailscale.
 
-**Contents:** [Setting up](#setting-up) · [Staying awake](#staying-awake) · [Reaching it](#reaching-it) · [After a reboot](#after-a-reboot) · [Everyday use](#everyday-use)
+**Contents:** [Setting up](#setting-up) · [Xcode](#xcode) · [Staying awake](#staying-awake) · [Reaching it](#reaching-it) · [After a reboot](#after-a-reboot) · [Everyday use](#everyday-use)
 
 ## Setting up
 
@@ -19,15 +19,29 @@ guide, with these differences:
   App Store first so `mas` can install Xcode.
 - Sign in to 1Password, Tailscale, `gh`, Claude Code, OpenCode, Antigravity
   CLI (`agy`) and T3 Code (with T3 Connect). Grok Build isn't installed here.
-- Do the Xcode steps from mercury's guide (`xcode-select`, license,
-  `-runFirstLaunch`, `-downloadPlatform iOS`), then sign in to your Apple
-  account in Xcode → Settings → Accounts so it can sign builds.
+- Set up Xcode, see [Xcode](#xcode).
 - Sign in to OpenBot with the same account as mercury and saturn, and connect
   its providers (see [OpenBot](saturn.md#openbot)).
 - In T3 Code, set the server exposure to network-accessible so other devices
   can reach it.
 - Vorssaint and Tinycast need their one-time steps from
   [App settings](mercury.md#app-settings).
+
+## Xcode
+
+The switch installs Xcode from the App Store (`modules/apps/xcode.nix`).
+Point the command line tools at it, accept the license and add the iOS
+platform (about 8 GB):
+
+```bash
+sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+sudo xcodebuild -license accept
+sudo xcodebuild -runFirstLaunch
+xcodebuild -downloadPlatform iOS
+```
+
+Then sign in to your Apple account in Xcode → Settings → Accounts so it can
+sign builds.
 
 ## Staying awake
 
