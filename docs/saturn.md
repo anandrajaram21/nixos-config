@@ -144,7 +144,7 @@ deleted once its history isn't needed.
 
 [OpenBot](https://openbot.run) runs a team of coding agents (Claude Code,
 Codex, Gemini, OpenCode and others) in one workspace. `openbot.nix` runs its
-official container (`ghcr.io/nightly-labs/openbot`) as a self-hosted server.
+official container (`ghcr.io/openbot-hub/openbot`) as a self-hosted server.
 It has no web UI and opens no port, so it has no `<name>.<domain>` address:
 the desktop app, the phone app and `https://openbot.run/app` reach it through
 the OpenBot account service. It's free for personal, noncommercial use

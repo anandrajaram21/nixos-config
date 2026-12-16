@@ -2,9 +2,9 @@
 { pkgs, ... }:
 
 let
-  version = "0.86.1";
+  version = "0.90.0";
   seccomp = pkgs.fetchurl {
-    url = "https://raw.githubusercontent.com/nightly-labs/openbot/v${version}/docker/seccomp.json";
+    url = "https://raw.githubusercontent.com/openbot-hub/openbot/v${version}/docker/seccomp.json";
     hash = "sha256-ZlKJ5qHEEEX1UWbQsBmTySn3HfeOOjsmTzJSu44LPZ4=";
   };
 in
@@ -13,7 +13,7 @@ in
 
   # Agents run any command inside; the container is the only boundary, so mount nothing else from the host.
   virtualisation.oci-containers.containers.openbot = {
-    image = "ghcr.io/nightly-labs/openbot:${version}";
+    image = "ghcr.io/openbot-hub/openbot:${version}";
     volumes = [ "openbot-data:/data" ];
     extraOptions = [
       "--security-opt=seccomp=${seccomp}"

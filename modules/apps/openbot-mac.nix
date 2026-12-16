@@ -2,13 +2,13 @@
 { lib, pkgs, ... }:
 
 let
-  version = "0.86.1";
+  version = "0.90.0";
   openbot = pkgs.stdenvNoCC.mkDerivation {
     pname = "openbot";
     inherit version;
     src = pkgs.fetchurl {
-      url = "https://github.com/nightly-labs/openbot/releases/download/v${version}/OpenBot-${version}-arm64.zip";
-      hash = "sha256-oyfWC5t2qZahqDMtWcyadbIg72rygtWEc6/Z8zjXyCM=";
+      url = "https://github.com/openbot-hub/openbot/releases/download/v${version}/OpenBot-${version}-arm64.zip";
+      hash = "sha256-vCaHbsZGQ3+hOIy4vKQsuTuYw0tqXIZV83/zr7jQChQ=";
     };
     nativeBuildInputs = [ pkgs.unzip ];
     sourceRoot = ".";
