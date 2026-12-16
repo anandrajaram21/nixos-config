@@ -53,17 +53,6 @@ After that, sign in to the apps:
 7. browse, which lets agents use Chrome, isn't managed by this repo. Install
    it by hand, see [browse](#browse).
 
-The switch installs Xcode from the App Store (`modules/apps/xcode.nix`).
-Point the command line tools at it, accept the license and add the iOS
-platform (about 8 GB):
-
-```bash
-sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
-sudo xcodebuild -license accept
-sudo xcodebuild -runFirstLaunch
-xcodebuild -downloadPlatform iOS
-```
-
 For other devices to reach T3 Code's server on mercury, set its server
 exposure to network-accessible in the app. That setting is stored in
 `~/.t3/userdata/desktop-settings.json` (`serverExposureMode`), which this repo
