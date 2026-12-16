@@ -20,6 +20,7 @@
     ../../modules/apps/cmux.nix
     ../../modules/apps/ghostty-mac.nix
     ../../modules/apps/helium-browser-mac.nix
+    ../../modules/apps/openbot-mac.nix
     ../../modules/apps/orbstack.nix
     ../../modules/apps/t3code-mac.nix
     ../../modules/apps/tailscale-app.nix

@@ -22,6 +22,8 @@ guide, with these differences:
 - Do the Xcode steps from mercury's guide (`xcode-select`, license,
   `-runFirstLaunch`, `-downloadPlatform iOS`), then sign in to your Apple
   account in Xcode → Settings → Accounts so it can sign builds.
+- Sign in to OpenBot with the same account as mercury and saturn, and connect
+  its providers (see [OpenBot](saturn.md#openbot)).
 - In T3 Code, set the server exposure to network-accessible so other devices
   can reach it.
 - Vorssaint and Tinycast need their one-time steps from
