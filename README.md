@@ -195,7 +195,7 @@ secrets, and copy `mercury`, `uranus` or `saturn` as a starting point for your m
 │       ├── homepage.nix, beszel.nix, beszel-agent.nix, scrutiny.nix
 │       ├── cliproxyapi.nix            API proxy for OpenAI, Claude, Gemini, Codex and Grok subscriptions
 │       ├── oh-my-cpa.nix              web console for CLIProxyAPI: request records, pricing, insights
-│       └── openbot.nix                OpenBot server container, used from the OpenBot apps (no web UI)
+│       └── openbot.nix                OpenBot server, run as the owner and used from the OpenBot apps (no web UI)
 ├── hosts/
 │   ├── mercury/default.nix            module list, hostname, state versions
 │   ├── uranus/default.nix             module list, hostname, SSH keys, state versions
