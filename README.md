@@ -44,7 +44,7 @@ Every host uses Home Manager for user config and
 | **macOS** | Dock, trackpad, keyboard, menu bar and lock screen settings; wallpaper | mercury, uranus |
 | **Remote access** | macOS SSH and Screen Sharing | uranus |
 | **Apps** | Ghostty, 1Password, Tinycast, OrbStack, OpenBot, VS Code, Obsidian, Slack, Spotify, Zoom, Xcode and others | mercury |
-| **Apps** | T3 Code, Xcode, Ghostty, VS Code, 1Password, Tailscale, cmux, Helium, OrbStack, Tinycast, Vorssaint | uranus |
+| **Apps** | T3 Code, Xcode, Ghostty, VS Code, 1Password, Tailscale, cmux, Helium, OrbStack, OpenBot, Tinycast, Vorssaint | uranus |
 
 ### saturn services
 

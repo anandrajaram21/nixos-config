@@ -1,4 +1,4 @@
-# Scope: OpenBot desktop app from the official release; runs agents on this Mac and connects to other OpenBot servers (macOS) | Used by: mercury
+# Scope: OpenBot desktop app from the official release; runs agents on this Mac and connects to other OpenBot servers (macOS) | Used by: mercury, uranus
 { lib, pkgs, ... }:
 
 let
