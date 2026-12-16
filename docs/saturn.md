@@ -143,33 +143,41 @@ deleted once its history isn't needed.
 ### OpenBot
 
 [OpenBot](https://openbot.run) runs a team of coding agents (Claude Code,
-Codex, Gemini, OpenCode and others) in one workspace. `openbot.nix` runs its
-official container (`ghcr.io/openbot-hub/openbot`) as a self-hosted server.
-It has no web UI and opens no port, so it has no `<name>.<domain>` address:
-the desktop app, the phone app and `https://openbot.run/app` reach it through
-the OpenBot account service. It's free for personal, noncommercial use
-(PolyForm Noncommercial).
+Codex, Gemini, OpenCode and others) in one workspace. `openbot.nix` runs the
+official Linux release as a headless server: the `openbot` systemd service,
+with two virtual displays (one for the app, one for agents' computer use). It
+has no web UI and opens no port, so it has no `<name>.<domain>` address: the
+desktop app, the phone app and `https://openbot.run/app` reach it through the
+OpenBot account service. It's free for personal, noncommercial use (PolyForm
+Noncommercial).
+
+The service runs as the owner, not in a container. Its agents run any command
+without asking, with the owner's files, SSH keys, sops age key and sign-ins.
+In return they use the coding tools this config installs (Claude Code,
+OpenCode, Grok Build) and their existing sign-ins. OpenBot downloads the
+providers saturn doesn't have (Codex, Gemini and others) when you select
+Download in the server's provider settings.
 
 After the first switch, sign the server in to your OpenBot account. It asks
-for your email and the code sent to it:
+for your email and the code sent to it. Run it as the owner, without `sudo`:
 
 ```sh
-sudo podman exec -it openbot openbot login --name saturn
+openbot login --name saturn
 ```
 
-Then connect providers (Claude, Codex and others) from the app, in the
-server's provider settings. `sudo podman exec openbot openbot status` shows
-the version and sign-in, and `journalctl -u podman-openbot` the logs.
+`openbot status` shows the version and sign-in, and `openbot logs` (or
+`journalctl -u openbot`) the logs. Restart it with
+`sudo systemctl restart openbot`; the release's `sudo openbot
+start|stop|update|uninstall` commands are for its Ubuntu installer and don't
+apply here.
 
-Everything (database, provider sign-ins, agent workspaces, and the keyring
-that encrypts them) is in the podman volume `openbot-data`. Back it up as one
-unit, with the container stopped. Agents run any command inside the container
-without asking, and the container is the only boundary, so the module mounts
-nothing else from the host.
+The data is in `~/.config/OpenBot` (database, agents, provider downloads) and
+`/var/lib/openbot` (the keyring and its password, which encrypt the stored
+sign-ins). Back them up together, with the service stopped.
 
-OpenBot doesn't update itself in a container. To upgrade, change `version`
-in `openbot.nix` and the `seccomp.json` hash for that tag. Never go back to an
-older version: it can't open a database a newer one migrated.
+OpenBot doesn't update itself here. To upgrade, change `version` and the
+AppImage `hash` in `openbot.nix`. Never go back to an older version: it can't
+open a database a newer one migrated.
 
 mercury and uranus run the OpenBot Mac app (`modules/apps/openbot-mac.nix`),
 signed in to the same account. Each runs its own agents on that Mac and lists
