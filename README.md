@@ -168,6 +168,7 @@ secrets, and copy `mercury`, `uranus` or `saturn` as a starting point for your m
 │   │   ├── git.nix                    git, gh, SSH signing, GitHub SSH key
 │   │   ├── dev.nix                    CLI tools, Node, Python, Bun, pnpm, PHP
 │   │   ├── claude-code.nix            Claude Code and its settings
+│   │   ├── claude-code-work.nix       `claude-work`, a separate Claude Code profile for a work account (mercury)
 │   │   ├── opencode.nix               OpenCode and its settings
 │   │   ├── grok-build.nix             Grok Build (`grok`) and its config
 │   │   ├── antigravity-cli.nix        Antigravity CLI (`agy`)
