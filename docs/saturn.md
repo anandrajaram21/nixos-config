@@ -38,7 +38,6 @@ named after the machine's hostname. `just` lists every command.
 just switch     # apply config changes
 just boot       # build now, use it from the next boot
 just update     # update all inputs (then run just switch)
-just bump-t3    # pin the T3 Code server to the latest nightly (then run just switch)
 just rollback   # go back to the previous generation
 just gc         # delete generations older than 30 days (also runs weekly)
 ```
@@ -178,6 +177,23 @@ aren't shared between them. Its updater is off because Nix installed it, so upgr
 the same way (`version` and `hash`), and keep both on the same version so the
 apps and servers match.
 
+### T3 Code
+
+The T3 Code server is installed and updated by T3's own installer, not by
+Nix. `t3code-server.nix` only lets user services run at boot (lingering) and
+merges the settings from `t3code-settings.nix` on every switch. Install it once,
+as your user (never as root):
+
+```sh
+curl -fsSL https://t3.codes/install.sh | T3CODE_CHANNEL=nightly sh
+t3 service install     # systemd user service, starts at boot
+t3 connect link        # open the URL it prints on any device and enter the code
+```
+
+`t3 update` updates it, `t3 service status` shows its health and log path,
+and `t3 connect status` shows whether T3 Connect is up. The `t3` command is in
+`~/.local/bin`, and threads and settings are in `~/.t3/userdata`.
+
 ## Storage
 
 > [!CAUTION]
@@ -259,10 +275,8 @@ After the first boot, over SSH:
    Code, OpenCode, Grok Build (`grok`) and Antigravity CLI (`agy`).
 4. Services: if saturn's Tailscale IP changed, update the `*.home` record in
    Cloudflare. Then follow [Media setup](saturn-media-setup.md).
-5. T3 Connect: run `t3 connect link`, open the URL it prints on any device,
-   enter the code, then run `sudo systemctl restart t3code`. The `t3code`
-   service starts the server at boot; `t3 connect status` shows whether it's
-   connected.
+5. T3 Code: install the server and start it as a service (see
+   [T3 Code](#t3-code)).
 
 ## NVIDIA driver
 

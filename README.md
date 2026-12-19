@@ -181,7 +181,7 @@ secrets, and copy `mercury`, `uranus` or `saturn` as a starting point for your m
 │   │   └── remote-access.nix          SSH and Screen Sharing on
 │   ├── apps/                          installs one app each (nixpkgs, cask or App Store), with its config
 │   │   ├── t3code-mac.nix             Mac: T3 Code Nightly (official cask)
-│   │   ├── t3code-server.nix          headless NixOS: T3 Code server as a boot service
+│   │   ├── t3code-server.nix          headless NixOS: lets T3 Code's own server service run at boot
 │   │   ├── t3code-linux.nix           NixOS desktop: T3 Code AppImage (not used yet)
 │   │   ├── t3code-settings.nix        T3 Code settings, added by each of the three above
 │   │   └── 1password-mac.nix, ardia-mac.nix, betterdisplay.nix, cmux.nix, ghostty-mac.nix,
