@@ -131,6 +131,25 @@ management page. The logs are `~/Library/Logs/cliproxyapi.log` and
 `sudo launchctl kickstart -k system/org.nixos.cliproxyapi` (or
 `org.nixos.caddy`).
 
+### Oh My CPA
+
+[Oh My CPA](https://github.com/WizisCool/oh-my-cpa) is a web console for
+CLIProxyAPI at `https://omc.<domain>`. Sign in with
+`cliproxyapi_management_key`. `modules/services/oh-my-cpa-mac.nix` runs the
+prebuilt release as a launchd daemon, turns on CLIProxyAPI's usage
+statistics and reads its usage stream, so it keeps a record of every request
+(tokens, latency, cost from OpenRouter prices). Only one program can read
+that stream. Records that arrive while the console is down are kept by
+CLIProxyAPI for up to an hour.
+
+Its database is `~/.oh-my-cpa/oh-my-cpa.db`, encrypted with the key in
+`~/.oh-my-cpa/master-key`, which the daemon creates on first start. Back up
+both together: the database can't be read without that key. The history
+from before the move (saturn's console) was copied in with its key. The
+console's own updater is off; to upgrade, change `version` and `hash` in the
+module, and never go back to an older version, which can't open a database
+a newer one migrated. The log is `~/Library/Logs/oh-my-cpa.log`.
+
 ## After a reboot
 
 Auto-login is off, so FileVault stays on. After a reboot, nobody is logged in:

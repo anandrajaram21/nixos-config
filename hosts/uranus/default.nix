@@ -32,6 +32,7 @@
     ../../modules/apps/xcode.nix
     ../../modules/services/caddy-mac.nix
     ../../modules/services/cliproxyapi-mac.nix
+    ../../modules/services/oh-my-cpa-mac.nix
   ];
 
   networking.hostName = "uranus";

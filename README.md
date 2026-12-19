@@ -40,7 +40,7 @@ Every host uses Home Manager for user config and
 | **WordPress** | wpf, for local WordPress sites | mercury |
 | **macOS** | Dock, trackpad, keyboard, menu bar and lock screen settings; wallpaper | mercury, uranus |
 | **Remote access** | macOS SSH and Screen Sharing | uranus |
-| **AI proxy** | CLIProxyAPI at `https://cliproxy.<domain>` through Caddy, over Tailscale only, used by the coding agents on both Macs | uranus |
+| **AI proxy** | CLIProxyAPI at `https://cliproxy.<domain>` through Caddy, over Tailscale only, used by the coding agents on both Macs, and its Oh My CPA console at `https://omc.<domain>` | uranus |
 | **Apps** | Ardia, Ghostty, Rex, 1Password, Tinycast, OrbStack, OpenBot, VS Code, Zed, Obsidian, Slack, Spotify, Zoom and others | mercury |
 | **Apps** | T3 Code, Xcode, Ghostty, Rex, VS Code, 1Password, Tailscale, cmux, Ardia, Helium, OrbStack, OpenBot, Tinycast, Vorssaint | uranus |
 
@@ -187,6 +187,7 @@ secrets, and copy `mercury` or `uranus` as a starting point for your machines.
 │       ├── cliproxyapi.nix            API proxy for OpenAI, Claude, Gemini, Codex and Grok subscriptions
 │       ├── caddy-mac.nix              the same HTTPS proxy as a launchd daemon on a Mac (uranus)
 │       ├── cliproxyapi-mac.nix        the same API proxy as a launchd daemon on a Mac (uranus)
+│       ├── oh-my-cpa-mac.nix          the same console as a launchd daemon on a Mac (uranus)
 │       ├── oh-my-cpa.nix              web console for CLIProxyAPI: request records, pricing, insights
 │       └── openbot.nix                OpenBot server container, used from the OpenBot apps (no web UI)
 ├── hosts/
@@ -207,7 +208,7 @@ secrets, and copy `mercury` or `uranus` as a starting point for your machines.
 | Guide | Covers |
 |---|---|
 | [mercury](docs/mercury.md) | Setting up a new Mac, everyday commands, app settings, installing apps, OpenBot, permissions after moving apps, browse |
-| [uranus](docs/uranus.md) | Setting up the headless iOS Mac, staying awake, SSH and Screen Sharing, CLIProxyAPI, reboots |
+| [uranus](docs/uranus.md) | Setting up the headless iOS Mac, staying awake, SSH and Screen Sharing, CLIProxyAPI and Oh My CPA, reboots |
 | [Secrets](docs/secrets.md) | sops keys, secret files, editing secrets |
 | [Adding a host](docs/adding-a-host.md) | Adding a new machine |
 | [Using this yourself](docs/forking.md) | Forking the repo and setting it up for your own machines |
