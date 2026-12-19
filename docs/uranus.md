@@ -65,6 +65,12 @@ open vnc://uranus          # Screen Sharing, for Xcode sign-ins and permission p
 macOS asks for some permissions (Accessibility, Screen Recording) in a dialog
 on screen; use Screen Sharing to answer them.
 
+`darwin-rebuild switch` over SSH needs Full Disk Access, or it stops with
+"permission denied when trying to update apps over SSH". It's a privacy
+permission that Nix can't grant, so turn it on once: System Settings →
+General → Sharing → the (i) next to Remote Login → "Allow full disk access
+for remote users".
+
 ## After a reboot
 
 Auto-login is off, so FileVault stays on. After a reboot, nobody is logged in:
