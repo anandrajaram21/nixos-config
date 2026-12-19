@@ -19,6 +19,14 @@ guide, with these differences:
   App Store first so `mas` can install Xcode.
 - Sign in to 1Password, Tailscale, `gh`, Claude Code, OpenCode, Antigravity
   CLI (`agy`) and T3 Code (with T3 Connect).
+- In T3 Code, paste the CLIProxy management key, as on mercury (see step 5
+  of mercury's [app sign-ins](mercury.md#setting-up-a-new-mac)). It isn't
+  set by the config.
+- Sign in to Antigravity from T3 here too (step 4 on mercury).
+  Its Google sign-in opens a browser on uranus's own screen, so either do it
+  over Screen Sharing, or sign in on mercury and copy the token file
+  `~/.t3/userdata/providers/antigravity/*/antigravity-acp/antigravity-oauth-token`
+  to the same path on uranus.
 - Set up Xcode, see [Xcode](#xcode).
 - Sign in to OpenBot with the same account as mercury, and connect its
   providers (see [OpenBot](mercury.md#openbot)).

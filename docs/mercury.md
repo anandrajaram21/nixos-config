@@ -42,22 +42,33 @@ After that, sign in to the apps:
 3. GitHub CLI: run `gh auth login`. Git already works over SSH with the sops
    key, but `gh` needs its own token.
 4. Claude Code, OpenCode, Antigravity CLI (`agy`) and T3 Code:
-   sign in to each. In T3 Code, also sign in to T3 Connect, and enter the
-   CLIProxyAPI management key (`cliproxyapi_management_key` in
-   `secrets/common.yaml`) for the cliproxy usage-limit source the switch adds.
-   CLIProxyAPI runs on uranus (see [CLIProxyAPI](uranus.md#cliproxyapi)).
+   sign in to each. In T3 Code, also sign in to T3 Connect, and sign in to
+   Antigravity from T3 itself (Settings → Providers → Antigravity → Change
+   account), even if `agy` is already signed in. `agy` 1.5 keeps its sign-in
+   in the Keychain, which T3 shows as "Authenticated", but T3's usage limits
+   only read the token file a sign-in from T3 writes to its profile under
+   `~/.t3/userdata/providers/antigravity/`. Without it, T3 warns
+   "Antigravity: Sign in with Google to see Antigravity limits".
    For the work account, run `claude-work auth login` (add `--sso` if your
    company uses it). It keeps its own config in `~/.claude-work`, separate
    from `claude`, and doesn't go through cliproxy
    (`modules/cli/claude-code-work.nix`).
-5. OpenBot: sign in, then connect the providers (Claude, Codex, ...) for the
+5. T3 Code's CLIProxy usage limits: the switch adds the "CLIProxy" source
+   (CLIProxyAPI runs on uranus, see [CLIProxyAPI](uranus.md#cliproxyapi)),
+   but not its management key. T3 keeps that key in its own secret store,
+   which Nix can't write to, so paste it in by hand once per Mac: in T3,
+   Settings → Usage limits → CLIProxy → management key. Copy it with
+   `sops -d --extract '["cliproxyapi_management_key"]' secrets/common.yaml | pbcopy`.
+   It stays across switches. Until it's entered, T3 warns "CLIProxy: No
+   management key configured".
+6. OpenBot: sign in, then connect the providers (Claude, Codex, ...) for the
    Mac's own agents. See [OpenBot](#openbot).
-6. Other apps (Tinycast, Hex, Slack, Spotify, Zoom, Obsidian, OrbStack, ...):
+7. Other apps (Tinycast, Hex, Slack, Spotify, Zoom, Obsidian, OrbStack, ...):
    sign in or grant permissions when each one asks.
-7. Ardia is the browser. Velja is the system default and passes links on, so
+8. Ardia is the browser. Velja is the system default and passes links on, so
    open Velja's settings and pick Ardia as its browser
    (`modules/apps/ardia-mac.nix`). Ardia updates itself.
-8. browse, which lets agents use Chrome, isn't managed by this repo. Install
+9. browse, which lets agents use Chrome, isn't managed by this repo. Install
    it by hand, see [browse](#browse).
 
 For other devices to reach T3 Code's server on mercury, set its server
