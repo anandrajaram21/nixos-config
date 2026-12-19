@@ -68,7 +68,7 @@ esac
 step "Casks with .pkg installers"
 # Their installers need sudo, which brew bundle can't prompt for during the switch.
 CASKS="$(nixe eval --raw ".#darwinConfigurations.$HOST.config.homebrew.casks" --apply 'cs: toString (map (c: c.name) cs)')"
-for cask in tailscale-app; do
+for cask in tailscale-app zoom; do
   case " $CASKS " in *" $cask "*) ;; *) continue ;; esac
   if brew list --cask "$cask" >/dev/null 2>&1; then
     echo "$cask already installed."

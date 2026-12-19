@@ -26,7 +26,7 @@ The script skips steps that are already done, so it's safe to run again. It:
    into `~/Downloads`, then moves it to
    `~/Library/Application Support/sops/age/keys.txt`. Without it, the GitHub
    key can't be decrypted and git signing won't work.
-4. Installs casks whose installers need `sudo` (Tailscale), since
+4. Installs casks whose installers need `sudo` (Tailscale, Zoom), since
    `brew bundle` can't ask for a password during the switch.
 5. Runs the first `darwin-rebuild switch` for the Mac named in the first
    argument (`./scripts/mac-setup.sh mercury`). With only one Mac in the
