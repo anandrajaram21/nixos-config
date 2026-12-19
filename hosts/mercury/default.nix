@@ -31,6 +31,7 @@
     ../../modules/apps/obsidian-mac.nix
     ../../modules/apps/openbot-mac.nix
     ../../modules/apps/orbstack.nix
+    ../../modules/apps/rex.nix
     ../../modules/apps/slack-mac.nix
     ../../modules/apps/spotify-mac.nix
     ../../modules/apps/t3code-mac.nix

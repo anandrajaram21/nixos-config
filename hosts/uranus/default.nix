@@ -23,6 +23,7 @@
     ../../modules/apps/helium-browser-mac.nix
     ../../modules/apps/openbot-mac.nix
     ../../modules/apps/orbstack.nix
+    ../../modules/apps/rex.nix
     ../../modules/apps/t3code-mac.nix
     ../../modules/apps/tailscale-app.nix
     ../../modules/apps/tinycast.nix

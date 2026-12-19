@@ -43,8 +43,8 @@ Every host uses Home Manager for user config and
 | **WordPress** | wpf, for local WordPress sites | mercury |
 | **macOS** | Dock, trackpad, keyboard, menu bar and lock screen settings; wallpaper | mercury, uranus |
 | **Remote access** | macOS SSH and Screen Sharing | uranus |
-| **Apps** | Ardia, Ghostty, 1Password, Tinycast, OrbStack, OpenBot, VS Code, Zed, Obsidian, Slack, Spotify, Zoom and others | mercury |
-| **Apps** | T3 Code, Xcode, Ghostty, VS Code, 1Password, Tailscale, cmux, Ardia, Helium, OrbStack, OpenBot, Tinycast, Vorssaint | uranus |
+| **Apps** | Ardia, Ghostty, Rex, 1Password, Tinycast, OrbStack, OpenBot, VS Code, Zed, Obsidian, Slack, Spotify, Zoom and others | mercury |
+| **Apps** | T3 Code, Xcode, Ghostty, Rex, VS Code, 1Password, Tailscale, cmux, Ardia, Helium, OrbStack, OpenBot, Tinycast, Vorssaint | uranus |
 
 ### saturn services
 
@@ -186,8 +186,8 @@ secrets, and copy `mercury`, `uranus` or `saturn` as a starting point for your m
 │   │   ├── t3code-settings.nix        T3 Code settings, added by each of the three above
 │   │   └── 1password-mac.nix, ardia-mac.nix, betterdisplay.nix, cmux.nix, ghostty-mac.nix,
 │   │       grok-bot.nix, helium-browser-mac.nix, hex.nix, inputlock.nix, local-mac.nix,
-│   │       obsidian-mac.nix, openbot-mac.nix, orbstack.nix, slack-mac.nix, spotify-mac.nix,
-│   │       tablepro.nix, tailscale-app.nix, tinycast.nix, velja.nix, vorssaint.nix,
+│   │       obsidian-mac.nix, openbot-mac.nix, orbstack.nix, rex.nix, slack-mac.nix,
+│   │       spotify-mac.nix, tablepro.nix, tailscale-app.nix, tinycast.nix, velja.nix, vorssaint.nix,
 │   │       vscode-mac.nix, xcode.nix, zed-mac.nix, zoom-mac.nix (Mac only)
 │   └── services/                      NixOS services, each at https://<name>.<domain>
 │       ├── caddy.nix                  HTTPS reverse proxy on Tailscale; defines homeProxy.{domain,routes,pathRoutes}
