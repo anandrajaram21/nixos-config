@@ -19,8 +19,17 @@
   ];
 
   home-manager.users.${config.owner.username} =
-    { pkgs, lib, ... }:
     {
+      config,
+      pkgs,
+      lib,
+      ...
+    }:
+    {
+      # fnm only reaches PATH in interactive fish; non-interactive SSH (T3 device hosts) needs node here.
+      home.file.".local/bin/node".source =
+        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.local/share/fnm/aliases/default/bin/node";
+
       home.sessionVariables = {
         BUN_INSTALL = "$HOME/.bun";
         PNPM_HOME = lib.mkDefault "$HOME/.local/share/pnpm";
