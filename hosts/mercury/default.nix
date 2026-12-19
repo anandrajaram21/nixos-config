@@ -12,7 +12,6 @@
     ../../modules/cli/claude-code.nix
     ../../modules/cli/claude-code-work.nix
     ../../modules/cli/opencode.nix
-    ../../modules/cli/grok-build.nix
     ../../modules/cli/antigravity-cli.nix
     ../../modules/cli/wpf.nix
     ../../modules/mac/defaults.nix

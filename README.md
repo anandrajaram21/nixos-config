@@ -37,7 +37,6 @@ Every host uses Home Manager for user config and
 | **Git** | git and gh, with SSH commit signing | all |
 | **Languages** | Node (fnm), Python (uv), Bun, pnpm, PHP | all |
 | **Coding agents** | Claude Code, OpenCode, Antigravity CLI, T3 Code | all |
-| **Grok Build** | Grok Build CLI | mercury |
 | **WordPress** | wpf, for local WordPress sites | mercury |
 | **macOS** | Dock, trackpad, keyboard, menu bar and lock screen settings; wallpaper | mercury, uranus |
 | **Remote access** | macOS SSH and Screen Sharing | uranus |
@@ -162,7 +161,6 @@ secrets, and copy `mercury` or `uranus` as a starting point for your machines.
 │   │   ├── claude-code.nix            Claude Code and its settings
 │   │   ├── claude-code-work.nix       `claude-work`, a separate Claude Code profile for a work account (mercury)
 │   │   ├── opencode.nix               OpenCode and its settings
-│   │   ├── grok-build.nix             Grok Build (`grok`) and its config
 │   │   ├── antigravity-cli.nix        Antigravity CLI (`agy`)
 │   │   └── wpf.nix                    wpf, local WordPress sites (from the wp-fast flake)
 │   ├── mac/

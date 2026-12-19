@@ -18,7 +18,7 @@ guide, with these differences:
 - uranus has no App Store-only apps except Xcode, but still sign in to the
   App Store first so `mas` can install Xcode.
 - Sign in to 1Password, Tailscale, `gh`, Claude Code, OpenCode, Antigravity
-  CLI (`agy`) and T3 Code (with T3 Connect). Grok Build isn't installed here.
+  CLI (`agy`) and T3 Code (with T3 Connect).
 - Set up Xcode, see [Xcode](#xcode).
 - Sign in to OpenBot with the same account as mercury, and connect its
   providers (see [OpenBot](mercury.md#openbot)).
@@ -80,7 +80,7 @@ for remote users".
 ## CLIProxyAPI
 
 [CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI) gives the coding
-agents on both Macs (Claude Code, Grok Build, T3 Code's usage limits) one API
+agents on both Macs (Claude Code, T3 Code's usage limits) one API
 endpoint for several AI subscriptions (Claude, Codex, Gemini, Grok and
 others), and spreads requests across the accounts signed in to it. Both Macs
 reach it at `https://cliproxy.<domain>` (`<domain>` is `homeDomain` in
