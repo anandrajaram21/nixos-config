@@ -17,6 +17,7 @@
     ../../modules/mac/wallpaper.nix
     ../../modules/mac/remote-access.nix
     ../../modules/apps/1password-mac.nix
+    ../../modules/apps/ardia-mac.nix
     ../../modules/apps/cmux.nix
     ../../modules/apps/ghostty-mac.nix
     ../../modules/apps/helium-browser-mac.nix

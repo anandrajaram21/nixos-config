@@ -54,7 +54,10 @@ After that, sign in to the apps:
    [OpenBot](saturn.md#openbot).
 6. Other apps (Tinycast, Hex, Slack, Spotify, Zoom, Obsidian, OrbStack, ...):
    sign in or grant permissions when each one asks.
-7. browse, which lets agents use Chrome, isn't managed by this repo. Install
+7. Ardia is the browser. Velja is the system default and passes links on, so
+   open Velja's settings and pick Ardia as its browser
+   (`modules/apps/ardia-mac.nix`). Ardia updates itself.
+8. browse, which lets agents use Chrome, isn't managed by this repo. Install
    it by hand, see [browse](#browse).
 
 For other devices to reach T3 Code's server on mercury, set its server
