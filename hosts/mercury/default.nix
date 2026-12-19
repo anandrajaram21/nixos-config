@@ -40,6 +40,7 @@
     ../../modules/apps/velja.nix
     ../../modules/apps/vorssaint.nix
     ../../modules/apps/vscode-mac.nix
+    ../../modules/apps/zed-mac.nix
     ../../modules/apps/zoom-mac.nix
   ];
 

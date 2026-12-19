@@ -62,6 +62,11 @@ ssh uranus                 # over Tailscale
 open vnc://uranus          # Screen Sharing, for Xcode sign-ins and permission prompts
 ```
 
+To edit files on uranus from mercury, open Zed's remote projects
+(`cmd-shift-p` → "projects: open remote"), add a server with `ssh uranus`
+the first time, and Zed remembers it after that. Zed puts its remote server
+on uranus by itself; nothing needs installing there.
+
 macOS asks for some permissions (Accessibility, Screen Recording) in a dialog
 on screen; use Screen Sharing to answer them.
 
