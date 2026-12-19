@@ -1,9 +1,8 @@
-# Scope: OrbStack, with its shell init and SSH config (macOS) | Used by: mercury, uranus
-{ config, pkgs, ... }:
+# Scope: OrbStack (Homebrew cask; updates itself), with its shell init and SSH config (macOS) | Used by: mercury, uranus
+{ config, ... }:
 
 {
-  environment.systemPackages = [ pkgs.orbstack ];
-  allowedUnfreePackages = [ "orbstack" ];
+  homebrew.casks = [ "orbstack" ];
 
   home-manager.users.${config.owner.username} = {
     programs.fish.interactiveShellInit = ''

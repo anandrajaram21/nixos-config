@@ -74,8 +74,9 @@ over Tailscale. `<domain>` is `homeDomain` in `owner.nix`.
 - Unfree packages are allowed by name, in the module that needs them.
 - Server modules only install, run and route a service. Its settings are made
   in its web UI and written down in `docs/`.
-- Packages come from nixpkgs where possible. Homebrew and the App Store are
-  only used for Mac apps nixpkgs doesn't cover.
+- Packages come from nixpkgs where possible. Mac GUI apps are the exception:
+  they come from Homebrew casks or the App Store and update themselves, and
+  Home Manager still writes their config.
 - Secrets never go in Nix files; modules reference the decrypted files by
   path.
 - Everything about the owner (user name, git identity, time zone, home
@@ -183,11 +184,11 @@ secrets, and copy `mercury`, `uranus` or `saturn` as a starting point for your m
 │   │   ├── t3code-server.nix          headless NixOS: T3 Code server as a boot service
 │   │   ├── t3code-linux.nix           NixOS desktop: T3 Code AppImage (not used yet)
 │   │   ├── t3code-settings.nix        T3 Code settings, added by each of the three above
-│   │   ├── obsidian.nix, slack.nix, spotify.nix, zoom.nix
 │   │   └── 1password-mac.nix, ardia-mac.nix, betterdisplay.nix, cmux.nix, ghostty-mac.nix,
 │   │       grok-bot.nix, helium-browser-mac.nix, hex.nix, inputlock.nix, local-mac.nix,
-│   │       openbot-mac.nix, orbstack.nix, tablepro.nix, tailscale-app.nix, tinycast.nix, velja.nix,
-│   │       vorssaint.nix, vscode-mac.nix, xcode.nix (Mac only)
+│   │       obsidian-mac.nix, openbot-mac.nix, orbstack.nix, slack-mac.nix, spotify-mac.nix,
+│   │       tablepro.nix, tailscale-app.nix, tinycast.nix, velja.nix, vorssaint.nix,
+│   │       vscode-mac.nix, xcode.nix, zoom-mac.nix (Mac only)
 │   └── services/                      NixOS services, each at https://<name>.<domain>
 │       ├── caddy.nix                  HTTPS reverse proxy on Tailscale; defines homeProxy.{domain,routes,pathRoutes}
 │       ├── media.nix                  `media` group and media.dataDir (/data)

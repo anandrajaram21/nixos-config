@@ -1,7 +1,4 @@
-# Scope: BetterDisplay (macOS) | Used by: mercury
-{ pkgs, ... }:
-
+# Scope: BetterDisplay, Homebrew cask; updates itself (macOS) | Used by: mercury
 {
-  environment.systemPackages = [ pkgs.betterdisplay ];
-  allowedUnfreePackages = [ "betterdisplay" ];
+  homebrew.casks = [ "betterdisplay" ];
 }

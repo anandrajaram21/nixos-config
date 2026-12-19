@@ -103,8 +103,9 @@ Rules:
 
 - Fits what an existing module already does (see its header)? Add it there.
 - A GUI app: add `modules/apps/<app>.nix` that installs it and holds its
-  config, and import it from each host that wants the app. A terminal tool
-  for every platform goes in `modules/cli/` the same way.
+  config, and import it from each host that wants the app. On macOS, install
+  GUI apps as Homebrew casks (or from the App Store), not from nixpkgs. A
+  terminal tool for every platform goes in `modules/cli/` the same way.
 - A new feature (an app with its config, a service, a driver): make a new
   module and import it from each host that wants it. Prefer one module per
   feature over growing a catch-all.
@@ -120,8 +121,8 @@ Rules:
   `config.sops.secrets.<name>.path`.
 - Anything Nix can't do (sign-ins, settings made in an app, permissions):
   the host's guide, `docs/<host>.md`.
-- Before moving a Mac package to nixpkgs, check that cache.nixos.org has it
-  for `aarch64-darwin`.
+- Before moving a Mac command-line package to nixpkgs, check that
+  cache.nixos.org has it for `aarch64-darwin`.
 
 ## Docs
 

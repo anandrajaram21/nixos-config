@@ -1,8 +1,8 @@
-# Scope: cmux app and its config (macOS) | Used by: mercury, uranus
-{ config, pkgs, ... }:
+# Scope: cmux app (Homebrew cask; updates itself) and its config (macOS) | Used by: mercury, uranus
+{ config, ... }:
 
 {
-  environment.systemPackages = [ pkgs.cmux ];
+  homebrew.casks = [ "cmux" ];
 
   home-manager.users.${config.owner.username} = {
     xdg.configFile."cmux/cmux.json".text = builtins.toJSON {

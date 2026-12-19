@@ -28,11 +28,11 @@
     ../../modules/apps/hex.nix
     ../../modules/apps/inputlock.nix
     ../../modules/apps/local-mac.nix
-    ../../modules/apps/obsidian.nix
+    ../../modules/apps/obsidian-mac.nix
     ../../modules/apps/openbot-mac.nix
     ../../modules/apps/orbstack.nix
-    ../../modules/apps/slack.nix
-    ../../modules/apps/spotify.nix
+    ../../modules/apps/slack-mac.nix
+    ../../modules/apps/spotify-mac.nix
     ../../modules/apps/t3code-mac.nix
     ../../modules/apps/tablepro.nix
     ../../modules/apps/tailscale-app.nix
@@ -40,7 +40,7 @@
     ../../modules/apps/velja.nix
     ../../modules/apps/vorssaint.nix
     ../../modules/apps/vscode-mac.nix
-    ../../modules/apps/zoom.nix
+    ../../modules/apps/zoom-mac.nix
   ];
 
   networking.hostName = "mercury";

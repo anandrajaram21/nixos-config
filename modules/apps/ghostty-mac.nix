@@ -1,15 +1,15 @@
-# Scope: Ghostty app and its config (macOS; nixpkgs ghostty is Linux-only) | Used by: mercury, uranus
-{ config, pkgs, ... }:
+# Scope: Ghostty app (Homebrew cask; updates itself) and its config (macOS) | Used by: mercury, uranus
+{ config, ... }:
 
 {
-  environment.systemPackages = [ pkgs.ghostty-bin ];
+  homebrew.casks = [ "ghostty" ];
 
   home-manager.users.${config.owner.username} =
     { lib, ... }:
     {
       programs.ghostty = {
         enable = true;
-        # Config only; the app is installed system-wide above.
+        # Config only; the cask installs the app.
         package = lib.mkDefault null;
         systemd.enable = lib.mkDefault false;
         settings = {

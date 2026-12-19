@@ -123,18 +123,17 @@ CoreAudio UID, which differs between Macs.
   module in `modules/cli/`.
 - Each GUI app gets its own module in `modules/apps/`, which installs it and
   holds its config. Import it from the host.
-- Use nixpkgs where possible. Unfree apps also need to be added to
-  `allowedUnfreePackages` in their module.
-- Use a Homebrew cask for apps that aren't in nixpkgs or that must be in
-  `/Applications` (like 1Password), and `mas` for App Store apps.
+- GUI apps are Homebrew casks (`homebrew.casks`), or come from the App Store
+  through `mas`. They update themselves. Their config can still come from
+  Home Manager; for a `programs.<app>` module, set `package = null` so it
+  only writes the config (see `ghostty-mac.nix`).
+- Command-line tools come from nixpkgs. Unfree ones also need to be added to
+  `allowedUnfreePackages` in their module. Before adding one, check that
+  cache.nixos.org has it for `aarch64-darwin`.
 
-Before moving a Mac app to nixpkgs, check that cache.nixos.org has it for
-`aarch64-darwin`, or that it's an unfree app nixpkgs only repackages (those
-aren't cached, but they only download the vendor's build). For example,
-`ghostty` doesn't build on macOS, so the Mac uses `ghostty-bin`.
-
-GUI apps from nixpkgs update with `just update`, not through their own
-updaters.
+OpenBot is the one GUI app still built by Nix, because it has no cask
+(`openbot-mac.nix`). It lands in `/Applications/Nix Apps` and updates when
+its `version` is changed.
 
 The config is the full list of Homebrew packages. Each switch uninstalls any
 formula or cask that isn't in it, including ones installed by hand with
@@ -144,28 +143,19 @@ aren't listed (`masApps`); that step needs `sudo`, which the switch can't ask
 for, so it fails the switch instead of removing the app. Add App Store apps to
 a module as well.
 
-## App permissions after updates
+## App permissions after moving an app
 
 macOS ties privacy permissions (Screen Recording, Accessibility, Camera,
-Microphone, ...) to an app's code signature. Apps signed by their developer
-keep their permissions when they update. Some nixpkgs apps are only ad-hoc
-signed: currently Obsidian, Spotify and Zoom. After an update, macOS treats
-them as a new app, and the permission stops working even though it still
-shows as on. Turning it off and on again doesn't fix it.
-
-To fix it, remove the app with the − button in System Settings → Privacy &
-Security and grant the permission again, or reset it from a terminal and
-restart the app:
+Microphone, ...) to an app's code signature and path. Casks are signed by
+their developers and keep their permissions when they update. An app that
+moves from `/Applications/Nix Apps` to a cask in `/Applications` counts as a
+new app, so grant its permissions again. If an old entry still shows as on but
+doesn't work, remove it with the − button in System Settings → Privacy &
+Security, or reset it and restart the app:
 
 ```bash
-# Find the app's bundle ID, then reset it (or a single service, e.g. ScreenCapture)
-defaults read "/Applications/Nix Apps/zoom.us.app/Contents/Info.plist" CFBundleIdentifier
-tccutil reset All <bundle-id>
+tccutil reset All "$(osascript -e 'id of app "zoom.us"')"
 ```
-
-To check whether an app is affected, run
-`codesign -dv "/Applications/Nix Apps/<App>.app"`. `Signature=adhoc` means it
-is.
 
 ## browse
 
