@@ -33,7 +33,7 @@ host reads it.
 | `fullName`, `email` | git's commit author |
 | `sshSigningKey` | The public half of your GitHub SSH key (step 3), so git can verify your signed commits |
 | `timeZone` | Every host's time zone, for example `Europe/London`. A host can set its own `time.timeZone` instead |
-| `homeDomain` | The domain saturn serves its services under (`https://<name>.<homeDomain>`), and that Macs reach CLIProxyAPI at. Leave it out if you don't run a server, and remove `cliproxy.url` from your Mac host |
+| `homeDomain` | The domain services are served under (`https://<name>.<homeDomain>`, through `caddy.nix` or `caddy-mac.nix`), such as CLIProxyAPI on uranus. Leave it out if you don't run any |
 
 Set `username` to the account you log in with. On a Mac, nix-darwin manages
 an existing account and doesn't create it.
@@ -75,17 +75,18 @@ Make the keys outside the repo, so they can't be committed by accident.
 
    `common.yaml` needs `github_ssh_key` (the private key from step 2, as a
    multi-line value). If you use CLIProxyAPI, it also needs
-   `cliproxyapi_api_key`.
+   `cliproxyapi_api_key` and `cliproxyapi_management_key`, and
+   `cloudflare_api_token` for its domain (see
+   [CLIProxyAPI](uranus.md#cliproxyapi)).
 5. Delete `~/Downloads/github` and `github.pub` once they're in sops and
    GitHub.
 
-Host-only secrets (such as saturn's Cloudflare token) go in
+Host-only secrets (such as a server's Cloudflare token) go in
 `secrets/<host>.yaml`. The host's guide lists what it needs.
 
 ## 4. Set up your hosts
 
-`mercury` (a Mac) and `saturn` (a home server) are the original owner's
-machines. Use them as examples: copy one, rename it, and change what doesn't
+`mercury` and `uranus` (both Macs) are the original owner's machines. Use them as examples: copy one, rename it, and change what doesn't
 fit. Delete the ones you don't use, from `hosts/` and from `flake.nix`.
 
 A host is named after the machine's hostname. The `just` commands build the
@@ -100,9 +101,13 @@ host with the same name as the machine they run on.
    any from `modules/apps/` and `modules/cli/`. Each switch uninstalls
    Homebrew packages the config doesn't list (see
    [mercury](mercury.md#installing-apps)).
-4. Remove the original owner's settings: `cliproxy.url`, the 4-hour
-   screen-lock password delay (`askForPasswordDelay`), and in the Home
-   Manager block, the `~/Life` folders and the `saturn` SSH alias.
+4. Remove the original owner's settings: the 4-hour screen-lock password
+   delay (`askForPasswordDelay`) and, in the Home Manager block, the `~/Life`
+   folders. `cliproxy.url` points the coding agents at CLIProxyAPI, which
+   uranus runs (`services/caddy-mac.nix` and `services/cliproxyapi-mac.nix`).
+   To use it, import both on one Mac, set `homeProxy.domain` there, and set
+   `cliproxy.url` on each Mac (see [CLIProxyAPI](uranus.md#cliproxyapi));
+   otherwise remove `cliproxy.url`.
 5. mercury's `system.stateVersion` and `home.stateVersion` are recent, so a
    new Mac can keep them. Don't change them after the first switch.
 6. Look through `modules/mac/defaults.nix` (Dock, trackpad, keyboard, menu
@@ -112,35 +117,13 @@ host with the same name as the machine they run on.
 
 ### A NixOS server
 
-saturn's host file is tied to its hardware. Start from it, but expect to
-change most of it.
-
-1. Copy `hosts/saturn` to `hosts/<name>`, and set `networking.hostName`.
-2. Replace `hardware-configuration.nix` with one made on your machine:
-   `nixos-generate-config --no-filesystems --show-hardware-config > hardware-configuration.nix`.
-   Set `system.stateVersion` and `home.stateVersion` to the NixOS release
-   you install (for example `"26.11"`), and don't change them afterwards.
-3. In `disko.nix`, set `device` to your system disk's
-   `/dev/disk/by-id/...` path. disko erases this disk when you install.
-4. Remove what's specific to saturn:
-   - the NVIDIA overrides and the `hardware/nvidia.nix` import, unless you have an
-     NVIDIA GPU (see [saturn](saturn.md#nvidia-driver))
-   - the `ScoobyDoo` disk mounts. The media services expect their files at
-     `media.dataDir` (`/data`); mount your own data disk there, or remove the
-     media services.
-   - the Beszel `KEY`, the Homepage disk widget, the SSH key in
-     `openssh.authorizedKeys` (put your own there), the LAN interface name
-     for Jellyfin and the CLIProxyAPI panel fork.
-5. Set `homeDomain` in `owner.nix` to a domain you control on Cloudflare
-   (the host passes it to `homeProxy.domain`), and follow
-   [saturn's services section](saturn.md#services) for the DNS record and
-   the `cloudflare_api_token` secret. Without a domain, remove `caddy.nix`
-   and the services.
-6. In `flake.nix`, add `nixosConfigurations.<name> = mkNixos "<name>";`.
-7. Install it by following [saturn's install steps](saturn.md#installing)
-   with your host's name. After the first boot, add the host's age key to
-   `.sops.yaml` and re-encrypt (see
-   [Adding a host's key](secrets.md#adding-a-hosts-key)).
+No host runs NixOS right now, but the modules for one are kept:
+`base/nixos.nix`, `base/server.nix`, `hardware/nvidia.nix`, and the services
+in `modules/services/` (served through `caddy.nix` at
+`https://<name>.<homeDomain>`). Follow [Adding a host](adding-a-host.md) to
+write the host. The original owner's last server config, its install steps
+and its service setup guides are in the git history, in the commit before
+`hosts/saturn` was removed.
 
 [Adding a host](adding-a-host.md) has the full checklist for new hosts.
 

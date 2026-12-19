@@ -1,4 +1,4 @@
-# Scope: git, gh, SSH commit signing and GitHub SSH via the sops key (every platform) | Used by: mercury, saturn, uranus
+# Scope: git, gh, SSH commit signing and GitHub SSH via the sops key (every platform) | Used by: mercury, uranus
 { config, pkgs, ... }:
 
 {

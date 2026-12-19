@@ -4,11 +4,10 @@
 
 <h1>nixos-config</h1>
 
-<p>Nix configuration for my MacBooks and home server.</p>
+<p>Nix configuration for my MacBooks.</p>
 
 <p>
 <a href="docs/mercury.md">mercury</a> ·
-<a href="docs/saturn.md">saturn</a> ·
 <a href="docs/uranus.md">uranus</a> ·
 <a href="docs/secrets.md">secrets</a> ·
 <a href="docs/adding-a-host.md">adding a host</a> ·
@@ -24,8 +23,7 @@
 | Host | Machine | System | Guide |
 |---|---|---|---|
 | **mercury** | Apple Silicon MacBook | macOS, nix-darwin, Homebrew | [docs/mercury.md](docs/mercury.md) |
-| **saturn** | Home server, i7-8750H and GTX 1060 | NixOS, disko, headless | [docs/saturn.md](docs/saturn.md) |
-| **uranus** | Apple Silicon MacBook, lid closed: remote iOS builds for T3 Code | macOS, nix-darwin, Homebrew | [docs/uranus.md](docs/uranus.md) |
+| **uranus** | Apple Silicon MacBook, lid closed: remote iOS builds for T3 Code, and CLIProxyAPI | macOS, nix-darwin, Homebrew | [docs/uranus.md](docs/uranus.md) |
 
 Every host uses Home Manager for user config and
 [sops-nix](https://github.com/Mic92/sops-nix) for secrets. Inputs track
@@ -39,23 +37,13 @@ Every host uses Home Manager for user config and
 | **Git** | git and gh, with SSH commit signing | all |
 | **Languages** | Node (fnm), Python (uv), Bun, pnpm, PHP | all |
 | **Coding agents** | Claude Code, OpenCode, Antigravity CLI, T3 Code | all |
-| **Grok Build** | Grok Build CLI | mercury, saturn |
+| **Grok Build** | Grok Build CLI | mercury |
 | **WordPress** | wpf, for local WordPress sites | mercury |
 | **macOS** | Dock, trackpad, keyboard, menu bar and lock screen settings; wallpaper | mercury, uranus |
 | **Remote access** | macOS SSH and Screen Sharing | uranus |
+| **AI proxy** | CLIProxyAPI at `https://cliproxy.<domain>` through Caddy, over Tailscale only, used by the coding agents on both Macs | uranus |
 | **Apps** | Ardia, Ghostty, Rex, 1Password, Tinycast, OrbStack, OpenBot, VS Code, Zed, Obsidian, Slack, Spotify, Zoom and others | mercury |
 | **Apps** | T3 Code, Xcode, Ghostty, Rex, VS Code, 1Password, Tailscale, cmux, Ardia, Helium, OrbStack, OpenBot, Tinycast, Vorssaint | uranus |
-
-### saturn services
-
-Each one is served at `https://<name>.<domain>`, reachable only
-over Tailscale. `<domain>` is `homeDomain` in `owner.nix`.
-
-| Group | Services |
-|---|---|
-| **Media** | Jellyfin, Seerr, Sonarr, Radarr, Lidarr, Prowlarr, Bazarr, qBittorrent, slskd, Soularr |
-| **Monitoring** | Homepage, Beszel, Scrutiny |
-| **Other** | CLIProxyAPI and its Oh My CPA console, T3 Code server, OpenBot server |
 
 ## How it's organised
 
@@ -74,6 +62,10 @@ over Tailscale. `<domain>` is `homeDomain` in `owner.nix`.
 - Unfree packages are allowed by name, in the module that needs them.
 - Server modules only install, run and route a service. Its settings are made
   in its web UI and written down in `docs/`.
+- No host runs NixOS right now. The NixOS modules (`base/nixos.nix`,
+  `base/server.nix`, `hardware/`, the NixOS services) are kept for a future
+  Linux machine; their headers say `Used by: none yet`. The last home server
+  config, with its docs, is in the git history before it was removed.
 - Packages come from nixpkgs where possible. Mac GUI apps are the exception:
   they come from Homebrew casks or the App Store and update themselves, and
   Home Manager still writes their config.
@@ -116,7 +108,7 @@ over Tailscale. `<domain>` is `homeDomain` in `owner.nix`.
 ## Using this yourself
 
 Fork the repo, put your details in `owner.nix`, make your own keys and
-secrets, and copy `mercury`, `uranus` or `saturn` as a starting point for your machines.
+secrets, and copy `mercury` or `uranus` as a starting point for your machines.
 [docs/forking.md](docs/forking.md) goes through each step.
 
 ## Layout
@@ -133,7 +125,7 @@ secrets, and copy `mercury`, `uranus` or `saturn` as a starting point for your m
 │   ├── cli/            terminal tools and their config
 │   ├── apps/           one module per app: installs and configures it
 │   ├── mac/            macOS settings
-│   └── services/       one module per saturn service
+│   └── services/       one module per server service (NixOS, plus CLIProxyAPI on macOS)
 ├── secrets/            sops-encrypted secrets
 ├── docs/               setup and maintenance guides
 ├── scripts/            new-Mac setup, app settings sync
@@ -153,8 +145,7 @@ secrets, and copy `mercury`, `uranus` or `saturn` as a starting point for your m
 ├── justfile                           commands: switch, check, update, sync, ...
 ├── .sops.yaml                         which keys can decrypt secrets/
 ├── secrets/
-│   ├── common.yaml                    secrets for every host
-│   └── saturn.yaml                    saturn only: Cloudflare token, CLIProxyAPI management key
+│   └── common.yaml                    secrets for every host
 ├── modules/
 │   ├── base/
 │   │   ├── shared.nix                 every host (required): owner and unfree options, sops, nix, fish
@@ -189,22 +180,20 @@ secrets, and copy `mercury`, `uranus` or `saturn` as a starting point for your m
 │   │       obsidian-mac.nix, openbot-mac.nix, orbstack.nix, rex.nix, slack-mac.nix,
 │   │       spotify-mac.nix, tablepro.nix, tailscale-app.nix, tinycast.nix, velja.nix, vorssaint.nix,
 │   │       vscode-mac.nix, xcode.nix, zed-mac.nix, zoom-mac.nix (Mac only)
-│   └── services/                      NixOS services, each at https://<name>.<domain>
+│   └── services/                      server services, each at https://<name>.<domain>
 │       ├── caddy.nix                  HTTPS reverse proxy on Tailscale; defines homeProxy.{domain,routes,pathRoutes}
 │       ├── media.nix                  `media` group and media.dataDir (/data)
 │       ├── jellyfin.nix, seerr.nix, sonarr.nix, radarr.nix, lidarr.nix, prowlarr.nix,
 │       │   flaresolverr.nix, bazarr.nix, qbittorrent.nix, slskd.nix, soularr.nix
 │       ├── homepage.nix, beszel.nix, beszel-agent.nix, scrutiny.nix
 │       ├── cliproxyapi.nix            API proxy for OpenAI, Claude, Gemini, Codex and Grok subscriptions
+│       ├── caddy-mac.nix              the same HTTPS proxy as a launchd daemon on a Mac (uranus)
+│       ├── cliproxyapi-mac.nix        the same API proxy as a launchd daemon on a Mac (uranus)
 │       ├── oh-my-cpa.nix              web console for CLIProxyAPI: request records, pricing, insights
 │       └── openbot.nix                OpenBot server container, used from the OpenBot apps (no web UI)
 ├── hosts/
 │   ├── mercury/default.nix            module list, hostname, state versions
-│   ├── uranus/default.nix             module list, hostname, SSH keys, state versions
-│   └── saturn/
-│       ├── default.nix                module list, GTX 1060 overrides, data disk mounts, secrets
-│       ├── hardware-configuration.nix generated with --no-filesystems
-│       └── disko.nix                  SSD partition layout
+│   └── uranus/default.nix             module list, hostname, SSH keys, state versions
 ├── docs/                              setup and maintenance guides
 ├── scripts/
 │   ├── mac-setup.sh                   bootstraps a new Mac
@@ -219,11 +208,8 @@ secrets, and copy `mercury`, `uranus` or `saturn` as a starting point for your m
 
 | Guide | Covers |
 |---|---|
-| [mercury](docs/mercury.md) | Setting up a new Mac, everyday commands, app settings, installing apps, permissions after updates, browse |
-| [uranus](docs/uranus.md) | Setting up the headless iOS Mac, staying awake, SSH and Screen Sharing, reboots |
-| [saturn](docs/saturn.md) | Hardware, everyday commands, services, storage, installing, NVIDIA, known issues |
-| [Media setup](docs/saturn-media-setup.md) | Setting up each media app in its web UI |
-| [Monitoring](docs/saturn-monitoring.md) | Homepage, Beszel and Scrutiny |
+| [mercury](docs/mercury.md) | Setting up a new Mac, everyday commands, app settings, installing apps, OpenBot, permissions after moving apps, browse |
+| [uranus](docs/uranus.md) | Setting up the headless iOS Mac, staying awake, SSH and Screen Sharing, CLIProxyAPI, reboots |
 | [Secrets](docs/secrets.md) | sops keys, secret files, editing secrets |
 | [Adding a host](docs/adding-a-host.md) | Adding a new machine |
 | [Using this yourself](docs/forking.md) | Forking the repo and setting it up for your own machines |

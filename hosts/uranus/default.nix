@@ -30,12 +30,16 @@
     ../../modules/apps/vorssaint.nix
     ../../modules/apps/vscode-mac.nix
     ../../modules/apps/xcode.nix
+    ../../modules/services/caddy-mac.nix
+    ../../modules/services/cliproxyapi-mac.nix
   ];
 
   networking.hostName = "uranus";
   networking.computerName = "uranus";
 
-  cliproxy.url = "https://cliproxy.${config.owner.homeDomain}";
+  homeProxy.domain = config.owner.homeDomain;
+  cliproxy.url = "https://cliproxy.${config.homeProxy.domain}";
+  cliproxyapi.settings.management.panel-github-repository = "https://github.com/anandrajaram21/Cli-Proxy-API-Management-Center";
 
   nixpkgs.hostPlatform = "aarch64-darwin";
 
@@ -47,8 +51,6 @@
   system.stateVersion = 7;
 
   home-manager.users.${config.owner.username} = {
-    programs.ssh.settings."saturn saturn.onca-minor.ts.net".HostName = "saturn";
-
     # Install release; never change.
     home.stateVersion = "26.11";
   };

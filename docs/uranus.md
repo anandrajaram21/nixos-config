@@ -4,10 +4,10 @@
 
 Apple Silicon MacBook running nix-darwin, used headless with the lid closed as
 a remote iOS development machine for T3 Code. It runs the T3 Code app, Xcode
-and the iOS Simulator, and is reached over SSH and Screen Sharing through
-Tailscale.
+and the iOS Simulator, and CLIProxyAPI for both Macs' coding agents. It's
+reached over SSH and Screen Sharing through Tailscale.
 
-**Contents:** [Setting up](#setting-up) · [Xcode](#xcode) · [Staying awake](#staying-awake) · [Reaching it](#reaching-it) · [After a reboot](#after-a-reboot) · [Everyday use](#everyday-use)
+**Contents:** [Setting up](#setting-up) · [Xcode](#xcode) · [Staying awake](#staying-awake) · [Reaching it](#reaching-it) · [CLIProxyAPI](#cliproxyapi) · [After a reboot](#after-a-reboot) · [Everyday use](#everyday-use)
 
 ## Setting up
 
@@ -20,8 +20,9 @@ guide, with these differences:
 - Sign in to 1Password, Tailscale, `gh`, Claude Code, OpenCode, Antigravity
   CLI (`agy`) and T3 Code (with T3 Connect). Grok Build isn't installed here.
 - Set up Xcode, see [Xcode](#xcode).
-- Sign in to OpenBot with the same account as mercury and saturn, and connect
-  its providers (see [OpenBot](saturn.md#openbot)).
+- Sign in to OpenBot with the same account as mercury, and connect its
+  providers (see [OpenBot](mercury.md#openbot)).
+- Sign CLIProxyAPI in to your AI subscriptions, see [CLIProxyAPI](#cliproxyapi).
 - In T3 Code, set the server exposure to network-accessible so other devices
   can reach it.
 - Velja isn't installed here, so choose the default browser (Ardia or
@@ -76,10 +77,57 @@ permission that Nix can't grant, so turn it on once: System Settings →
 General → Sharing → the (i) next to Remote Login → "Allow full disk access
 for remote users".
 
+## CLIProxyAPI
+
+[CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI) gives the coding
+agents on both Macs (Claude Code, Grok Build, T3 Code's usage limits) one API
+endpoint for several AI subscriptions (Claude, Codex, Gemini, Grok and
+others), and spreads requests across the accounts signed in to it. Both Macs
+reach it at `https://cliproxy.<domain>` (`<domain>` is `homeDomain` in
+`owner.nix`), only over Tailscale:
+
+```text
+tailnet device → cliproxy.<domain> → uranus's Tailscale IP:443 → Caddy → 127.0.0.1:8317
+```
+
+- `modules/services/cliproxyapi-mac.nix` runs CLIProxyAPI as a launchd daemon
+  on `127.0.0.1:8317`, as your user, so it starts at boot. Clients need
+  `cliproxyapi_api_key`; the management API and
+  `https://cliproxy.<domain>/management.html` need
+  `cliproxyapi_management_key`.
+- `modules/services/caddy-mac.nix` runs Caddy as a launchd daemon on ports 80
+  and 443. It serves `*.<domain>` with one wildcard certificate from a
+  Cloudflare DNS challenge (`cloudflare_api_token`, an "Edit zone DNS" token
+  for that zone only), and drops any request from outside the tailnet.
+- DNS: a Cloudflare `A` record points `*.home` at uranus's Tailscale IP
+  (`tailscale ip -4`), with proxying off (grey cloud). That address only
+  works inside the tailnet.
+
+All three secrets are in `secrets/common.yaml`. To check it works, from either
+Mac: `curl -I https://cliproxy.<domain>/v1/models` should answer `401` (no API
+key) with a valid certificate.
+
+The OAuth tokens for each account are files in `~/.cli-proxy-api`. Sign in an
+account on uranus with the matching flag, for example:
+
+```bash
+cliproxyapi -config ~/.cli-proxy-api/config.yaml -claude-login
+cliproxyapi -config ~/.cli-proxy-api/config.yaml -codex-device-login
+```
+
+`cliproxyapi -h` lists every provider. The config file is rewritten from the
+Nix settings and secrets each time the daemon starts, so change settings in
+the module (or `cliproxyapi.settings` in the host) rather than in the
+management page. The logs are `~/Library/Logs/cliproxyapi.log` and
+`~/Library/Logs/caddy.log`. To restart either:
+`sudo launchctl kickstart -k system/org.nixos.cliproxyapi` (or
+`org.nixos.caddy`).
+
 ## After a reboot
 
 Auto-login is off, so FileVault stays on. After a reboot, nobody is logged in:
-the Tailscale app, T3 Code and the simulator stay down until you log in. Log in
+the Tailscale app, T3 Code, the simulator and CLIProxyAPI stay down until you
+log in, so mercury's coding agents can't reach CLIProxyAPI until then. Log in
 at the machine, or over Screen Sharing from the same LAN (Tailscale isn't up
 yet).
 

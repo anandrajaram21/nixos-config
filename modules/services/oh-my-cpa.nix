@@ -1,4 +1,4 @@
-# Scope: Oh My CPA at omc.<domain>: web console for CLIProxyAPI with request records, pricing and insights; reads its usage stream and needs cliproxyapi.nix (NixOS) | Used by: saturn
+# Scope: Oh My CPA at omc.<domain>: web console for CLIProxyAPI with request records, pricing and insights; reads its usage stream and needs cliproxyapi.nix (NixOS) | Used by: none yet
 {
   config,
   lib,

@@ -1,4 +1,4 @@
-# Scope: Grok Build CLI, and its config merged into ~/.grok/config.toml on every switch; routes through cliproxy when cliproxy.url is set (every platform) | Used by: mercury, saturn
+# Scope: Grok Build CLI, and its config merged into ~/.grok/config.toml on every switch; routes through cliproxy when cliproxy.url is set (every platform) | Used by: mercury
 { config, pkgs, ... }:
 
 {

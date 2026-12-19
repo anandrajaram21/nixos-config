@@ -16,7 +16,7 @@ eval-all:
       done
     done
 
-# The host to build: this machine's hostname, unless given (just switch saturn)
+# The host to build: this machine's hostname, unless given (just switch uranus)
 host := `hostname -s`
 rebuild := if os() == "macos" { "darwin-rebuild" } else { "nixos-rebuild" }
 

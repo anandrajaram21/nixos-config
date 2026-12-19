@@ -1,4 +1,4 @@
-# Scope: OpenBot container: self-hosted server for the OpenBot agent workspace, used from its apps through openbot.run; no web UI or open port (NixOS) | Used by: saturn
+# Scope: OpenBot container: self-hosted server for the OpenBot agent workspace, used from its apps through openbot.run; no web UI or open port (NixOS) | Used by: none yet
 { pkgs, ... }:
 
 let

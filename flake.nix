@@ -1,4 +1,4 @@
-# Scope: Flake entry point | Wires hosts: mercury (nix-darwin), saturn (NixOS)
+# Scope: Flake entry point | Wires hosts: mercury and uranus (nix-darwin)
 {
   description = "Modular multi-host Nix config with flakes and Home Manager";
 
@@ -75,7 +75,7 @@
       ];
     in
     {
-      nixosConfigurations.saturn = mkNixos "saturn";
+      nixosConfigurations = { };
       darwinConfigurations.mercury = mkDarwin "mercury";
       darwinConfigurations.uranus = mkDarwin "uranus";
 

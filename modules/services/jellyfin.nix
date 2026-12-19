@@ -1,4 +1,4 @@
-# Scope: Jellyfin at jellyfin.<domain>, reading the library read-only (NixOS) | Used by: saturn
+# Scope: Jellyfin at jellyfin.<domain>, reading the library read-only (NixOS) | Used by: none yet
 { config, ... }:
 
 {

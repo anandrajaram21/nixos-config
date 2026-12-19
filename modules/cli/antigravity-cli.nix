@@ -1,4 +1,4 @@
-# Scope: Antigravity CLI (every platform) | Used by: mercury, saturn, uranus
+# Scope: Antigravity CLI (every platform) | Used by: mercury, uranus
 { lib, pkgs, ... }:
 
 let

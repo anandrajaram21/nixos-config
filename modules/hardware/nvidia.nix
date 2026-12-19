@@ -1,4 +1,4 @@
-# Scope: NVIDIA dGPU with PRIME offload (NixOS) | Used by: saturn
+# Scope: NVIDIA dGPU with PRIME offload (NixOS) | Used by: none yet
 { config, lib, ... }:
 
 {

@@ -1,4 +1,4 @@
-# Scope: media stack base: `media` group and the data tree path; the host mounts it (NixOS) | Used by: saturn
+# Scope: media stack base: `media` group and the data tree path; the host mounts it (NixOS) | Used by: none yet
 { lib, ... }:
 
 {

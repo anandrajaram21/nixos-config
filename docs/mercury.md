@@ -4,7 +4,7 @@
 
 Apple Silicon MacBook running nix-darwin, Homebrew and Home Manager.
 
-**Contents:** [Setting up a new Mac](#setting-up-a-new-mac) · [Everyday use](#everyday-use) · [App settings](#app-settings) · [Installing apps](#installing-apps) · [App permissions after updates](#app-permissions-after-updates) · [browse](#browse)
+**Contents:** [Setting up a new Mac](#setting-up-a-new-mac) · [Everyday use](#everyday-use) · [App settings](#app-settings) · [Installing apps](#installing-apps) · [OpenBot](#openbot) · [App permissions after updates](#app-permissions-after-updates) · [browse](#browse)
 
 ## Setting up a new Mac
 
@@ -44,14 +44,14 @@ After that, sign in to the apps:
 4. Claude Code, OpenCode, Grok Build, Antigravity CLI (`agy`) and T3 Code:
    sign in to each. In T3 Code, also sign in to T3 Connect, and enter the
    CLIProxyAPI management key (`cliproxyapi_management_key` in
-   `secrets/saturn.yaml`) for the cliproxy usage-limit source the switch adds.
+   `secrets/common.yaml`) for the cliproxy usage-limit source the switch adds.
+   CLIProxyAPI runs on uranus (see [CLIProxyAPI](uranus.md#cliproxyapi)).
    For the work account, run `claude-work auth login` (add `--sso` if your
    company uses it). It keeps its own config in `~/.claude-work`, separate
    from `claude`, and doesn't go through cliproxy
    (`modules/cli/claude-code-work.nix`).
-5. OpenBot: sign in with the same email as saturn's server, then connect the
-   providers (Claude, Codex, ...) for the Mac's own agents. See
-   [OpenBot](saturn.md#openbot).
+5. OpenBot: sign in, then connect the providers (Claude, Codex, ...) for the
+   Mac's own agents. See [OpenBot](#openbot).
 6. Other apps (Tinycast, Hex, Slack, Spotify, Zoom, Obsidian, OrbStack, ...):
    sign in or grant permissions when each one asks.
 7. Ardia is the browser. Velja is the system default and passes links on, so
@@ -131,9 +131,8 @@ CoreAudio UID, which differs between Macs.
   `allowedUnfreePackages` in their module. Before adding one, check that
   cache.nixos.org has it for `aarch64-darwin`.
 
-OpenBot is the one GUI app still built by Nix, because it has no cask
-(`openbot-mac.nix`). It lands in `/Applications/Nix Apps` and updates when
-its `version` is changed.
+OpenBot is the one GUI app still built by Nix, because it has no cask (see
+[OpenBot](#openbot)). It lands in `/Applications/Nix Apps`.
 
 The config is the full list of Homebrew packages. Each switch uninstalls any
 formula or cask that isn't in it, including ones installed by hand with
@@ -142,6 +141,16 @@ app's data in `~/Library`. It also tries to uninstall App Store apps that
 aren't listed (`masApps`); that step needs `sudo`, which the switch can't ask
 for, so it fails the switch instead of removing the app. Add App Store apps to
 a module as well.
+
+## OpenBot
+
+mercury and uranus run the [OpenBot](https://openbot.run) Mac app
+(`modules/apps/openbot-mac.nix`), signed in to the same account. Each runs its
+own agents on that Mac and lists the other as an extra server; agents,
+conversations and provider sign-ins aren't shared between them. It has no
+Homebrew cask, so Nix builds it from the official release and its updater is
+off. To upgrade, change `version` and `hash` in the module, and keep both Macs
+on the same version.
 
 ## App permissions after moving an app
 

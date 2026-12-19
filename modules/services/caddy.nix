@@ -1,4 +1,4 @@
-# Scope: Caddy: HTTPS on <name>.<homeProxy.domain> for private services, Tailscale only, wildcard cert via Cloudflare DNS (NixOS) | Used by: saturn
+# Scope: Caddy: HTTPS on <name>.<homeProxy.domain> for private services, Tailscale only, wildcard cert via Cloudflare DNS (NixOS) | Used by: none yet
 {
   config,
   lib,

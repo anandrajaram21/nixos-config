@@ -64,8 +64,6 @@
         run mkdir -p "$HOME/Life/Work" "$HOME/Life/Personal"
       '';
 
-      programs.ssh.settings."saturn saturn.onca-minor.ts.net".HostName = "saturn";
-
       # Install release; never change.
       home.stateVersion = "26.11";
     };

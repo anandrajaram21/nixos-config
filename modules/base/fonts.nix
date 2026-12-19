@@ -1,4 +1,4 @@
-# Scope: GeistMono Nerd Font (every platform) | Used by: mercury, saturn, uranus
+# Scope: GeistMono Nerd Font (every platform) | Used by: mercury, uranus
 { pkgs, ... }:
 
 {

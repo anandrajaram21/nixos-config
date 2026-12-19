@@ -28,7 +28,7 @@ modules/hardware/              drivers (nvidia.nix)
 modules/cli/                   terminal tools and their config, for every platform
 modules/apps/                  one module per app: installs it (nixpkgs, Homebrew cask, App Store) and configures it
 modules/mac/                   macOS settings for the primary user
-modules/services/              one module per server service (NixOS), served through Caddy
+modules/services/              one module per server service: NixOS ones served through Caddy, `-mac` ones as launchd daemons
 ```
 
 Rules:

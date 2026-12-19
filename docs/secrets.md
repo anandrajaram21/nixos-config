@@ -9,7 +9,7 @@ committed in `secrets/`. `.sops.yaml` lists the keys that can decrypt them:
   `~/Library/Application Support/sops/age/keys.txt` on each Mac. It's used to
   edit secrets, and Macs decrypt with it too. Keep a copy somewhere safe, such
   as a password manager; without it the secrets can't be edited.
-- One key per NixOS host (for example `saturn`), made from the host's SSH host
+- One key per NixOS host, made from the host's SSH host
   key. The host uses it to decrypt secrets into `/run/secrets/` at boot and
   on rebuild.
 
@@ -30,8 +30,8 @@ that set `cliproxy.url` or run CLIProxyAPI.
 |---|---|---|
 | `github_ssh_key` | `common.yaml` | GitHub SSH and commit signing |
 | `cliproxyapi_api_key` | `common.yaml` | CLIProxyAPI access key, used by the server and its clients |
-| `cloudflare_api_token` | `saturn.yaml` | Caddy's DNS challenge for `*.<homeDomain>` |
-| `cliproxyapi_management_key` | `saturn.yaml` | CLIProxyAPI's management API and `/management.html` |
+| `cliproxyapi_management_key` | `common.yaml` | CLIProxyAPI's management API and `/management.html` |
+| `cloudflare_api_token` | `common.yaml` | Caddy's DNS challenge for `*.<homeDomain>` |
 
 ## Editing secrets
 
