@@ -18,7 +18,7 @@ eval-all:
 
 # The host to build: this machine's hostname, unless given (just switch uranus)
 host := `hostname -s`
-rebuild := if os() == "macos" { "darwin-rebuild" } else { "nixos-rebuild" }
+rebuild := if os() == "macos" { "/run/current-system/sw/bin/darwin-rebuild" } else { "nixos-rebuild" }
 
 # Build a host without activating it
 build name=host:
