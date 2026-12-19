@@ -191,7 +191,12 @@ t3 connect link        # open the URL it prints on any device and enter the code
 ```
 
 `t3 update` updates it, `t3 service status` shows its health and log path,
-and `t3 connect status` shows whether T3 Connect is up. The `t3` command is in
+and `t3 connect status` shows whether T3 Connect is up.
+
+Don't run `t3 service protect`: it writes to `/etc/systemd`, which is
+read-only on NixOS. `t3code-server.nix` sets the same memory protection
+instead (memory reserved for your user session, and the out-of-memory killer
+picks agents before the T3 server, SSH or Tailscale). The `t3` command is in
 `~/.local/bin`, and threads and settings are in `~/.t3/userdata`.
 
 ## Storage
