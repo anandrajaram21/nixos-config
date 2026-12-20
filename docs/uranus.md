@@ -33,8 +33,8 @@ guide, with these differences:
 - Sign CLIProxyAPI in to your AI subscriptions, see [CLIProxyAPI](#cliproxyapi).
 - In T3 Code, set the server exposure to network-accessible so other devices
   can reach it.
-- Velja isn't installed here, so choose the default browser (Ardia or
-  Helium) in System Settings → Desktop & Dock → Default web browser.
+- Velja isn't installed here, so choose Helium as the default browser in
+  System Settings → Desktop & Dock → Default web browser.
 - Vorssaint and Tinycast need their one-time steps from
   [App settings](mercury.md#app-settings).
 

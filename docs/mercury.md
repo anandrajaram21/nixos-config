@@ -65,9 +65,9 @@ After that, sign in to the apps:
    Mac's own agents. See [OpenBot](#openbot).
 7. Other apps (Tinycast, Hex, Slack, Spotify, Zoom, Obsidian, OrbStack, ...):
    sign in or grant permissions when each one asks.
-8. Ardia is the browser. Velja is the system default and passes links on, so
-   open Velja's settings and pick Ardia as its browser
-   (`modules/apps/ardia-mac.nix`). Ardia updates itself.
+8. Helium is the browser. Velja is the system default and passes links on, so
+   open Velja's settings and pick Helium as its browser
+   (`modules/apps/helium-browser-mac.nix`).
 9. browse, which lets agents use Chrome, isn't managed by this repo. Install
    it by hand, see [browse](#browse).
 
@@ -122,11 +122,6 @@ Settings → Backup → Settings File is on, and only the app can turn it on. Af
 a fresh install, turn it on and choose Import, so the file the switch wrote
 applies. Quicklinks, snippets and notes aren't in the file; back them up with
 Settings → Backup.
-
-Ardia's GitHub Colorblind theme (`~/.config/ardia`) sets its accent, text and
-panel colours, but not the window colour, which Ardia keeps per space. Set it
-in Settings → Appearance: one colour, a muted dark blue near `#0D1117`, with
-no noise.
 
 InputLock's settings aren't managed. After a fresh install, pick the mic in its
 menu bar menu and turn on Launch at Login. The chosen device is stored by its
