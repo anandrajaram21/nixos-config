@@ -1,6 +1,5 @@
-# Scope: T3 Code settings, merged into its files on every switch. A Home Manager module that t3code-mac, t3code-server and t3code-linux add; hosts don't import it. Adds a cliproxy usage-limit source when cliproxy.url is set (every platform) | Used by: mercury, uranus
+# Scope: T3 Code settings through Home Manager's programs.t3code, merged into its files on every switch. A Home Manager module that t3code-mac, t3code-server and t3code-linux add; hosts don't import it. Adds a cliproxy usage-limit source when cliproxy.url is set (every platform) | Used by: mercury, uranus
 {
-  pkgs,
   lib,
   osConfig,
   ...
@@ -164,25 +163,12 @@ let
         enabled = true;
       };
     };
-
-  json = pkgs.formats.json { };
-  merge = file: settings: ''
-    f="$HOME/.t3/userdata/${file}"
-    if [[ ! -v DRY_RUN ]]; then
-      mkdir -p "$HOME/.t3/userdata"
-      if [[ -s "$f" ]]; then
-        tmp="$(mktemp "$f.XXXXXX")"
-        ${lib.getExe pkgs.jq} -s '.[0] * .[1]' "$f" ${json.generate file settings} > "$tmp" || { rm -f "$tmp"; exit 1; }
-        mv "$tmp" "$f"
-      else
-        install -m 600 ${json.generate file settings} "$f"
-      fi
-    fi
-  '';
 in
 {
-  home.activation.t3codeSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    ${merge "settings.json" managedServerSettings}
-    ${merge "client-settings.json" clientSettings}
-  '';
+  programs.t3code = {
+    enable = true;
+    package = null;
+    userSettings = managedServerSettings;
+    inherit clientSettings;
+  };
 }
