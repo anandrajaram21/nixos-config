@@ -173,6 +173,7 @@ secrets, and copy `mercury` or `uranus` as a starting point for your machines.
 │   │   ├── t3code-server.nix          headless NixOS: lets T3 Code's own server service run at boot
 │   │   ├── t3code-linux.nix           NixOS desktop: T3 Code AppImage (not used yet)
 │   │   ├── t3code-settings.nix        T3 Code settings, added by each of the three above
+│   │   ├── rex-themes.json            Rex's GitHub Colorblind themes, read by rex.nix
 │   │   └── 1password-mac.nix, ardia-mac.nix, betterdisplay.nix, ghostty-mac.nix,
 │   │       grok-bot.nix, helium-browser-mac.nix, hex.nix, inputlock.nix, local-mac.nix,
 │   │       obsidian-mac.nix, openbot-mac.nix, orbstack.nix, rex.nix, slack-mac.nix,

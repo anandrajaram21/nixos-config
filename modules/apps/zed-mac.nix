@@ -20,7 +20,7 @@ in
           "php"
           "phpcs"
           "nix"
-          "modus-themes"
+          "github-theme"
         ];
         userSettings = {
           vim_mode = true;
@@ -32,8 +32,8 @@ in
           buffer_font_size = 18;
           theme = {
             mode = "system";
-            light = "Modus Operandi Deuteranopia";
-            dark = "Modus Vivendi Deuteranopia";
+            light = "GitHub Light Colorblind";
+            dark = "GitHub Dark Colorblind";
           };
 
           languages = {

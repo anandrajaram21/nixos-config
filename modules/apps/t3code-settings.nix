@@ -7,6 +7,7 @@
 
 let
   serverSettings = {
+    defaultTheme = "github-dark-colorblind";
     idleCompaction = "onReturn";
     branchNamingMode = "semantic";
     defaultThreadEnvMode = "worktree";
@@ -150,6 +151,60 @@ let
     mathRenderingEnabled = false;
   };
 
+  githubDarkColorblind = {
+    version = 1;
+    name = "GitHub Dark Colorblind";
+    appearance = "dark";
+    canvas = "#0d1117";
+    accent = "#58a6ff";
+    colors = {
+      chrome = "#010409";
+      sidebar = "#010409";
+      surface = "#0d1117";
+      surfaceRaised = "#161b22";
+      surfaceOverlay = "#161b22";
+      text = "#e6edf3";
+      textMuted = "#8b949e";
+      border = "#30363d";
+      sidebarBorder = "#30363d";
+      input = "#30363d";
+      focus = "#1f6feb";
+      accentForeground = "#ffffff";
+      error = "#ec8e2c";
+      warning = "#d29922";
+      codeBackground = "#161b22";
+      codeForeground = "#e6edf3";
+      terminalBackground = "#0d1117";
+      terminalForeground = "#c9d1d9";
+      terminalCursor = "#58a6ff";
+      terminalSelection = "#264f78";
+    };
+    variants.light = {
+      canvas = "#ffffff";
+      chrome = "#f6f8fa";
+      sidebar = "#f6f8fa";
+      surface = "#ffffff";
+      surfaceRaised = "#f6f8fa";
+      surfaceOverlay = "#ffffff";
+      text = "#1f2328";
+      textMuted = "#656d76";
+      border = "#d0d7de";
+      sidebarBorder = "#d0d7de";
+      input = "#d0d7de";
+      focus = "#0969da";
+      accent = "#0969da";
+      accentForeground = "#ffffff";
+      error = "#bc4c00";
+      warning = "#9a6700";
+      codeBackground = "#f6f8fa";
+      codeForeground = "#1f2328";
+      terminalBackground = "#ffffff";
+      terminalForeground = "#1f2328";
+      terminalCursor = "#0969da";
+      terminalSelection = "#b6e3ff";
+    };
+  };
+
   cliproxyUrl = osConfig.cliproxy.url;
   cliproxyHost = lib.head (lib.splitString "/" (lib.last (lib.splitString "://" cliproxyUrl)));
   # managementKey is left out: the app keeps it in ~/.t3/userdata/secrets, and the merge preserves it.
@@ -170,5 +225,6 @@ in
     package = null;
     userSettings = managedServerSettings;
     inherit clientSettings;
+    themes.github-dark-colorblind = githubDarkColorblind;
   };
 }
