@@ -20,7 +20,6 @@
     ../../modules/apps/1password-mac.nix
     ../../modules/apps/ardia-mac.nix
     ../../modules/apps/betterdisplay.nix
-    ../../modules/apps/cmux.nix
     ../../modules/apps/ghostty-mac.nix
     ../../modules/apps/grok-bot.nix
     ../../modules/apps/helium-browser-mac.nix
