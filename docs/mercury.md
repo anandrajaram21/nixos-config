@@ -32,6 +32,8 @@ Not managed:
 
 - Tinycast: turn on Settings → Backup → Settings File and Import once.
 - InputLock: pick the mic and turn on Launch at Login.
+- Spaceman: grant Accessibility in its setup tour, then Arrange & start.
+  Don't run another window manager alongside it.
 
 ## Apps
 

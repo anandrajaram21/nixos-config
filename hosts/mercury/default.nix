@@ -30,6 +30,7 @@
     ../../modules/apps/orbstack.nix
     ../../modules/apps/rex.nix
     ../../modules/apps/slack-mac.nix
+    ../../modules/apps/spaceman.nix
     ../../modules/apps/spotify-mac.nix
     ../../modules/apps/t3code-mac.nix
     ../../modules/apps/tablepro.nix
