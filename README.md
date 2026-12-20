@@ -20,10 +20,10 @@
 
 ## Hosts
 
-| Host | Machine |
-|---|---|
-| **mercury** | M4 MacBook Air |
-| **uranus** | M1 MacBook Pro |
+| Host | Machine | Description |
+|---|---|---|
+| **mercury** | M4 MacBook Air | Main laptop |
+| **uranus** | M1 MacBook Pro | Home Mac server |
 
 Both run nix-darwin with Home Manager, Homebrew and
 [sops-nix](https://github.com/Mic92/sops-nix).
