@@ -34,6 +34,10 @@ ssh uranus
 open vnc://uranus   # for sign-ins and permission prompts
 ```
 
+If Remote Management is on (System Settings → General → Sharing), it
+decides who can use Screen Sharing. Activation grants the owner full access,
+but macOS only lets you turn Remote Management on or off by hand.
+
 Vorssaint keeps it awake with the lid closed. Auto-login is off, so after a
 reboot nothing runs until someone logs in (Screen Sharing over the LAN;
 Tailscale is down until then).
