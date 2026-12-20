@@ -29,7 +29,6 @@
     ../../modules/apps/vorssaint.nix
     ../../modules/apps/vscode-mac.nix
     ../../modules/apps/xcode.nix
-    ../../modules/apps/zen-browser-mac.nix
     ../../modules/services/caddy-mac.nix
     ../../modules/services/cliproxyapi-mac.nix
     ../../modules/services/oh-my-cpa-mac.nix

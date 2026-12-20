@@ -41,8 +41,8 @@ Every host uses Home Manager for user config and
 | **macOS** | Dock, trackpad, keyboard, menu bar and lock screen settings; wallpaper | mercury, uranus |
 | **Remote access** | macOS SSH and Screen Sharing | uranus |
 | **AI proxy** | CLIProxyAPI at `https://cliproxy.<domain>` through Caddy, over Tailscale only, used by the coding agents on both Macs, and its Oh My CPA console at `https://omc.<domain>` | uranus |
-| **Apps** | Helium, Zen, Ghostty, Rex, 1Password, Tinycast, OrbStack, OpenBot, VS Code, Zed, Obsidian, Slack, Spotify, Zoom and others | mercury |
-| **Apps** | T3 Code, Xcode, Ghostty, Rex, VS Code, 1Password, Tailscale, Helium, Zen, OrbStack, OpenBot, Tinycast, Vorssaint | uranus |
+| **Apps** | Helium, Ghostty, Rex, 1Password, Tinycast, OrbStack, OpenBot, VS Code, Zed, Obsidian, Slack, Spotify, Zoom and others | mercury |
+| **Apps** | T3 Code, Xcode, Ghostty, Rex, VS Code, 1Password, Tailscale, Helium, OrbStack, OpenBot, Tinycast, Vorssaint | uranus |
 
 ## How it's organised
 
@@ -179,7 +179,7 @@ secrets, and copy `mercury` or `uranus` as a starting point for your machines.
 │   │       grok-bot.nix, helium-browser-mac.nix, hex.nix, inputlock.nix, local-mac.nix,
 │   │       obsidian-mac.nix, openbot-mac.nix, orbstack.nix, rex.nix, slack-mac.nix,
 │   │       spotify-mac.nix, tablepro.nix, tailscale-app.nix, tinycast.nix, velja.nix, vorssaint.nix,
-│   │       vscode-mac.nix, xcode.nix, zed-mac.nix, zen-browser-mac.nix, zoom-mac.nix (Mac only)
+│   │       vscode-mac.nix, xcode.nix, zed-mac.nix, zoom-mac.nix (Mac only)
 │   └── services/                      server services, each at https://<name>.<domain>
 │       ├── caddy.nix                  HTTPS reverse proxy on Tailscale; defines homeProxy.{domain,routes,pathRoutes}
 │       ├── media.nix                  `media` group and media.dataDir (/data)

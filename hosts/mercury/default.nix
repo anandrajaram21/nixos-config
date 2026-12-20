@@ -40,7 +40,6 @@
     ../../modules/apps/vorssaint.nix
     ../../modules/apps/vscode-mac.nix
     ../../modules/apps/zed-mac.nix
-    ../../modules/apps/zen-browser-mac.nix
     ../../modules/apps/zoom-mac.nix
   ];
 
