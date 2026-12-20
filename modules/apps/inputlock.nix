@@ -1,4 +1,3 @@
-# Scope: InputLock, Homebrew cask from its own tap: keeps the sound input on the chosen mic (macOS) | Used by: mercury
 {
   homebrew.taps = [
     {

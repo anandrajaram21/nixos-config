@@ -1,4 +1,3 @@
-# Scope: Caddy as a launchd daemon: HTTPS on <name>.<homeProxy.domain> for private services, Tailscale clients only, wildcard cert via Cloudflare DNS; needs cloudflare_api_token (macOS) | Used by: uranus
 {
   config,
   lib,

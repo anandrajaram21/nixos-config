@@ -1,4 +1,3 @@
-# Scope: Tinycast launcher (Homebrew cask), with its settings merged into ~/.config/tinycast/settings.json on every switch (macOS) | Used by: mercury, uranus
 { config, pkgs, ... }:
 
 let

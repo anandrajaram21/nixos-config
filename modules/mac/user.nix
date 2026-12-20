@@ -1,4 +1,3 @@
-# Scope: User setup: pnpm home, sops and age, login message, passwordless darwin-rebuild (macOS) | Used by: mercury, uranus
 { config, pkgs, ... }:
 
 {

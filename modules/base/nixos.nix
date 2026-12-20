@@ -1,4 +1,3 @@
-# Scope: Base for any NixOS host, server or desktop: boot, Nix gc, user, Tailscale (NixOS) | Used by: none yet
 { config, pkgs, ... }:
 
 {
@@ -14,7 +13,6 @@
 
   zramSwap.enable = true;
 
-  # Lets prebuilt Linux binaries (e.g. Node from fnm) find a dynamic loader.
   programs.nix-ld.enable = true;
 
   networking.networkmanager.enable = true;

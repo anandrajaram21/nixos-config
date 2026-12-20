@@ -1,4 +1,3 @@
-# Scope: The person who owns these machines: user name, git identity, time zone, home domain | Used by: every host (via flake.nix)
 {
   owner = {
     username = "altf4";

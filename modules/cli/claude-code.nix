@@ -1,4 +1,3 @@
-# Scope: Claude Code CLI and its settings; routes through cliproxy when cliproxy.url is set (every platform) | Used by: mercury, uranus
 { config, pkgs, ... }:
 
 {

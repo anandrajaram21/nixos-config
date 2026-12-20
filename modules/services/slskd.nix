@@ -1,4 +1,3 @@
-# Scope: slskd container at slskd.<domain>: Soulseek client, configured in its web UI; port 50300 open for peers (NixOS) | Used by: none yet
 { config, ... }:
 
 let

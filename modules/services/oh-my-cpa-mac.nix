@@ -1,4 +1,3 @@
-# Scope: Oh My CPA as a launchd daemon at omc.<domain>: web console for CLIProxyAPI with request records, pricing and insights; reads its usage stream, data in ~/.oh-my-cpa, needs caddy-mac.nix and cliproxyapi-mac.nix (macOS) | Used by: uranus
 {
   config,
   lib,
@@ -31,7 +30,6 @@ let
     set -eu
     umask 077
     mkdir -p ${stateDir}
-    # The master key encrypts the database, so it is created once and kept next to it.
     if [ ! -s ${stateDir}/master-key ]; then
       ${pkgs.openssl}/bin/openssl rand -hex 32 > ${stateDir}/master-key
     fi

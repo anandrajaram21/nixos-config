@@ -1,4 +1,3 @@
-# Scope: fish, starship, zoxide, direnv, neovim as editor (every platform) | Used by: mercury, uranus
 { config, pkgs, ... }:
 
 {

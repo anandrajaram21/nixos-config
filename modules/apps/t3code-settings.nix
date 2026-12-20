@@ -1,4 +1,3 @@
-# Scope: T3 Code settings through Home Manager's programs.t3code, merged into its files on every switch. A Home Manager module that t3code-mac, t3code-server and t3code-linux add; hosts don't import it. Adds a cliproxy usage-limit source when cliproxy.url is set (every platform) | Used by: mercury, uranus
 {
   lib,
   osConfig,
@@ -207,7 +206,6 @@ let
 
   cliproxyUrl = osConfig.cliproxy.url;
   cliproxyHost = lib.head (lib.splitString "/" (lib.last (lib.splitString "://" cliproxyUrl)));
-  # managementKey is left out: the app keeps it in ~/.t3/userdata/secrets, and the merge preserves it.
   managedServerSettings =
     serverSettings
     // lib.optionalAttrs (cliproxyUrl != null) {

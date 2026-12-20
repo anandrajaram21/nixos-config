@@ -1,4 +1,3 @@
-# Scope: Separate Claude Code profile for the work account; `claude-work` runs Claude Code with ~/.claude-work and talks to Anthropic directly (no cliproxy, no plugins), settings merged into ~/.claude-work/settings.json on every switch. Sign in once per machine with `claude-work auth login` | Used by: mercury
 { config, ... }:
 
 {
@@ -37,7 +36,6 @@
     {
       home.packages = [ claudeWork ];
 
-      # Nix-managed keys win; anything Claude Code writes itself (e.g. via /config) is kept.
       home.activation.claudeCodeWorkSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         if [[ ! -v DRY_RUN ]]; then
           target="${configDir}/settings.json"

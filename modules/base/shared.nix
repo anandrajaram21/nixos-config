@@ -1,4 +1,3 @@
-# Scope: Settings every host needs: owner and unfree options, sops, Nix, fish (every platform) | Used by: mercury, uranus
 {
   config,
   lib,

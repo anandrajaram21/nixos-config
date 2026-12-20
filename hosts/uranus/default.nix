@@ -1,4 +1,3 @@
-# Scope: Host entry point (nix-darwin) | Host: uranus
 { config, ... }:
 
 {
@@ -47,11 +46,9 @@
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINrmz9lXsHdKIIsF7C8pPhASp26icrNWPudfVBOk2GTC saturn"
   ];
 
-  # Install release; never change.
   system.stateVersion = 7;
 
   home-manager.users.${config.owner.username} = {
-    # Install release; never change.
     home.stateVersion = "26.11";
   };
 }

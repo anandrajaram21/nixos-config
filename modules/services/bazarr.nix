@@ -1,4 +1,3 @@
-# Scope: Bazarr at bazarr.<domain>: subtitles for Sonarr and Radarr (NixOS) | Used by: none yet
 { config, ... }:
 
 {

@@ -1,4 +1,3 @@
-# Scope: Radarr at radarr.<domain>: movies, imported into the media tree (NixOS) | Used by: none yet
 { config, lib, ... }:
 
 {

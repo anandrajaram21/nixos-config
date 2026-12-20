@@ -1,5 +1,4 @@
 #!/bin/bash
-# Scope: fresh-Mac bootstrap (Homebrew, Nix, age key, first nix-darwin switch) | Used by: every Mac
 # Usage: ./scripts/mac-setup.sh [host]   (from a clone of this repo; host can be left out if the flake has one Mac)
 set -euo pipefail
 

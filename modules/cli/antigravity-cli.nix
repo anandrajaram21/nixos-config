@@ -1,11 +1,7 @@
-# Scope: Antigravity CLI (every platform) | Used by: mercury, uranus
 { lib, pkgs, ... }:
 
 let
-  # nixpkgs still ships 1.5.21; T3 Code needs `agy usage` (1.5.22+) to show
-  # limits. Sources come from
-  # https://storage.googleapis.com/antigravity-public/antigravity-cli/<version>/manifest.json
-  # The override turns itself off once nixpkgs reaches this version.
+  # Override until nixpkgs ships 1.5.22+ (`agy usage`).
   version = "1.5.24";
   base = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.24-5270640559783936";
   sources = {

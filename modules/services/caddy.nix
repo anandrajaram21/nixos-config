@@ -1,4 +1,3 @@
-# Scope: Caddy: HTTPS on <name>.<homeProxy.domain> for private services, Tailscale only, wildcard cert via Cloudflare DNS (NixOS) | Used by: none yet
 {
   config,
   lib,
@@ -79,13 +78,11 @@ in
       '';
     };
 
-    # The host declares sops.secrets.cloudflare_api_token (Zone > DNS > Edit, this zone only).
     sops.templates."caddy.env" = {
       content = "CF_API_TOKEN=${config.sops.placeholder.cloudflare_api_token}\n";
       owner = "caddy";
     };
 
-    # Restart on switch when the template or its encrypted secrets change.
     systemd.services.caddy.restartTriggers = [
       config.sops.templates."caddy.env".content
     ]

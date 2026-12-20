@@ -1,4 +1,3 @@
-# Scope: Zed editor (Homebrew cask; updates itself), with its settings merged into ~/.config/zed/settings.json on every switch (macOS) | Used by: mercury
 { config, ... }:
 
 let

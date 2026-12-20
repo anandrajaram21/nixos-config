@@ -1,4 +1,3 @@
-# Scope: CLI dev tools and language runtimes: Node via fnm, Python via uv, Bun, PHP, nixd (every platform) | Used by: mercury, uranus
 { config, pkgs, ... }:
 
 {

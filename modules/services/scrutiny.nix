@@ -1,4 +1,3 @@
-# Scope: Scrutiny at scrutiny.<domain>: SMART disk health and failure warnings; reads SMART only (NixOS) | Used by: none yet
 { config, ... }:
 
 {

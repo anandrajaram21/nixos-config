@@ -1,4 +1,3 @@
-# Scope: OrbStack (Homebrew cask; updates itself), with its shell init and SSH config (macOS) | Used by: mercury, uranus
 { config, ... }:
 
 {

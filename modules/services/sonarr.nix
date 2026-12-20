@@ -1,4 +1,3 @@
-# Scope: Sonarr at sonarr.<domain>: TV, imported into the media tree (NixOS) | Used by: none yet
 { config, lib, ... }:
 
 {

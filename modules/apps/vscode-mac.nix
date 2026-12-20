@@ -1,4 +1,3 @@
-# Scope: VS Code (Homebrew cask; updates itself), `code` on the default PATH (macOS) | Used by: mercury, uranus
 {
   homebrew.casks = [ "visual-studio-code" ];
 

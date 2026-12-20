@@ -1,4 +1,3 @@
-# Scope: SSH to every host with the server key from sops, no agent; GitHub keeps its own key from git.nix (every platform) | Used by: mercury, uranus
 { config, ... }:
 
 {

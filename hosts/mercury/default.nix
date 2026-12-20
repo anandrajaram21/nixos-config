@@ -1,4 +1,3 @@
-# Scope: Host entry point (nix-darwin) | Host: mercury
 { config, ... }:
 
 {
@@ -52,7 +51,6 @@
 
   system.defaults.screensaver.askForPasswordDelay = 14400;
 
-  # Install release; never change.
   system.stateVersion = 7;
 
   home-manager.users.${config.owner.username} =
@@ -62,7 +60,6 @@
         run mkdir -p "$HOME/Life/Work" "$HOME/Life/Personal"
       '';
 
-      # Install release; never change.
       home.stateVersion = "26.11";
     };
 }

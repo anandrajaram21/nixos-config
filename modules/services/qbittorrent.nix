@@ -1,4 +1,3 @@
-# Scope: qBittorrent at qbittorrent.<domain>; BitTorrent port 6881 open for peers (NixOS) | Used by: none yet
 { config, ... }:
 
 {

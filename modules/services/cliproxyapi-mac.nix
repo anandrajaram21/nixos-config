@@ -1,4 +1,3 @@
-# Scope: CLIProxyAPI as a launchd daemon at cliproxy.<domain> through caddy-mac.nix; OAuth tokens in ~/.cli-proxy-api, log in ~/Library/Logs/cliproxyapi.log; needs cliproxyapi_api_key and cliproxyapi_management_key (macOS) | Used by: uranus
 {
   config,
   lib,
@@ -58,7 +57,6 @@ in
     sops.secrets.cliproxyapi_api_key.owner = user;
     sops.secrets.cliproxyapi_management_key.owner = user;
 
-    # Lets `cliproxyapi -claude-login` and the other OAuth logins run from a shell.
     environment.systemPackages = [ pkgs.cliproxyapi ];
 
     launchd.daemons.cliproxyapi.serviceConfig = {
@@ -69,7 +67,6 @@ in
       ThrottleInterval = 10;
       StandardOutPath = log;
       StandardErrorPath = log;
-      # Restarts the daemon when the encrypted secrets change.
       EnvironmentVariables.SECRETS_HASH = builtins.hashFile "sha256" secrets.cliproxyapi_management_key.sopsFile;
     };
 

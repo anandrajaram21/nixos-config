@@ -1,4 +1,3 @@
-# Scope: Rex terminal with persistent sessions, Homebrew cask; updates itself, with its terminal font and GitHub Colorblind themes (rex-themes.json, imported from Ghostty's) set in its preferences on every switch (macOS) | Used by: mercury, uranus
 { config, ... }:
 
 {
@@ -14,7 +13,6 @@
         "Workspace.lightThemeID" = "custom-A68FF720-5987-40FD-9EE2-2AE41919B517";
       };
 
-      # Rex keeps custom themes as JSON in a data value, which defaults import can't write; themes made in the app are kept.
       home.activation.rexThemes = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         if [[ ! -v DRY_RUN ]]; then
           current=$(/usr/bin/defaults export com.superlogical.rex - \

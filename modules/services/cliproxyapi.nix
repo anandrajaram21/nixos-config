@@ -1,4 +1,3 @@
-# Scope: CLIProxyAPI at cliproxy.<domain>: OpenAI/Claude/Gemini/Codex/Grok API proxy for OAuth subscriptions; needs cliproxyapi_api_key and cliproxyapi_management_key secrets (NixOS) | Used by: none yet
 { config, lib, ... }:
 
 let
@@ -39,7 +38,6 @@ in
     };
   };
 
-  # Restart on switch when either encrypted secrets file changes.
   systemd.services.cliproxyapi.restartTriggers =
     map (s: builtins.hashFile "sha256" config.sops.secrets.${s}.sopsFile)
       [
@@ -47,7 +45,6 @@ in
         "cliproxyapi_management_key"
       ];
 
-  # Expose the CLI on PATH for headless OAuth logins (`sudo -u cliproxyapi cliproxyapi ...`).
   environment.systemPackages = [ config.services.cliproxyapi.package ];
 
   homeProxy.routes.cliproxy = config.services.cliproxyapi.settings.server.port;

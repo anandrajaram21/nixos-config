@@ -1,4 +1,3 @@
-# Scope: wpf, local WordPress sites with native PHP and MySQL (every platform) | Used by: mercury
 { inputs, pkgs, ... }:
 
 {

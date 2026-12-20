@@ -1,4 +1,3 @@
-# Scope: Remote Login (SSH) and Screen Sharing turned on (macOS) | Used by: uranus
 {
   services.openssh.enable = true;
 

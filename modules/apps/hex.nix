@@ -1,4 +1,3 @@
-# Scope: Hex (Homebrew cask), with its settings merged into settings.json on every switch (macOS) | Used by: mercury
 {
   config,
   pkgs,

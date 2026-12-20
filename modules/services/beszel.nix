@@ -1,4 +1,3 @@
-# Scope: Beszel hub at beszel.<domain>: CPU, memory, disk, network, GPU and container history and alerts for every agent (NixOS) | Used by: none yet
 { config, ... }:
 
 {

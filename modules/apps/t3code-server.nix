@@ -1,4 +1,3 @@
-# Scope: T3 Code server, installed and updated by T3's own installer as a user service; lets it run at boot, sets what `t3 service protect` would (it can't write /etc on NixOS), and its settings (NixOS) | Used by: none yet
 { config, lib, ... }:
 
 let

@@ -1,4 +1,3 @@
-# Scope: T3 Code desktop app (official prebuilt AppImage with T3 Connect) and its settings (NixOS) | Used by: none yet
 { config, pkgs, ... }:
 
 let

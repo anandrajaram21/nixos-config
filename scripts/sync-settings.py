@@ -38,11 +38,6 @@ def vorssaint_export():
             return plistlib.load(f)["settings"]
 
 
-# module: file under modules/apps that holds the settings; imported_by: modules
-# a host imports to get them; installed: path that exists only when
-# the app is installed; quit: (process pattern, bundle id) to quit
-# first so the app has flushed its settings; sources: (attrset name, reader);
-# ignore: dotted keys that are app state, not preferences.
 APPS = {
     "t3code": {
         "module": "t3code-settings.nix",

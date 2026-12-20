@@ -1,4 +1,3 @@
-# Scope: Flake entry point | Wires hosts: mercury and uranus (nix-darwin)
 {
   description = "Modular multi-host Nix config with flakes and Home Manager";
 

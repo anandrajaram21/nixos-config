@@ -1,4 +1,3 @@
-# Scope: NVIDIA dGPU with PRIME offload (NixOS) | Used by: none yet
 { config, lib, ... }:
 
 {
@@ -13,7 +12,6 @@
 
   hardware.graphics.enable = true;
 
-  # open/package defaults suit Turing+; hosts set prime.{intel,nvidia}BusId and override for older GPUs.
   hardware.nvidia = {
     open = lib.mkDefault true;
     package = lib.mkDefault config.boot.kernelPackages.nvidiaPackages.stable;

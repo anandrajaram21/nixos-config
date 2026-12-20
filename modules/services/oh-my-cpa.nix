@@ -1,4 +1,3 @@
-# Scope: Oh My CPA at omc.<domain>: web console for CLIProxyAPI with request records, pricing and insights; reads its usage stream and needs cliproxyapi.nix (NixOS) | Used by: none yet
 {
   config,
   lib,
@@ -27,7 +26,6 @@ let
   };
   start = pkgs.writeShellScript "oh-my-cpa-start" ''
     set -eu
-    # The master key encrypts the database, so it is created once and kept next to it.
     if [ ! -s ${stateDir}/master-key ]; then
       (umask 077; ${pkgs.openssl}/bin/openssl rand -hex 32 > ${stateDir}/master-key)
     fi
