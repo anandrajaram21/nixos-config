@@ -35,9 +35,8 @@ The script skips steps that are already done, so it's safe to run again. It:
 
 After that, sign in to the apps:
 
-1. 1Password: sign in, then turn on Settings → Developer → Use the SSH agent.
-   SSH to every host except GitHub goes through it
-   (`modules/apps/1password-mac.nix`).
+1. 1Password: sign in. SSH doesn't use its agent: GitHub and every other
+   host use keys from sops (`modules/cli/git.nix`, `modules/cli/ssh.nix`).
 2. Tailscale: open the app and log in.
 3. GitHub CLI: run `gh auth login`. Git already works over SSH with the sops
    key, but `gh` needs its own token.

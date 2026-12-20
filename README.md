@@ -157,6 +157,7 @@ secrets, and copy `mercury` or `uranus` as a starting point for your machines.
 │   ├── cli/                           every host
 │   │   ├── shell.nix                  fish, starship, zoxide, direnv, eza, neovim
 │   │   ├── git.nix                    git, gh, SSH signing, GitHub SSH key
+│   │   ├── ssh.nix                    SSH to every other host with the server key from sops
 │   │   ├── dev.nix                    CLI tools, Node, Python, Bun, pnpm, PHP
 │   │   ├── claude-code.nix            Claude Code and its settings
 │   │   ├── claude-code-work.nix       `claude-work`, a separate Claude Code profile for a work account (mercury)

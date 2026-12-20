@@ -74,7 +74,9 @@ Make the keys outside the repo, so they can't be committed by accident.
    ```
 
    `common.yaml` needs `github_ssh_key` (the private key from step 2, as a
-   multi-line value). If you use CLIProxyAPI, it also needs
+   multi-line value), and `server_ssh_key`, the private key you SSH to your
+   other hosts with (make one the same way; its `.pub` goes in each server's
+   `authorizedKeys`). If you use CLIProxyAPI, it also needs
    `cliproxyapi_api_key` and `cliproxyapi_management_key`, and
    `cloudflare_api_token` for its domain (see
    [CLIProxyAPI](uranus.md#cliproxyapi)).

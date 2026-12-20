@@ -23,12 +23,14 @@ Secrets are split by which hosts need them:
 Common secrets are declared in `modules/base/shared.nix`. A secret only one
 host uses is declared in `hosts/<host>/default.nix` with
 `sopsFile = ../../secrets/<host>.yaml;`. A host only needs the secrets it
-declares: `github_ssh_key` on every host, `cliproxyapi_api_key` only on hosts
+declares: `github_ssh_key` on every host, `server_ssh_key` on hosts that import
+`cli/ssh.nix`, `cliproxyapi_api_key` only on hosts
 that set `cliproxy.url` or run CLIProxyAPI.
 
 | Secret | File | Used for |
 |---|---|---|
 | `github_ssh_key` | `common.yaml` | GitHub SSH and commit signing |
+| `server_ssh_key` | `common.yaml` | SSH to every other host, such as uranus |
 | `cliproxyapi_api_key` | `common.yaml` | CLIProxyAPI access key, used by the server and its clients |
 | `cliproxyapi_management_key` | `common.yaml` | CLIProxyAPI's management API and `/management.html` |
 | `cloudflare_api_token` | `common.yaml` | Caddy's DNS challenge for `*.<homeDomain>` |

@@ -63,8 +63,8 @@ answering after the lid is shut, check that Vorssaint is running.
 ## Reaching it
 
 `modules/mac/remote-access.nix` turns on Remote Login (SSH) and Screen
-Sharing. SSH accepts the "saturn SSH Key" from 1Password, which mercury offers
-through the 1Password agent:
+Sharing. SSH accepts the server key, which mercury reads from sops
+(`server_ssh_key`, see `modules/cli/ssh.nix`):
 
 ```bash
 ssh uranus                 # over Tailscale

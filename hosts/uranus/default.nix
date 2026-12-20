@@ -8,6 +8,7 @@
     ../../modules/base/darwin.nix
     ../../modules/cli/shell.nix
     ../../modules/cli/git.nix
+    ../../modules/cli/ssh.nix
     ../../modules/cli/dev.nix
     ../../modules/cli/claude-code.nix
     ../../modules/cli/opencode.nix
