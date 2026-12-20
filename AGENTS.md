@@ -69,3 +69,5 @@ On the host itself, also run `just build`. For a pure refactor,
 - Small, focused commits with a body explaining why.
 - On remote hosts: `sudo` needs a password, the login shell is fish (wrap
   POSIX snippets in `bash -c`), and long jobs run under `systemd-run`.
+- On Macs, `darwin-rebuild` runs under `sudo` without a password
+  (`modules/mac/user.nix`), so `just switch` doesn't need one when asked.
