@@ -93,8 +93,8 @@ let
     diffLayout = "stacked";
     environmentIdentificationMode = "artwork";
     glassOpacity = 80;
-    fontSizeInterface = 16;
-    fontSizePrompt = 14;
+    fontSizeInterface = 18;
+    fontSizePrompt = 18;
     fontSizeCode = 18;
     fontSizeTerminal = 18;
     fontFamilyCode = "GeistMono NFM";

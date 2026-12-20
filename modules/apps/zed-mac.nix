@@ -28,7 +28,8 @@ in
           base_keymap = "VSCode";
 
           buffer_font_family = "GeistMono NFM";
-          ui_font_size = 16;
+          ui_font_size = 18;
+          buffer_font_size = 18;
           theme = {
             mode = "system";
             light = "Modus Operandi Deuteranopia";
