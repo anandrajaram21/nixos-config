@@ -1,6 +1,6 @@
 # mercury
 
-Apple Silicon MacBook, nix-darwin.
+M4 MacBook Air, nix-darwin.
 
 ## New Mac setup
 

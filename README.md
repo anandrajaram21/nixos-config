@@ -22,8 +22,8 @@
 
 | Host | Machine |
 |---|---|
-| **mercury** | Apple Silicon MacBook |
-| **uranus** | Apple Silicon MacBook |
+| **mercury** | M4 MacBook Air |
+| **uranus** | M1 MacBook Pro |
 
 Both run nix-darwin with Home Manager, Homebrew and
 [sops-nix](https://github.com/Mic92/sops-nix).

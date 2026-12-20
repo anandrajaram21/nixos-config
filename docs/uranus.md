@@ -1,6 +1,6 @@
 # uranus
 
-Apple Silicon MacBook, nix-darwin, run headless with the lid closed. Runs T3
+M1 MacBook Pro, nix-darwin, run headless with the lid closed. Runs T3
 Code, Xcode and the iOS Simulator for remote iOS builds, and CLIProxyAPI for
 both Macs. Reached over Tailscale.
 
