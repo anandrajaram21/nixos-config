@@ -1,4 +1,4 @@
-# Scope: CLI dev tools and language runtimes: Node via fnm, Python via uv, Bun, PHP (every platform) | Used by: mercury, uranus
+# Scope: CLI dev tools and language runtimes: Node via fnm, Python via uv, Bun, PHP, nixd (every platform) | Used by: mercury, uranus
 { config, pkgs, ... }:
 
 {
@@ -16,6 +16,7 @@
     uv
     php
     phpPackages.composer
+    nixd
   ];
 
   home-manager.users.${config.owner.username} =

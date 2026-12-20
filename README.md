@@ -83,9 +83,9 @@ Every host uses Home Manager for user config and
   NixOS fails to evaluate.
 - **Homebrew is managed in full.** Each switch on a Mac uninstalls any formula
   or cask that isn't in the config, including ones installed by hand.
-- **App settings are overwritten.** T3 Code, Hex, Tinycast and Vorssaint
+- **App settings are overwritten.** T3 Code, Hex, Tinycast, Vorssaint and Zed
   settings in the repo are written over the app's own on every switch. Run `just sync` first
-  to keep changes made in the app.
+  to keep changes made in the app (Zed isn't synced; edit `zed-mac.nix` instead).
 - **Coding agents run without asking.** Claude Code is set to bypass its
   permission prompts and OpenCode allows every action, so both run commands
   and edit files without confirmation. Change their modules in `modules/cli/`
