@@ -123,6 +123,11 @@ a fresh install, turn it on and choose Import, so the file the switch wrote
 applies. Quicklinks, snippets and notes aren't in the file; back them up with
 Settings → Backup.
 
+Ardia's GitHub Colorblind theme (`~/.config/ardia`) sets its accent, text and
+panel colours, but not the window colour, which Ardia keeps per space. Set it
+in Settings → Appearance: one colour, a muted dark blue near `#0D1117`, with
+no noise.
+
 InputLock's settings aren't managed. After a fresh install, pick the mic in its
 menu bar menu and turn on Launch at Login. The chosen device is stored by its
 CoreAudio UID, which differs between Macs.
