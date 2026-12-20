@@ -17,7 +17,7 @@ M4 MacBook Air, nix-darwin.
    - Paste the CLIProxy management key under Settings → Usage limits:
      `sops -d --extract '["cliproxyapi_management_key"]' secrets/common.yaml | pbcopy`
    - Set server exposure to network-accessible if other devices need it.
-5. In Velja, pick Helium as the browser.
+5. In Velja, pick Ardia as the browser.
 6. `wpf setup --autostart` for local WordPress sites.
 7. [browse](https://opencode.ai/browse) is installed by hand:
    `curl -fsSL https://opencode.ai/browse/install | bash`.
@@ -32,6 +32,8 @@ Not managed:
 
 - Tinycast: turn on Settings → Backup → Settings File and Import once.
 - InputLock: pick the mic and turn on Launch at Login.
+- Ardia: the theme leaves the window colour, which is per space; set it in
+  Settings → Appearance to one muted dark blue near `#0D1117`, no noise.
 - Spaceman: grant Accessibility in its setup tour, then Arrange & start.
   Don't run another window manager alongside it.
 
