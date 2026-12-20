@@ -20,6 +20,7 @@ in
           "phpcs"
           "nix"
           "github-theme"
+          "material-icon-theme"
         ];
         userSettings = {
           vim_mode = true;
@@ -34,6 +35,7 @@ in
             light = "GitHub Light Colorblind";
             dark = "GitHub Dark Colorblind";
           };
+          icon_theme = "Material Icon Theme";
 
           languages = {
             PHP = {
