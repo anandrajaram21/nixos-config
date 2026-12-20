@@ -20,10 +20,10 @@
 
 ## Hosts
 
-| Host | Machine | Role |
-|---|---|---|
-| **mercury** | Apple Silicon MacBook | Daily driver |
-| **uranus** | Apple Silicon MacBook, lid closed | Remote iOS builds for T3 Code, CLIProxyAPI |
+| Host | Machine |
+|---|---|
+| **mercury** | Apple Silicon MacBook |
+| **uranus** | Apple Silicon MacBook |
 
 Both run nix-darwin with Home Manager, Homebrew and
 [sops-nix](https://github.com/Mic92/sops-nix).
@@ -36,7 +36,7 @@ Both run nix-darwin with Home Manager, Homebrew and
 | **Dev** | git, gh, Node, Python, Bun, pnpm, PHP |
 | **Coding agents** | Claude Code, OpenCode, Antigravity CLI, T3 Code |
 | **macOS** | Dock, trackpad, keyboard, menu bar, wallpaper |
-| **AI proxy** | CLIProxyAPI and Oh My CPA on uranus, over Tailscale |
+| **AI proxy** | CLIProxyAPI and Oh My CPA, over Tailscale |
 | **Apps** | Helium, Ghostty, Rex, 1Password, VS Code, Zed, OrbStack, OpenBot and others |
 
 ## Commands
