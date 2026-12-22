@@ -50,7 +50,7 @@
         enable = true;
         mutableSettings = true;
         settings = {
-          model = "claude-opus-5-5";
+          model = "claude-opus-5-6";
           effortLevel = "medium";
           permissions.defaultMode = "bypassPermissions";
           skipDangerousModePermissionPrompt = true;

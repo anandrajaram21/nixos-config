@@ -18,7 +18,7 @@
 
       settingsFile = (pkgs.formats.json { }).generate "claude-work-settings.json" {
         "$schema" = "https://json.schemastore.org/claude-code-settings.json";
-        model = "claude-opus-5-5";
+        model = "claude-opus-5-6";
         effortLevel = "medium";
         permissions.defaultMode = "bypassPermissions";
         skipDangerousModePermissionPrompt = true;
