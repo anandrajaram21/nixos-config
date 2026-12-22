@@ -37,7 +37,7 @@ Both run nix-darwin with Home Manager, Homebrew and
 | **Coding agents** | Claude Code, OpenCode, Antigravity CLI, T3 Code |
 | **macOS** | Dock, trackpad, keyboard, menu bar, wallpaper |
 | **AI proxy** | CLIProxyAPI and Oh My CPA, over Tailscale |
-| **Apps** | Helium, Ghostty, Rex, 1Password, VS Code, Zed, OrbStack, OpenBot and others |
+| **Apps** | Helium, Ghostty, Rex, 1Password, VS Code, Zed, Delta, OrbStack, OpenBot and others |
 
 ## Commands
 
