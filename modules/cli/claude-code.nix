@@ -4,6 +4,31 @@
   environment.systemPackages = [ pkgs.claude-code ];
   allowedUnfreePackages = [ "claude-code" ];
 
+  # Newer than the locked nixpkgs; ignored once nixpkgs catches up. Checksums: downloads.claude.ai/claude-code-releases/<version>/manifest.zst.json
+  nixpkgs.overlays = [
+    (_: prev: {
+      claude-code =
+        if prev.lib.versionOlder prev.claude-code.version "2.1.355" then
+          prev.claude-code.override {
+            manifest = {
+              version = "2.1.355";
+              platforms = {
+                darwin-arm64 = {
+                  binary = "claude.zst";
+                  checksum = "ab57703c66f6da53767aba34309ba69dea142dcc1a39bd4845878ec6db94b026";
+                };
+                linux-x64 = {
+                  binary = "claude.zst";
+                  checksum = "e0e4c62c5d9c9ae6b8c66104ab3dedca89d8b702fddd21a219a44e4a57a18426";
+                };
+              };
+            };
+          }
+        else
+          prev.claude-code;
+    })
+  ];
+
   home-manager.users.${config.owner.username} =
     {
       lib,
