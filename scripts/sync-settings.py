@@ -82,11 +82,11 @@ def host_imports():
 def quit_app(pattern, bundle_id):
     running = lambda: subprocess.run(["pgrep", "-f", pattern], capture_output=True).returncode == 0
     if not running():
-        return
+        return False
     subprocess.run(["osascript", "-e", f'tell application id "{bundle_id}" to quit'], check=True)
     for _ in range(20):
         if not running():
-            return
+            return True
         time.sleep(0.5)
     sys.exit(f"{bundle_id} didn't quit")
 
@@ -205,21 +205,25 @@ def main():
         if not os.path.exists(os.path.expanduser(app["installed"])):
             print(f"{n}: skipped, not installed ({app['installed']} not found)")
             continue
-        if "quit" in app:
-            quit_app(*app["quit"])
         module = os.path.join(REPO, "modules", "apps", app["module"])
         with open(module) as f:
             lines = f.read().split("\n")
         changed, unmanaged, missing = [], [], None
-        for attr, read in app["sources"]:
-            try:
-                current = read()
-            except FileNotFoundError as e:
-                missing = e.filename
-                break
-            lines, c, u = sync_attrset(lines, attr, current, app.get("ignore", set()))
-            changed += c
-            unmanaged += u
+        was_running = "quit" in app and quit_app(*app["quit"])
+        try:
+            for attr, read in app["sources"]:
+                try:
+                    current = read()
+                except FileNotFoundError as e:
+                    missing = e.filename
+                    break
+                lines, c, u = sync_attrset(lines, attr, current, app.get("ignore", set()))
+                changed += c
+                unmanaged += u
+        finally:
+            # Vorssaint keeps uranus awake; left closed, the Mac goes to sleep.
+            if was_running:
+                subprocess.run(["open", "-g", "-b", app["quit"][1]], check=True)
         if missing:
             print(f"{n}: skipped, {missing} not found")
             continue
