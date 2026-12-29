@@ -17,6 +17,7 @@
     ../../modules/mac/wallpaper.nix
     ../../modules/mac/remote-access.nix
     ../../modules/apps/1password-mac.nix
+    ../../modules/apps/cua-driver-mac.nix
     ../../modules/apps/ghostty-mac.nix
     ../../modules/apps/helium-browser-mac.nix
     ../../modules/apps/openbot-mac.nix

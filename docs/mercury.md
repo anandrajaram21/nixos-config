@@ -21,6 +21,8 @@ M4 MacBook Air, nix-darwin.
 6. `wpf setup --autostart` for local WordPress sites.
 7. [browse](https://opencode.ai/browse) is installed by hand:
    `curl -fsSL https://opencode.ai/browse/install | bash`.
+8. Run `cua-driver permissions grant` and turn on Accessibility and Screen
+   Recording for CuaDriver.
 
 ## App settings
 

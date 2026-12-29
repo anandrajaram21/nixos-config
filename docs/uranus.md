@@ -14,6 +14,8 @@ Follow [mercury's setup](mercury.md#new-mac-setup) with
   `~/.t3/userdata/providers/antigravity/*/antigravity-acp/antigravity-oauth-token`
   from mercury.
 - Pick Helium as the default browser in System Settings (no Velja here).
+- Run `cua-driver permissions grant` from Screen Sharing, not SSH, so you can
+  answer its prompts.
 - Set up Xcode:
 
   ```bash
