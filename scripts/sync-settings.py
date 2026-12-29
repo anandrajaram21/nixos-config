@@ -47,7 +47,7 @@ APPS = {
             ("serverSettings", read_json(".t3/userdata/settings.json")),
             ("clientSettings", read_json(".t3/userdata/client-settings.json")),
         ],
-        "ignore": {"usageLimitSources"},
+        "ignore": {"mcpServers", "usageLimitSources"},
     },
     "hex": {
         "module": "hex.nix",

@@ -56,8 +56,28 @@
   system.stateVersion = 7;
 
   home-manager.users.${config.owner.username} =
-    { lib, ... }:
+    { config, lib, ... }:
     {
+      programs.t3code.userSettings.mcpServers = {
+        browse = {
+          enabled = true;
+          transport = {
+            type = "stdio";
+            command = "${config.home.homeDirectory}/.local/bin/browse";
+            args = [ "mcp" ];
+            env = [ ];
+          };
+        };
+        cloudflare = {
+          enabled = true;
+          transport = {
+            type = "http";
+            url = "https://mcp.cloudflare.com/mcp";
+            headers = [ ];
+          };
+        };
+      };
+
       home.activation.lifeDirs = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         run mkdir -p "$HOME/Life/Work" "$HOME/Life/Personal"
       '';

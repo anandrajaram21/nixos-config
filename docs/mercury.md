@@ -30,6 +30,11 @@ T3 Code, Hex, Tinycast and Vorssaint settings live in `modules/apps/` and
 are written on every switch. Run `just sync` (or `just sync <app>`) to pull
 in changes made in the app. Quit Hex before switching.
 
+T3's MCP servers are set next to what they run (`wpf.nix`,
+`cua-driver-mac.nix`, the host file) and `just sync` skips them. A switch only
+adds or updates them: to remove one, delete it in T3 too. OAuth sign-ins such
+as Cloudflare's are done in T3.
+
 Not managed:
 
 - Tinycast: turn on Settings → Backup → Settings File and Import once.
