@@ -29,4 +29,15 @@ in
 {
   environment.systemPackages = [ openbot ];
   allowedUnfreePackages = [ "openbot" ];
+
+  # OpenBot ignores agy on PATH and only reads this variable at launch.
+  launchd.user.agents.openbot-env.serviceConfig = {
+    ProgramArguments = [
+      "/bin/launchctl"
+      "setenv"
+      "OPENBOT_ANTIGRAVITY_PATH"
+      "/run/current-system/sw/bin/agy"
+    ];
+    RunAtLoad = true;
+  };
 }

@@ -45,6 +45,7 @@ Not managed:
   hand.
 - OpenBot is built by Nix (no cask). Upgrade by changing `version` and
   `hash` in `openbot-mac.nix`; keep both Macs on the same version.
+  Gemini in it uses the Nix `agy`; sign in under Server settings → Providers.
 - An app that moves from `/Applications/Nix Apps` to a cask needs its
   privacy permissions granted again
   (`tccutil reset All <bundle id>` if a stale entry lingers).
