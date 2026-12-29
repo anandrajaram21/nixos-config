@@ -208,6 +208,16 @@ let
   cliproxyHost = lib.head (lib.splitString "/" (lib.last (lib.splitString "://" cliproxyUrl)));
   managedServerSettings =
     serverSettings
+    // {
+      mcpServers.cloudflare = {
+        enabled = true;
+        transport = {
+          type = "http";
+          url = "https://mcp.cloudflare.com/mcp";
+          headers = [ ];
+        };
+      };
+    }
     // lib.optionalAttrs (cliproxyUrl != null) {
       usageLimitSources."cliproxy-${cliproxyHost}" = {
         kind = "cliproxy";

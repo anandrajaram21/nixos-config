@@ -68,14 +68,6 @@
             env = [ ];
           };
         };
-        cloudflare = {
-          enabled = true;
-          transport = {
-            type = "http";
-            url = "https://mcp.cloudflare.com/mcp";
-            headers = [ ];
-          };
-        };
       };
 
       home.activation.lifeDirs = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
