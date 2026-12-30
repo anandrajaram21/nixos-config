@@ -8,18 +8,18 @@
   nixpkgs.overlays = [
     (_: prev: {
       claude-code =
-        if prev.lib.versionOlder prev.claude-code.version "2.1.355" then
+        if prev.lib.versionOlder prev.claude-code.version "2.1.358" then
           prev.claude-code.override {
             manifest = {
-              version = "2.1.355";
+              version = "2.1.358";
               platforms = {
                 darwin-arm64 = {
                   binary = "claude.zst";
-                  checksum = "ab57703c66f6da53767aba34309ba69dea142dcc1a39bd4845878ec6db94b026";
+                  checksum = "10d701d71c8f1905ae74e59ce61f726a2a2e728f4759c0d3d8e700e15ea6d817";
                 };
                 linux-x64 = {
                   binary = "claude.zst";
-                  checksum = "e0e4c62c5d9c9ae6b8c66104ab3dedca89d8b702fddd21a219a44e4a57a18426";
+                  checksum = "b6c7bb2d1f4e027908d26d995486368c4e28b394a9f2534d3dadfbc1660b3612";
                 };
               };
             };

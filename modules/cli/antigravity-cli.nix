@@ -1,34 +1,26 @@
 { lib, pkgs, ... }:
 
 let
-  # Override until nixpkgs ships 1.5.22+ (`agy usage`).
-  version = "1.5.24";
-  base = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.24-5270640559783936";
+  # Newer than the locked nixpkgs; ignored once nixpkgs catches up.
+  version = "1.6.6";
+  base = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.6-5246849309868032";
   sources = {
     inherit version;
     platforms = {
       aarch64-darwin.libSystem = {
         url = "${base}/darwin-arm/cli_mac_arm64.tar.gz";
-        hash = "sha512-XLF/1ZMuaG1xW4frSluQHY0jozUKrXMhD04eyO/c6QWKDSQBCEWY7s/qa9B0sO+sLFrodKVuo1UtSvlgkRl+KA==";
+        hash = "sha512-ZkFxo5SXTK0/4GjMe7OziFr+Lk+vO7ZfHzwpa50tdkqYTXY8XXkgrRB+vTCkn5/lh2EiK40NW8nDgxXy62mvTA==";
       };
       aarch64-linux = {
         glibc = {
           url = "${base}/linux-arm/cli_linux_arm64.tar.gz";
-          hash = "sha512-U0nM7D17r8NsvdBiN6GQcXwk31cojLzCZjb+xLnS82b/czfMHGTFDgKK0lHeKkjhuDuqoGgvunkh5eMUmTYYbA==";
-        };
-        musl = {
-          url = "${base}/linux-arm-musl/cli_linux_arm64_musl.tar.gz";
-          hash = "sha512-xnuhtHyInXZhFulURujQY+pXVw0tw8EMFXEWuj4wb++5Oa4Jxo7+Yvk/1VzVD2GyMwZgfOqnMm5D0uYXF2eRJA==";
+          hash = "sha512-ytvCCpQEPn/X0MVEG9uY+FRRcej5qk9s1oZWJ44S1qmxhTko4m4zQTO9bw7PJaqnRiLy92lg7pLzCMNC5kjpAA==";
         };
       };
       x86_64-linux = {
         glibc = {
           url = "${base}/linux-x64/cli_linux_x64.tar.gz";
-          hash = "sha512-ADZiiVedHjDmWouY//9Z7ek488L68LIWcB4sePDptxQGAmqT/O2GrsmHRuUvTFCc9/WiqWgx0EQd4fNNoeIP5A==";
-        };
-        musl = {
-          url = "${base}/linux-x64-musl/cli_linux_x64_musl.tar.gz";
-          hash = "sha512-2egr4rOW6ThXHwKkS8JGtroKx4oe2C7pL/nfEDqbCVL4W/Onshz6mFltfKeYEMZQjpLD/1JkZOJdLfkhdZZezQ==";
+          hash = "sha512-wJS8JvKOX+GAitncaDYssePTuqAt28dDHaha7naiQIh1Vss09BKBDMlThRsy5cuWZwE3ldV0sbz7tjfIn0nJag==";
         };
       };
     };
